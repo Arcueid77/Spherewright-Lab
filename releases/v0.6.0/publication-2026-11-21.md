@@ -7,3 +7,9 @@
 GitHub published `v0.6.0` as the latest stable release on 2026-11-21. The remote annotated tag points to `78274df5e93ca912a2d4b6670f7eb707d3562e94`. The release reused both verified ZIPs. GitHub reported matching digests for all six draft assets. After publication, anonymous downloads matched every local byte count and SHA-256. [GitHub Release](https://github.com/Arcueid77/Spherewright/releases/tag/v0.6.0)
 
 The manifest records the relationship between the archived and installed builds. Live shell completion, cold recovery, daylight power and the normal exit were verified on `e221b263496c6f786f1c42e7b71d38e4312f9b62`. The release commit updates documentation and the embedded guide. The Thunderstore-layout ZIP is available on GitHub. Store submission was outside this publication. [Archive verification](review-candidate-2026-11-20.md) · [Live acceptance](../../scenarios/v0.6-ascension/acceptance-2026-11-20.md)
+
+## Thunderstore
+
+2026-11-22 核对商店版本页，`Arcueid_77-Spherewright` 的 0.6.0 已于 2026-11-21 单独上架。玩家可在 Thunderstore Mod Manager 或 r2modman 中选择该版本。[商店版本记录](https://thunderstore.io/c/dyson-sphere-program/p/Arcueid_77/Spherewright/versions)
+
+On 2026-11-22 the store’s version history confirmed a separate 0.6.0 upload on 2026-11-21 under `Arcueid_77-Spherewright`. Players can select this version in Thunderstore Mod Manager or r2modman. [Store version history](https://thunderstore.io/c/dyson-sphere-program/p/Arcueid_77/Spherewright/versions)

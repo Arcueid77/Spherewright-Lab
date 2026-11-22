@@ -22,7 +22,7 @@ This repository owns public scenarios, operational handoffs and black-box accept
 
 ### 当前基线
 
-0.6 Ascension 验证 Caph II 持续制造与发射、壳面闭合、接收站实际供电，以及正常存读档后能否延续。所选产品源码、实装与候选包状态从根目录的 `source-lock.json` 读取，首页不另抄版本号。
+0.6 Ascension 已完成实机验收。Caph II 实际交付 150/150 结构点、224/224 壳面单元，正常保存并冷重启后拓扑与计数一致，日照窗口内复测接收站仍发电。GitHub 与 Thunderstore 均已发布 0.6.0。[闭壳与冷恢复验收](scenarios/v0.6-ascension/acceptance-2026-11-20.md) · [发行记录](releases/v0.6.0/publication-2026-11-21.md) · [源码锁](source-lock.json)
 
 0.5 的结果保留在 [Voyager 基线交审](releases/v0.5.0/review-delivery.md)、[首帆/首枚火箭交审](releases/v0.5.0/expansion-review-delivery-2026-11-06.md)和[叠放/步行快照](scenarios/v0.5-stacking-navigation/current-status.md)中，可按需引用。
 
@@ -81,7 +81,7 @@ The separate [CommandDeck blue-matrix acceptance](scenarios/commanddeck-blue/acc
 
 ### Current baseline
 
-Ascension tests sustained local manufacture and launch on Caph II, a closed shell, actual receiver output, and continuity after a normal save and cold recovery. The root lock records the selected source, installation and package state.
+Ascension completed live acceptance on Caph II. The design received 150/150 structure points and 224/224 shell cells. A normal save and cold restart preserved the topology and counts, and the same receiver produced power in the subsequent daylight sampling window. GitHub and Thunderstore both carry 0.6.0. [Shell and recovery acceptance](scenarios/v0.6-ascension/acceptance-2026-11-20.md) · [Publication record](releases/v0.6.0/publication-2026-11-21.md) · [Source lock](source-lock.json)
 
 0.5 results remain in the [Voyager baseline review](releases/v0.5.0/review-delivery.md), [first-sail/first-rocket review](releases/v0.5.0/expansion-review-delivery-2026-11-06.md) and [stacking/navigation snapshot](scenarios/v0.5-stacking-navigation/current-status.md) with its [validation matrix](scenarios/v0.5-stacking-navigation/validation-plan.md).
 
