@@ -13,3 +13,9 @@ The manifest records the relationship between the archived and installed builds.
 2026-11-22 核对商店版本页，`Arcueid_77-Spherewright` 的 0.6.0 已于 2026-11-21 单独上架。玩家可在 Thunderstore Mod Manager 或 r2modman 中选择该版本。[商店版本记录](https://thunderstore.io/c/dyson-sphere-program/p/Arcueid_77/Spherewright/versions)
 
 On 2026-11-22 the store’s version history confirmed a separate 0.6.0 upload on 2026-11-21 under `Arcueid_77-Spherewright`. Players can select this version in Thunderstore Mod Manager or r2modman. [Store version history](https://thunderstore.io/c/dyson-sphere-program/p/Arcueid_77/Spherewright/versions)
+
+## 安装勘误 / Installation erratum
+
+2026-11-23，GitHub 发行正文补充了中英文安装勘误。原版手动 ZIP 内的 `INSTALL.md` 和 `release-installation.zh-CN.md` 仍列出 GitHub 0.4.0 和 Thunderstore 0.3.3。Windows 手动安装请取本次发行的 0.6.0 附件和 `SHA256SUMS.txt`，通过 Mod 管理器安装请选择 `Arcueid_77-Spherewright` 0.6.0。[发行页勘误](https://github.com/Arcueid77/Spherewright/releases/tag/v0.6.0) · [中文安装指南](https://github.com/Arcueid77/Spherewright/blob/82ed2e254fcfcd1092832e45d52847b8cf28a9d6/docs/release-installation.zh-CN.md)
+
+On 2026-11-23 the GitHub Release body gained a bilingual installation erratum. `INSTALL.md` and `release-installation.zh-CN.md` in the original manual ZIP still list GitHub 0.4.0 and Thunderstore 0.3.3. For manual installation on Windows, use the 0.6.0 assets and `SHA256SUMS.txt` from the release. Mod-manager users can select `Arcueid_77-Spherewright` 0.6.0. [Release erratum](https://github.com/Arcueid77/Spherewright/releases/tag/v0.6.0) · [English installation guide](https://github.com/Arcueid77/Spherewright/blob/82ed2e254fcfcd1092832e45d52847b8cf28a9d6/docs/release-installation.md)
