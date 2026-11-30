@@ -12,7 +12,7 @@ from contracts import validate_native_calls, validate_steps, resume_admission_ec
 from driver import ordinary_remote_prepare_arguments
 from saved_space import exact_last_exit_echo, saved_identity_token
 import startup_to_action as gate
-from latest_save_policy import latest_source_matches, opened_latest, research_candidate
+from latest_save_policy import latest_source_matches, opened_latest, research_candidate, isolated_research_storage
 from menu_backup import create_menu_backup
 
 
@@ -62,8 +62,10 @@ class LatestSaveFactory(Factory):
         sdk = read(c["sdkQualificationPath"])
         need(qualified.get("passed") is True and qualified.get("sourceSha") == c["sourceSha"]
              and sdk.get("passed") is True and c["firstOperationReady"] is True
-             and c["firstOperation"].get("kind") == "select-eligible-research"
-             and c["firstOperation"].get("maximumPerMatrix") == 6000, "source_sdk_or_first_operation_unqualified")
+             and c["firstOperation"].get("kind") == "research-or-isolated-matrix-transfer"
+             and c["firstOperation"].get("maximumPerMatrix") == 6000
+             and c["firstOperation"].get("maximumTransfer") == 10000
+             and c["firstOperation"].get("maximumStoragePages") == 4, "source_sdk_or_first_operation_unqualified")
         need(type(self.prior_rpc_count) is int and 0 <= self.prior_rpc_count < c["maximumRpc"], "rpc_budget_exhausted")
         self.c = Client(r.mcp_executable(), r.output / "client", maximum=c["maximumRpc"] - self.prior_rpc_count,
                         seconds=c["maximumWallSeconds"], total_stdout_limit=c.get("maximumStdoutBytes", 64 * 1024 * 1024),
@@ -88,6 +90,15 @@ class LatestSaveFactory(Factory):
                 maximumChargeWallSeconds=300, additionalVoyagerGameTicks=c["additionalVoyagerGameTicks"])),
             dict(kind="prepare-only", prepareTool="spherewright_prepare_select_research", arguments=dict(
                 **schema_context, techId=1523, expectedSelectionStateHash="synthetic-hash")),
+            dict(kind="read", tool="spherewright_get_player_state", arguments=schema_context),
+            dict(kind="read", tool="spherewright_list_factory_entities", arguments=dict(
+                **schema_context, objectKind="entity", componentKind="storage", limit=100, cursor="")),
+            dict(kind="read", tool="spherewright_inspect_factory_entity", arguments=dict(**schema_context, objectId=1)),
+            dict(kind="prepare-only", prepareTool="spherewright_prepare_transfer", arguments=dict(
+                **schema_context, direction="player-to-storage", storageEntityId=1, itemId=6001, count=1,
+                expectedPlayerStateHash="synthetic-hash", expectedStorageStateHash="synthetic-hash")),
+            dict(kind="prepare-only", prepareTool="spherewright_commit_transfer", arguments=dict(
+                **schema_context, planToken="synthetic-plan", idempotencyKey="00000000-0000-4000-8000-000000000005")),
             dict(kind="prepare-only", prepareTool="spherewright_commit_resume_owned_game", arguments=dict(
                 planToken="synthetic-plan", idempotencyKey="00000000-0000-4000-8000-000000000001",
                 userConfirmedInConversation=True, confirmationDigest="synthetic-digest")),
@@ -218,9 +229,68 @@ class LatestSaveFactory(Factory):
         if time.monotonic() >= deadline:
             raise gate.DeadlineExceeded("Original startup window ended before research preparation.")
         progression = self.call("spherewright_get_progression_state", self.ctx)
+        need(progression.get("techQueue") == [] and progression.get("currentTechId") == 0,
+             "first_research_requires_empty_queue")
         candidate = research_candidate(progression, self.runtime.config["firstOperation"]["maximumPerMatrix"])
         need(candidate is not None, "no_predeclared_eligible_research_first_work")
         tech_id, budgets = candidate
+        player = self.player()
+        inventory, buffer = player.get("inventory"), player.get("mechaResearchItemBuffer")
+        need(isinstance(inventory, list) and isinstance(buffer, list)
+             and all(isinstance(row, dict) and type(row.get("itemId")) is int and row["itemId"] > 0
+                     and type(row.get("count")) is int and row["count"] > 0 for row in inventory)
+             and all(isinstance(row, dict) and type(row.get("pointCount")) is int and row["pointCount"] == 0
+                     for row in buffer), "first_research_player_stock_or_buffer_unproved")
+        held = [(item, sum(row["count"] for row in inventory if row["itemId"] == item)) for item in sorted(budgets)]
+        held = [(item, count) for item, count in held if count > 0]
+        if held:
+            item, count = held[0]
+            need(count <= self.runtime.config["firstOperation"]["maximumTransfer"], "first_matrix_transfer_exceeds_bound")
+            cursor, seen = "", set()
+            for _ in range(self.runtime.config["firstOperation"]["maximumStoragePages"]):
+                need(time.monotonic() < deadline, "first_storage_search_deadline_exhausted")
+                page = self.call("spherewright_list_factory_entities", dict(
+                    self.ctx, objectKind="entity", componentKind="storage", limit=100, cursor=cursor))
+                need(page.get("sessionId") == self.ctx["sessionId"] and page.get("planetId") == self.ctx["planetId"]
+                     and isinstance(page.get("entities"), list), "first_storage_page_identity_unproved")
+                for row in page["entities"]:
+                    need(time.monotonic() < deadline, "first_storage_search_deadline_exhausted")
+                    if not isinstance(row, dict) or type(row.get("objectId")) is not int or row["objectId"] <= 0:
+                        continue
+                    current_player = self.player()
+                    fresh = self.entity(row["objectId"])
+                    if (current_player.get("sessionId") != self.ctx["sessionId"]
+                            or current_player.get("planetId") != self.ctx["planetId"]
+                            or not current_player.get("stateHash")
+                            or not isolated_research_storage(fresh, current_player, item)):
+                        continue
+                    current_count = sum(x.get("count", 0) for x in current_player.get("inventory", []) if x.get("itemId") == item)
+                    if current_count != count:
+                        raise RuntimeError("first_matrix_inventory_changed_before_prepare")
+                    try:
+                        plan = self.call("spherewright_prepare_transfer", dict(
+                            self.ctx, direction="player-to-storage", storageEntityId=row["objectId"], itemId=item, count=count,
+                            expectedPlayerStateHash=current_player["stateHash"], expectedStorageStateHash=fresh["stateHash"]))
+                    except ToolRefused as error:
+                        if error.error.get("code") not in ("STALE_STATE", "TARGET_OUT_OF_RANGE", "INVENTORY_FULL"):
+                            raise
+                        continue
+                    budget = [x for x in plan.get("itemBudget", []) if x.get("direction") == "player-to-storage"]
+                    need(plan.get("prepared") is True and plan.get("commitAllowedNow") is True
+                         and bool(plan.get("planToken")) and not plan.get("commitBlockers")
+                         and plan.get("destinationObjectId") == row["objectId"]
+                         and len(budget) == 1 and budget[0].get("itemId") == item and budget[0].get("count") == count,
+                         "first_matrix_transfer_native_plan_unproved")
+                    self.first_before = dict(player=current_player, storage=fresh)
+                    self.first_transfer = dict(itemId=item, count=count, storageEntityId=row["objectId"], targetTechId=tech_id)
+                    self.runtime.put("first-matrix-transfer-plan.private.json", dict(selection=self.first_transfer, plan=plan))
+                    return dict(action_kind="transfer", tool="spherewright_commit_transfer", prepared=plan, actualCount=count)
+                cursor = page.get("nextCursor") or ""
+                if not cursor:
+                    break
+                need(cursor not in seen, "first_storage_cursor_repeated")
+                seen.add(cursor)
+            raise RuntimeError("no_isolated_research_storage_observed_within_bound")
         self.first_before = progression
         self.first_research_id = tech_id
         plan = self.call("spherewright_prepare_select_research", dict(
@@ -235,6 +305,17 @@ class LatestSaveFactory(Factory):
         return dict(action_kind="select-research", tool="spherewright_commit_select_research", prepared=plan)
 
     def verify_progress(self, work, result):
+        if work.get("action_kind") == "transfer":
+            transfer = self.first_transfer
+            before, after = result.get("beforeTargetAmount"), result.get("afterTargetAmount")
+            ok = (result.get("terminal") is True and result.get("succeeded") is True
+                  and result.get("actionKind") == "transfer" and type(before) is int and before >= 0
+                  and type(after) is int and after - before == transfer["count"]
+                  and sum(d.get("delta", 0) for d in result.get("itemDeltas", [])
+                          if d.get("itemId") == transfer["itemId"]) == -transfer["count"])
+            self.runtime.put("actual-progress.private.json", dict(verified=ok, actionId=result.get("actionId"),
+                workKind="isolated-matrix-transfer", transfer=transfer, originalSameTickReceipt=result, noReplay=True))
+            return ok
         native = result.get("researchQueueReadback") or {}
         before = self.first_before.get("techQueue") or []
         after = native.get("afterQueue")

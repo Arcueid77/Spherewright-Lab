@@ -160,6 +160,7 @@ class LatestSaveDriverTests(unittest.TestCase):
             driver = self.driver(folder)
             driver.ctx = {"sessionId": "healthy", "planetId": 104}
             driver.runtime.config["firstOperation"] = {"maximumPerMatrix": 6000}
+            driver.player = lambda: {"inventory": [], "mechaResearchItemBuffer": []}
             requirements = [{"itemId": i, "requiredItemCount": 3000, "pointsPerHash": 20, "isMatrix": True} for i in range(6001, 6006)]
             progression = {"selectionStateHash": "fresh", "capturedAtGameTick": 121, "techQueue": [], "currentTechId": 0,
                 "technologies": [{"techId": 1522, "unlocked": True}, {"techId": 1523, "unlocked": False,
@@ -176,6 +177,63 @@ class LatestSaveDriverTests(unittest.TestCase):
             self.assertTrue(driver.runtime.saved["actual-progress.private.json"]["verified"])
             plan["itemBudget"][0]["count"] = 6001
             with self.assertRaisesRegex(RuntimeError, "budget_or_native_plan_changed"):
+                driver.prepare_first_work({}, time.monotonic() + 10)
+
+    def test_first_matrix_transfer_requires_isolation_and_conservation(self):
+        from copy import deepcopy
+        from latest_save_policy import isolated_research_storage
+        player = {"sessionId": "healthy", "planetId": 104, "stateHash": "player", "position": {"x": 0, "y": 0, "z": 0},
+                  "buildArea": 20, "inventory": [{"itemId": 6001, "count": 270}], "mechaResearchItemBuffer": []}
+        storage = {"sessionId": "healthy", "planetId": 104, "objectId": 99, "objectKind": "entity",
+                   "componentKind": "storage", "stateHash": "storage", "position": {"x": 1, "y": 0, "z": 0},
+                   "connections": [], "buffers": [], "storageConfiguration": {"mode": "default", "gridCount": 2,
+                       "bannedGridCount": 0, "gridFilterItemIds": [0, 0]},
+                   "stack": {"state": "observed", "complete": True, "selectedObjectId": 99,
+                       "rootObjectId": 99, "topObjectId": 99, "attachments": [],
+                       "layers": [{"objectId": 99, "connections": []}]}}
+        self.assertTrue(isolated_research_storage(storage, player, 6001))
+        for change in (lambda s: s.update(connections=[{"otherObjectId": 1}]),
+                       lambda s: s.update(buffers=[{"role": "storage", "itemId": 6002, "count": 1}]),
+                       lambda s: s["stack"].update(attachments=[{}]),
+                       lambda s: s["stack"].update(complete=False),
+                       lambda s: s["position"].update(x=20),
+                       lambda s: s["storageConfiguration"].update(gridFilterItemIds=[0, 6002])):
+            rejected = deepcopy(storage)
+            change(rejected)
+            self.assertFalse(isolated_research_storage(rejected, player, 6001))
+        requirements = [{"itemId": i, "requiredItemCount": 3000, "pointsPerHash": 20, "isMatrix": True} for i in range(6001, 6006)]
+        progression = {"selectionStateHash": "fresh", "capturedAtGameTick": 121, "techQueue": [], "currentTechId": 0,
+            "technologies": [{"techId": 1522, "unlocked": True}, {"techId": 1523, "unlocked": False,
+                "isQueued": False, "prerequisiteTechIds": [1522], "itemRequirements": requirements}]}
+        plan = {"prepared": True, "commitAllowedNow": True, "commitBlockers": [], "destinationObjectId": 99, "planToken": "once",
+                "itemBudget": [{"direction": "player-to-storage", "itemId": 6001, "count": 270}]}
+        with tempfile.TemporaryDirectory(prefix="spherewright-latest-driver-") as folder:
+            driver = self.driver(folder)
+            driver.ctx = {"sessionId": "healthy", "planetId": 104}
+            driver.runtime.config["firstOperation"] = {"maximumPerMatrix": 6000, "maximumTransfer": 10000, "maximumStoragePages": 4}
+            driver.player = lambda: deepcopy(player)
+            driver.entity = lambda _: deepcopy(storage)
+            def call(tool, args):
+                if tool == "spherewright_get_progression_state": return progression
+                if tool == "spherewright_list_factory_entities":
+                    return {"sessionId": "healthy", "planetId": 104, "entities": [{"objectId": 99}], "nextCursor": None}
+                if tool == "spherewright_prepare_transfer":
+                    self.assertEqual((99, 6001, 270), (args["storageEntityId"], args["itemId"], args["count"]))
+                    return plan
+                raise AssertionError(tool)
+            driver.call = call
+            work = driver.prepare_first_work({}, time.monotonic() + 10)
+            self.assertEqual("transfer", work["action_kind"])
+            receipt = {"terminal": True, "succeeded": True, "actionKind": "transfer", "actionId": "original",
+                       "beforeTargetAmount": 0, "afterTargetAmount": 269, "itemDeltas": [{"itemId": 6001, "delta": -270}]}
+            self.assertFalse(driver.verify_progress(work, receipt))
+            self.assertFalse(driver.runtime.saved["actual-progress.private.json"]["verified"])
+            driver.runtime.saved.clear()
+            receipt["afterTargetAmount"] = 270
+            self.assertTrue(driver.verify_progress(work, receipt))
+            self.assertTrue(driver.runtime.saved["actual-progress.private.json"]["noReplay"])
+            driver.player = lambda: dict(deepcopy(player), mechaResearchItemBuffer=[{"itemId": 6001, "pointCount": 1}])
+            with self.assertRaisesRegex(RuntimeError, "player_stock_or_buffer_unproved"):
                 driver.prepare_first_work({}, time.monotonic() + 10)
 
     def test_startup_failure_keeps_only_a_healthy_uncontested_writer(self):
