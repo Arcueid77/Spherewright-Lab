@@ -10,6 +10,10 @@ from factory import Factory
 from evidence import put
 
 def create_adapter(runtime):
+    if runtime.config.get('continuationProfile') == 'rc07-saved-primary':
+        sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'v0.7-release-candidate'/'scripts'))
+        from primary_save_driver import PrimarySavedFactory
+        return PrimarySavedFactory(runtime)
     if runtime.config.get('recoveryProfile') == 'latest-saved-continuation':
         sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'v0.7-release-candidate'/'scripts'))
         from latest_save_driver import LatestSaveFactory

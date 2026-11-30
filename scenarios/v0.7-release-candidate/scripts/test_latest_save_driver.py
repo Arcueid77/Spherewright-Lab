@@ -56,6 +56,12 @@ class LatestSaveDriverTests(unittest.TestCase):
             self.assertIsInstance(validate.create_adapter(runtime), LatestSaveFactory)
             names = {p.name for p in launch.qualified_inputs(runtime.config, Path(folder) / "input.json")}
             self.assertTrue({"latest_save_driver.py", "latest_save_policy.py", "menu_backup.py"} <= names)
+            runtime.config.update(recoveryProfile="ordinary-owned-remote", continuationProfile="rc07-saved-primary")
+            from primary_save_driver import PrimarySavedFactory
+            self.assertIsInstance(run.create_adapter(runtime), PrimarySavedFactory)
+            self.assertIsInstance(validate.create_adapter(runtime), PrimarySavedFactory)
+            names = {p.name for p in launch.qualified_inputs(runtime.config, Path(folder) / "input.json")}
+            self.assertTrue({"primary_save_driver.py", "primary_save_policy.py"} <= names)
 
     def driver(self, folder):
         driver = object.__new__(LatestSaveFactory)
@@ -252,6 +258,22 @@ class LatestSaveDriverTests(unittest.TestCase):
             driver.retain_healthy_world_after_startup_failure(SimpleNamespace(unresolved_commit=False))
             self.assertEqual(["same-writer"], calls)
             self.assertTrue(driver.runtime.saved["startup-failure-healthy-hold.private.json"]["noReload"])
+
+    def test_primary_cold_readback_requires_original_queue_and_no_mecha_matrices(self):
+        from primary_save_driver import PrimarySavedFactory
+        from driver import Live
+        with tempfile.TemporaryDirectory(prefix="spherewright-primary-driver-") as folder:
+            driver = object.__new__(PrimarySavedFactory)
+            driver.runtime = Runtime(folder)
+            driver.ctx = {"sessionId": "healthy", "planetId": 104}
+            driver.player = lambda: {"inventory": [], "mechaResearchItemBuffer": []}
+            driver.call = lambda *_: {"techQueue": [1523], "currentTechId": 1523}
+            with patch.object(Live, 'verify_loaded', return_value={"sessionId": "healthy"}):
+                driver.verify_loaded({"succeeded": True}, time.monotonic() + 10)
+                self.assertTrue(driver.runtime.saved['cold-queue-readback.private.json']['originalQueueNotReplayed'])
+                driver.player = lambda: {"inventory": [{"itemId": 6001, "count": 1}], "mechaResearchItemBuffer": []}
+                with self.assertRaisesRegex(RuntimeError, 'cold_queue_or_empty_mecha_inputs_unproved'):
+                    driver.verify_loaded({"succeeded": True}, time.monotonic() + 10)
 
 
 if __name__ == "__main__":
