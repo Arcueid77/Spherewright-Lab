@@ -102,12 +102,15 @@ def main():
             for paused in (True,False):
                 cases.append(('spherewright_prepare_select_research',dict(ctx,techId=1001,
                     expectedSelectionStateHash=h,researchPaused=paused)))
-        if 'pauseOnly' in schemas['spherewright_prepare_cancel_blueprint']['properties']:
+        if ('spherewright_prepare_cancel_blueprint' in schemas
+                and 'pauseOnly' in schemas['spherewright_prepare_cancel_blueprint']['properties']):
             cases.append(('spherewright_prepare_cancel_blueprint',dict(ctx,buildId='11111111-1111-4111-8111-111111111111',
                 expectedStateHash=h,pauseOnly=True)))
         cases.append(('spherewright_prepare_blueprint_build',dict(ctx,expectedStateHash=h,expectedPlayerStateHash=h,
             resumeBuildId='11111111-1111-4111-8111-111111111111',maximumObjectsToSubmit=150)))
-        cases.append(('spherewright_prepare_return_to_main_menu',dict(ctx,expectedRevision=1,preserveQuarantinedProgress=True)))
+        if ('spherewright_prepare_return_to_main_menu' in schemas
+                and 'preserveQuarantinedProgress' in schemas['spherewright_prepare_return_to_main_menu']['properties']):
+            cases.append(('spherewright_prepare_return_to_main_menu',dict(ctx,expectedRevision=1,preserveQuarantinedProgress=True)))
         proof=[]
         for tool,args in cases:
             schema=schemas[tool];need(set(schema.get('required',[]))<=set(args),'sdk_required_field_missing')

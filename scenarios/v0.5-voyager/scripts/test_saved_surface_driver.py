@@ -253,6 +253,28 @@ class SavedSurfaceDriverTests(unittest.TestCase):
                    and args.get('restoreRenamedLastExitIdentity') is True]
         self.assertEqual(1, len(renamed)); self.assertEqual('sha256:'+'a'*64, renamed[0]['expectedRenamedLastExitContentHash'])
 
+    def test_sdk_probe_checks_new_pause_and_preservation_shapes_when_advertised(self):
+        shapes = json.loads((Path(__file__).parent / 'fixtures/captured-sdk-surface-shapes.json').read_text())
+        shapes['spherewright_prepare_cancel_blueprint'] = dict(properties={k:{} for k in
+            ('sessionId','planetId','buildId','expectedStateHash','pauseOnly')}, required=[])
+        shapes['spherewright_prepare_return_to_main_menu'] = dict(properties={k:{} for k in
+            ('sessionId','planetId','expectedRevision','preserveQuarantinedProgress')}, required=[])
+        calls=[]
+        class FakeClient:
+            def __init__(self, executable, directory, maximum, seconds): self.maximum=maximum; self.count=4
+            def initialize(self): return None,[dict(name=n,inputSchema=s) for n,s in shapes.items()],None,None
+            def call(self,name,args):
+                self.count+=1;calls.append((name,args))
+                if self.count>self.maximum: raise RuntimeError('sdk_probe_budget_exhausted')
+                return (dict(error=dict(code='INVALID_REQUEST')),True) if args.get('direction')=='Production-Reset-To-Player' else (dict(error=dict(code='BRIDGE_NOT_READY')),True)
+            def close(self): return dict(requestCount=self.count,normalEof=True)
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(sdk_probe,'Client',FakeClient), patch.object(sys,'argv',['sdk_probe','synthetic',str(Path(directory)/'probe')]):
+                sdk_probe.main()
+        self.assertTrue(any(n=='spherewright_prepare_cancel_blueprint' and a.get('pauseOnly') is True for n,a in calls))
+        self.assertTrue(any(n=='spherewright_prepare_return_to_main_menu' and a.get('preserveQuarantinedProgress') is True for n,a in calls))
+        self.assertTrue(any(n=='spherewright_prepare_blueprint_build' and a.get('maximumObjectsToSubmit')==150 for n,a in calls))
+
     def test_completed_embedded_move_counts_only_with_real_order_and_grounded_arrival(self):
         config = dict(self.config, firstOperation=dict(kind='surface-recovery-move'))
         # Native projects the requested target to the source radius.
