@@ -34,6 +34,10 @@ jobs:
       - name: Verify finite task launch admission without a game
         shell: pwsh
         run: |
+          python ./scenarios/v0.7-release-candidate/scripts/test_bootstrap_catalog_ledgers.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python ./scenarios/v0.7-release-candidate/scripts/verify_catalog_ledgers.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python ./scenarios/v0.5-voyager/scripts/test_detached_python_task.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python ./scenarios/v0.5-voyager/scripts/test_structured_batch_receipts.py
