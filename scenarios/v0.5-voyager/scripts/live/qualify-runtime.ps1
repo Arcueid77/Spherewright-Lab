@@ -78,7 +78,11 @@ function DebugRecords([string]$path){
  }finally{$reader.Dispose();$stream.Dispose()}
 }
 $sdk=$SdkHostPath
-Require ((Hash $sdk) -ceq '4FAF26D6F379712D0D98F5B4F25F1F25D796B28847EE239C823A08817F536117') 'Qualified SDK host differs.'
+# The second hash is the win-x64 singlefile host from the official 8.0.425 SDK ZIP;
+# that complete archive was checked against Microsoft's published SHA-512.
+$approvedSdkHosts=@('4FAF26D6F379712D0D98F5B4F25F1F25D796B28847EE239C823A08817F536117',
+ 'CA5771E310FA99A7BE6B132924DFFC4AEEF9EE6E1CE7DB979314BD056F85184B')
+Require ($approvedSdkHosts -ccontains (Hash $sdk)) 'Qualified SDK host differs.'
 $actual=@(DebugRecords $single);$expected=@(DebugRecords $sdk)
 Require ($actual.Count -eq 1 -and ($actual|ConvertTo-Json -Compress) -ceq ($expected|ConvertTo-Json -Compress)) 'Native host metadata differs from qualified public SDK.'
 Proof (Join-Path $checks 'native-host-classification.private.json') @{standaloneSha256=(Hash $single);sdkHostSha256=(Hash $sdk);codeViewExactPublicSdkMatch=$true;managedCodeViewAbsent=$true;debugRecords=$actual}
