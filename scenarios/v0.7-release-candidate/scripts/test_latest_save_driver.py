@@ -48,11 +48,12 @@ class LatestSaveDriverTests(unittest.TestCase):
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
             return module
-        run, launch = load("run"), load("launch")
+        run, launch, validate = load("run"), load("launch"), load("validate")
         with tempfile.TemporaryDirectory(prefix="spherewright-latest-driver-") as folder:
             runtime = Runtime(folder)
             runtime.config.update(recoveryProfile="latest-saved-continuation", existingEntities={})
             self.assertIsInstance(run.create_adapter(runtime), LatestSaveFactory)
+            self.assertIsInstance(validate.create_adapter(runtime), LatestSaveFactory)
             names = {p.name for p in launch.qualified_inputs(runtime.config, Path(folder) / "input.json")}
             self.assertTrue({"latest_save_driver.py", "latest_save_policy.py", "menu_backup.py"} <= names)
 
