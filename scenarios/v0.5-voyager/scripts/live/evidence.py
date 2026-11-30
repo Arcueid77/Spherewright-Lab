@@ -69,7 +69,7 @@ def json_value(x):
 def module(name,p):
     spec=importlib.util.spec_from_file_location(name,p);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
 
-def native_file_proof(path, expected_identity):
+def native_file_proof(path, expected_identity, include_world_identity=False):
     """Bounded ordinary file read; mirrors the audited v7/v13 identity prefix,
     then independently hashes the complete file and the canonical lease proof.
     No account value or save identity is returned or printed.
@@ -134,5 +134,15 @@ def native_file_proof(path, expected_identity):
     fields = ['action-v1', 'verified-owned-last-exit-v1', str(len(raw)), str(tick), invariant_stamp(saved),
               version, 'True', 'False', 'True', str(at), invariant_stamp(written), content_hash]
     canonical = ''.join(str(len(value)) + ':' + value + '|' for value in fields)
-    return dict(gameTick=tick, bytes=len(raw), sha256=content_hash,
-                fingerprint='sha256:' + hashlib.sha256(canonical.encode('utf-8')).hexdigest())
+    proof = dict(gameTick=tick, bytes=len(raw), sha256=content_hash,
+                 fingerprint='sha256:' + hashlib.sha256(canonical.encode('utf-8')).hexdigest())
+    if include_world_identity:
+        # Matches OwnedSaveRecoveryLease.ReadNativeWorldIdentity for researched
+        # GameDesc v10. Expose only the hash, never creation fields or seed.
+        descriptor = read(44)
+        creation_ticks = struct.unpack_from('<q', descriptor, 0)[0]
+        stars = struct.unpack_from('<i', descriptor, 32)[0]
+        require(0 < creation_ticks <= 3155378975999999999 and stars > 0,
+                'Native world creation descriptor is invalid.')
+        proof['nativeWorldIdentitySha256'] = hashlib.sha256(descriptor).hexdigest().upper()
+    return proof

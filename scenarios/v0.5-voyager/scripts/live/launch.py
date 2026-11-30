@@ -9,6 +9,12 @@ import startup_to_action as gate
 from evidence import sha,read,need,put
 from mcp_client import validate_limits,MAX_STDOUT_BYTES,MAX_STDERR_BYTES
 
+def qualified_inputs(config, config_path):
+    inputs=[Path(config_path),*ROOT.glob('*.py'),ROOT.parent/'startup_to_action.py',ROOT.parent/'geometry_request.py']
+    if config.get('recoveryProfile') == 'latest-saved-continuation':
+        inputs.extend((ROOT.parents[2]/'v0.7-release-candidate'/'scripts').glob('*.py'))
+    return inputs
+
 def main():
     attaching=sys.argv[1]=='--attach'
     if attaching:previous,config,config_sha,output=sys.argv[2:]
@@ -21,7 +27,7 @@ def main():
     validate_limits(c['maximumRpc'],c['maximumWallSeconds'],c.get('maximumStdoutBytes',MAX_STDOUT_BYTES),c.get('maximumStderrBytes',MAX_STDERR_BYTES))
     need(sha(config)==config_sha.upper() and not out.exists(),'config_changed_or_prior_run_exists')
     worker=out.parent/(out.name+'-worker')
-    inputs=[Path(config),*ROOT.glob('*.py'),ROOT.parent/'startup_to_action.py',ROOT.parent/'geometry_request.py']
+    inputs=qualified_inputs(c,config)
     deadline=dt.datetime.now(dt.timezone.utc)+dt.timedelta(seconds=c['maximumWallSeconds']+60)
     entry=ROOT/('attach.py' if attaching else 'run.py')
     arguments=[config,config_sha,previous,output] if attaching else [config,config_sha,output]

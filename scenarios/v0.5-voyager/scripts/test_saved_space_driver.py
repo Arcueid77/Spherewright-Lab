@@ -61,6 +61,9 @@ class SavedSpaceDriverTests(unittest.TestCase):
   self.assertEqual('fresh',saved_identity_token(c,dict(restartResumeAvailable=True,restartResumeToken='fresh')))
   for mode in ('default','authorize_remote_primary_recovery'):
    self.assertIsNone(saved_identity_token(dict(c,recoveryMode=mode),dict(restartResumeAvailable=False)))
+  latest=dict(c,recoveryProfile='latest-saved-continuation')
+  self.assertEqual('synthetic-consumed-identity',saved_identity_token(latest,dict(restartResumeAvailable=False)))
+  self.assertIsNone(saved_identity_token(dict(latest,recoveryMode='authorize_remote_primary_recovery'),dict(restartResumeAvailable=False)))
 
  def test_resident_factory_does_not_turn_sail_into_walk_or_generic_healthy_access(self):
   c=dict(self.config,planetId=101);s=dict(self.session,localPlanetId=101)
