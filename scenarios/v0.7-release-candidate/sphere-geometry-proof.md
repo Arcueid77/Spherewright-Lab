@@ -45,6 +45,24 @@ Five pages from one `7e70b58c` cold snapshot at **138570512** reconciled the exi
 
 From gas planet **103**, installed `0c6a7c67` reconciled the original Caph layer in five pages from the **138591547** capture. The original shell held **224/224** cells and the second **18/792**. The layer totals were **242/1016** cells and **153/590** structure points. After the first observer stopped at an object-ID parsing error, a separate read-only client continued from its recorded page-zero cursor and reconciled unique IDs for the same capture. The two clients made **17** requests.
 
+### 分段产能预算 / Production-stage sizing
+
+实装 `0c6a7c67` 在 **138596493–138596721** 通过公开 Foundry 回读正常配方、机器和额定制造功率。120 火箭/游戏分钟的全依赖计算触发 **256 台**机器上限，随后将火箭、组件、氘棒和量子芯片按明确供料边界分别核算。运行材料、场地、电网、运输和实产仍须现场验证。 / The live Foundry reads at **138596493–138596721** sized ordinary recipes, equipment and rated work power. A full dependency plan for 120 rockets per game minute exceeded the 256-machine planner limit. Separate stage queries bind their own explicit supply boundaries. Actual supply, siting, grids, transport and output require field checks.
+
+| 产出 / Output | 每游戏分钟 / Items per game minute | 机器 / Machines | 制造功率 / Work power | 已计算的关键输入每分钟 / Selected inputs per minute |
+| --- | ---: | ---: | ---: | --- |
+| 蓝矩阵 / Blue matrix | 120 | 17 | 6.48 MW | 铁矿 240、铜矿 120 / 240 iron ore, 120 copper ore |
+| 引力矩阵 / Gravity matrix | 60 | 100 | 34.65 MW | 氢 720、钛石 600、硅石 480 / 720 hydrogen, 600 titanium ore, 480 silicon ore |
+| 太阳帆 / Solar sail | 1200 | 203 | 61.56 MW | 石矿 3600、石墨烯 600 / 3600 stone, 600 graphene |
+| 火箭组装 / Carrier rocket assembly | 120 | 16 | 4.32 MW | 组件 240、氘棒 480、量子芯片 240 / 240 sphere components, 480 deuteron rods, 240 quantum chips |
+| 戴森球组件组装 / Sphere component assembly | 240 | 43 | 11.61 MW | 框架、太阳帆、处理器各 720 / 720 frames, 720 sails, 720 processors |
+| 氘棒组装 / Deuteron rod assembly | 480 | 64 | 17.28 MW | 重氢 4800、钛合金和超磁环各 240 / 4800 deuterium, 240 titanium alloy, 240 super-magnetic rings |
+| 量子芯片组装 / Quantum chip assembly | 240 | 32 | 8.64 MW | 处理器和位面过滤器各 480 / 480 processors, 480 plane filters |
+
+后四段合计 **155 台、41.85 MW**，由各表列边界供应。组件段会分走 **720 帆/分钟**，若同时向球壳净供 **1200**，总帆线目标为 **1920/游戏分钟**。这给出后续厂区分期和外部供电规模。实际 **138596721** 的 600 tick 读数只看到母星 **1 处理器、1 信息矩阵**产出，Caph 在所查项目中的实产为零。 / The four assembly stages total **155 machines and 41.85 MW** with their inputs supplied. Component assembly draws **720 sails per minute**, so keeping **1200** per minute for the shell would require **1920** gross. The measured **600-tick** cut at **138596721** recorded one processor and one information matrix on Home and zero at Caph among the queried products.
+
+两次只读调用分别记录 **10** 请求。独立找到并读取实际 150 对象生产蓝图文本，`0c6a7c67` 原生检查返回完整 **150** 对象，原回执 SHA-256 `5E5BC2455645CBAF86191C6FD99122ADF2C8B5F251E1931AE94A1D10DEEEA674`。最终包的场地、施工、冷续和首批成品仍在验收清单。 / The two read-only clients each made **10** requests. The same Native installation decoded all **150** records in the selected production blueprint text file. Selected-site, construction, cold continuation and first-product evidence on the final package remain on the acceptance list.
+
 ## English
 
 This is an acceptance helper, not evidence that the sphere exists. It checks retained pages from one Native capture, deduplicates matching object IDs, and separately reports geometric closure and actual delivery. Its proof is limited to short non-Euler geodesic frames and strictly convex hemispherical faces. It rejects incomplete, ambiguous or unsupported inputs. Eight offline tests use synthetic meshes, including a 386-object sphere split across four pages; real game evidence, a second check after a cold load, and sustained receiver power remain outstanding.
