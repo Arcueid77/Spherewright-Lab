@@ -20,6 +20,17 @@ python scenarios/v0.7-release-candidate/scripts/verify_sphere_geometry.py <page-
 
 极区节点需要应力纬度解锁至 **90°**。实际执行前必须重新读取同一层，逐批走原生设计预览与单动作新鲜准备，核算每根框架的原生火箭需求和每个壳面的原生单元需求，核对已有壳不被覆盖。离线网格、合成页、估算阈值均不是 Native 准许、施工、资源成本、全交付或冷恢复证据；当前仍只有原有局部三角壳。
 
+## 2026-12-02 整球原生预算 / Native full-layer budget
+
+实装手动包 **2671f008** 在 Caph II 正常落地后，以同一实机球层的设计哈希完成 8 组只读原生预检。其几何均通过，共回读 444 条分组记录。按临时设计 ID 去重，并把已实建的原拟节点 −35 绑定至实际节点 4，剩余布局为 **63 节点、146 框架、83 壳面**。全图需要纬度 **90°**，现场应力已解锁 **15°**。原有三个节点、三框架和三角壳的交付保留。新节点 4 已实交 1 点，需补 29。
+
+| 物料 / Material | 尚需数量 / Outstanding |
+| --- | ---: |
+| 结构火箭，含节点 4 尚欠的 29 点 / Carrier rockets including node 4's remaining 29 points | **19219** |
+| 壳面交付太阳帆 / Solar sails for shell delivery | **344848** |
+
+上述火箭按此原生普通配方还需 **38438** 戴森球组件、**76876** 氘棒和 **38438** 量子芯片。组件本身另需 **115314** 框架、**115314** 处理器和 **115314** 太阳帆。数字对应当前选择的正常配方和理想交付，实际运输、发射与太阳帆寿命需跟现场核算。原生 1↔4 赤道框架单独复核允许建立，需 140 结构点。最新普通主档为 **138522601**，整球施工和全量交付继续跟踪。合并预算原始索引 SHA-256 为 `3F707D405C3BACC6DF36F0834504D05D0B6167863CD619129D3F34018376B86D`。 [修复准确 CI](https://github.com/Arcueid77/Spherewright/actions/runs/46718089547)
+
 ## English
 
 This is an acceptance helper, not evidence that the sphere exists. It checks retained pages from one Native capture, deduplicates matching object IDs, and separately reports geometric closure and actual delivery. Its proof is limited to short non-Euler geodesic frames and strictly convex hemispherical faces. It rejects incomplete, ambiguous or unsupported inputs. Eight offline tests use synthetic meshes, including a 386-object sphere split across four pages; real game evidence, a second check after a cold load, and sustained receiver power remain outstanding.
