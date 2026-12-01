@@ -495,6 +495,47 @@ def home_saved_after_isolated_remote(config, previous, loaded, flight, home_save
         and saved_home_source_covers(config,backup,menu_tick))
 
 
+def home_saved_after_isolated_home(config, previous, loaded, menu_save, caller_close, closed, backup):
+    """Carry an already-isolated owned home through one distinct cold-loaded session and normal Save."""
+    old=previous.get('originalUnknownActionsNeverReplayed');current=config.get('originalUnknownActionsNeverReplayed')
+    menu=menu_save.get('mainMenuReturnReadback') or {};session=loaded.get('sessionId')
+    before=previous.get('sourceTick');tick=config.get('sourceTick');saved=menu.get('savedGameTick')
+    times=(before,loaded.get('gameTick'),menu_save.get('startedAtGameTick'),saved,
+           menu_save.get('completedAtGameTick'),tick)
+    return (config.get('recoveryProfile')==previous.get('recoveryProfile')=='ordinary-owned-home'
+        and config.get('recoveryMode')==previous.get('recoveryMode')=='default'
+        and config.get('sourceRole')==previous.get('sourceRole')=='primary'
+        and config.get('planetId')==previous.get('planetId')==loaded.get('localPlanetId')==menu_save.get('planetId')
+        and config.get('originalActionsReconciled') is previous.get('originalActionsReconciled') is False
+        and isinstance(old,(list,tuple)) and isinstance(current,(list,tuple)) and bool(old)
+        and all(isinstance(x,str) and x for x in (*old,*current))
+        and len(set(old))==len(old)==len(current) and set(old)==set(current)
+        and isinstance(session,str) and bool(session) and loaded.get('gameLoaded') is True
+        and loaded.get('ownedBySpherewright') is True and loaded.get('writesAllowed') is True
+        and loaded.get('gameVersion')==previous.get('expectedNativeVersion')
+        and menu_save.get('sessionId')==session and isinstance(menu_save.get('actionId'),str)
+        and bool(menu_save['actionId']) and menu_save['actionId'] not in old
+        and menu_save.get('actionKind')=='return-to-main-menu' and menu_save.get('terminal') is True
+        and menu_save.get('state')=='completed' and menu_save.get('succeeded') is True
+        and all(menu.get(k) is True for k in ('normalSaveConfirmed','completeSaveVerified','nativeEndRequested','mainMenuVerified'))
+        and all(type(x)is int for x in times) and 0<=times[0]<=times[1]<=times[2]<=times[3]<=times[4]<=times[5]
+        and type(previous.get('spentGameTicks')) is int
+        and config.get('spentGameTicks')==previous['spentGameTicks']+tick-before
+        and config.get('returnReserveGameTicks')==previous.get('returnReserveGameTicks')
+        and config.get('cleanupReserveGameTicks')==previous.get('cleanupReserveGameTicks')
+        and config.get('expectedNativeVersion')==previous.get('expectedNativeVersion')
+        and config.get('nativeAssemblySha256')==previous.get('nativeAssemblySha256')
+        and caller_close.get('normalEof') is True and caller_close.get('processExitCode')==0
+        and caller_close.get('readerThreadsStopped') is True
+        and type(caller_close.get('priorRpcCount')) is int and caller_close['priorRpcCount']>=0
+        and type(caller_close.get('requestCount')) is int and caller_close['requestCount']>=0
+        and type(config.get('priorRpcCount')) is int
+        and config['priorRpcCount']>=caller_close['priorRpcCount']+caller_close['requestCount']
+        and closed.get('passed') is True and closed.get('gameStopped') is True
+        and backup.get('complete') is True and backup.get('verified') is True
+        and saved_home_source_covers(config,backup,saved))
+
+
 def isolated_surface_unknown_after_saved_home(config, old_config, original, receipt, session, preservation,
                                              old_source, progress, loaded, flight, home_save, backup):
     """Carry the old unknown unchanged through a distinct proved return and Save."""

@@ -4,11 +4,11 @@ from collections.abc import Mapping
 import datetime as dt,json,math,re,subprocess,time,uuid
 import startup_to_action as G
 from geometry_request import complete_geometry_arrays
-from evidence import need,read,sha,json_value
+from evidence import need,read,sha,json_value,verified_additional_readonly_rpc_count
 from mcp_client import Client
 from saved_space import exact_last_exit_echo,paused_space_source,exact_ui_supply,saved_identity_token
 from contracts import quarantined_navigation_original_accounted,fully_observed_dry_surface,observed_short_crossing_dry_landing
-from contracts import native_movement_order_released,remote_paused_saved_after_isolated_home,remote_roundtrip_paused_after_isolation,remote_unknown_menu_saved_after_isolated_home,surface_unknown_after_isolated_remote,surface_failed_resume_saved_after_isolation,home_saved_after_isolated_remote
+from contracts import native_movement_order_released,remote_paused_saved_after_isolated_home,remote_roundtrip_paused_after_isolation,remote_unknown_menu_saved_after_isolated_home,surface_unknown_after_isolated_remote,surface_failed_resume_saved_after_isolation,home_saved_after_isolated_remote,home_saved_after_isolated_home
 from contracts import ordinary_owned_resume_echo,resume_admission_echo,validate_steps,validate_native_calls,strict_native_player_idle,native_warper_auto_supply_enabled,quarantined_paid_original_accounted,quarantined_harvest_no_effect_accounted,isolated_paid_belt_build_accounted,quarantined_local_move_saved_source,completed_saved_surface_move,isolated_surface_unknown_after_saved_home,isolated_saved_menu_unknown,remote_saved_after_isolated_home,remote_paid_saved_after_isolated_remote,remote_failed_resume_saved_after_paid,remote_healthy_saved_after_isolation,remote_paused_harvest_saved_after_isolation,remote_failed_same_tick_saved_after_isolation,remote_live_exit_after_isolation
 
 PLAYER_SETTING_MODES=('enable-mecha-construction-drones','disable-mecha-research-auto-supply',
@@ -233,6 +233,39 @@ class Live:
    'pausedSave','menuSave','normalClose')),backup,previous['sourceTick']),'rc07_previous_saved_primary_unproved')
   from preserve_quarantined import closed_caller_for_preservation
   closed_caller_for_preservation(Path(previous['rc07OriginalWriter']),previous['rc07QuarantineActionId'])
+
+ def assert_home_after_home_isolated(self,c,backup,depth=0):
+  need(type(depth)is int and 0<=depth<16,'home_save_chain_outside_bound')
+  isolation=c.get('homeAfterHomeIsolation') or {}
+  need(isolation and not c.get('homeAfterRemoteIsolation'),'home_save_isolation_evidence_ambiguous')
+  def frozen(key):
+   need(sha(isolation[key+'Path'])==isolation[key+'Sha256'],'frozen_home_save_evidence_changed')
+   return read(isolation[key+'Path'])
+  previous=frozen('previousConfig')
+  need(sha(previous['backupManifest'])==previous['backupManifestSha256'],'previous_home_backup_manifest_changed')
+  older=read(previous['backupManifest'])
+  need(older.get('complete') is True and older.get('verified') is True,'previous_home_backup_unproved')
+  for role in ('primary','lastExit'):
+   path=Path(previous['savePaths'][role]).resolve()
+   need(path==Path(c['savePaths'][role]).resolve(),'home_save_identity_changed')
+   rows=[row for row in older['rows'] if Path(row['originalPath']).resolve()==path];proof=older['latest'][role]
+   need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
+    'previous_home_backup_copy_changed')
+  if previous.get('homeAfterHomeIsolation'):
+   self.assert_home_after_home_isolated(previous,older,depth+1)
+  elif previous.get('homeAfterRemoteIsolation'):
+   self.assert_home_after_remote_isolated(previous,older)
+  else:
+   raise RuntimeError('previous_home_isolation_missing')
+  loaded=frozen('loadedSession')
+  need(loaded.get('saveName')==Path(previous['savePaths']['primary']).stem,'loaded_home_identity_changed')
+  caller=frozen('callerClose')
+  extra=verified_additional_readonly_rpc_count(c.get('additionalReadOnlyObservers',()),c.get('alreadyCountedRpcEventPaths',()))
+  need(type(caller.get('priorRpcCount'))is int and type(caller.get('requestCount'))is int
+   and type(c.get('priorRpcCount'))is int and c['priorRpcCount']>=caller['priorRpcCount']+caller['requestCount']+extra,
+   'home_save_additional_readonly_rpc_not_carried')
+  need(home_saved_after_isolated_home(c,previous,loaded,frozen('menuSave'),caller,
+   frozen('normalClose'),backup),'home_after_home_saved_isolation_unproved')
 
  def assert_surface_previous_remote_isolated(self,c):
   link=c.get('surfacePreviousRemoteIsolation') or {}
@@ -551,6 +584,8 @@ class Live:
    self.assert_home_unknowns_isolated(c,m);home_isolated=True
   if c.get('homeAfterRemoteIsolation'):
    self.assert_home_after_remote_isolated(c,m);home_isolated=True
+  if c.get('homeAfterHomeIsolation'):
+   self.assert_home_after_home_isolated(c,m);home_isolated=True
   if c.get('remoteSavedUnknownIsolation'):
    self.assert_remote_unknowns_isolated(c,m);home_isolated=True
   if c.get('remoteRoundtripPausedIsolation'):
