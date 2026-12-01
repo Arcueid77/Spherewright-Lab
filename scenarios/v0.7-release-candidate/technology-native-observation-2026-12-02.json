@@ -1,10 +1,10 @@
 {
   "sourceSha": "2671f0084162bcac2cd09a83269ff58630bb7fc8",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 138504362,
-  "originalCaptureSha256": "CFBECE2AE8D011F5FE06ACA7FB650080B3ED0FC548771D8674B182CE83B5031D",
+  "capturedAtGameTick": 138568471,
+  "originalCaptureSha256": "652A24B983C4A0546D4DBB902B403F22B8701AFF30E445E687AE965B35B21E4A",
   "completeNativeTechnologyCount": 315,
-  "scope": "Mature Home after coherent archive cold reload, ordinary production and actual gravity-matrix consumption. Current Native states and requirements.",
+  "scope": "Mature Home after the original Caph return, conserving native wired production and new gravity-matrix research. Current Native states and requirements.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 2160,
+      "hashUploaded": 2700,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
