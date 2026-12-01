@@ -1,7 +1,8 @@
-"""Verify the published historical per-ID cut; it is not a completion claim."""
+"""Verify the preserved Native technology cuts and the ledger’s current source."""
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from verify_catalog_ledgers import rows
@@ -12,7 +13,26 @@ FIELDS = ("techId", "name", "unlocked", "currentLevel", "maximumLevel", "hashUpl
           "matrixRequirements", "itemRequirements", "completionItemRewards")
 
 
-def verify(root, raw_path=None, catalog_raw_path=None):
+LATEST_OBSERVATION = "technology-native-observation-2026-12-02.json"
+
+
+def validate_entries(entries, identities, current=False):
+    fields = set(FIELDS) | ({"isQueued"} if current else set())
+    if not isinstance(entries, list) or [row.get("techId") for row in entries] != identities:
+        raise ValueError("technology_observation_identity_invalid")
+    for entry in entries:
+        if (set(entry) != fields or not isinstance(entry["name"], str)
+                or type(entry["unlocked"]) is not bool or type(entry["isLabTech"]) is not bool
+                or current and type(entry["isQueued"]) is not bool
+                or any(type(entry[k]) is not int or entry[k] < 0 for k in
+                       ("currentLevel", "maximumLevel", "hashUploaded", "hashRequired", "unlockTick"))
+                or any(not isinstance(entry[k], list) for k in
+                       ("prerequisiteTechIds", "unlockRecipeIds", "matrixRequirements", "itemRequirements",
+                        "completionItemRewards"))):
+            raise ValueError("technology_observation_shape_invalid")
+
+
+def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
     root = Path(root)
     observed = json.loads((root / "technology-native-observation-2026-12-01.json").read_text(encoding="utf-8"))
     attestation = json.loads((root / "catalog-coverage-2026-12-01.json").read_text(encoding="utf-8"))
@@ -26,14 +46,23 @@ def verify(root, raw_path=None, catalog_raw_path=None):
             or not isinstance(entries, list) or len(entries) != attestation.get("technologies")
             or [r.get("techId") for r in entries] != identities["technologies"]["ids"]):
         raise ValueError("technology_observation_identity_invalid")
-    for entry in entries:
-        if (set(entry) != set(FIELDS) or not isinstance(entry["name"], str)
-                or type(entry["unlocked"]) is not bool or type(entry["isLabTech"]) is not bool
-                or any(type(entry[k]) is not int or entry[k] < 0 for k in
-                       ("currentLevel", "maximumLevel", "hashUploaded", "hashRequired", "unlockTick"))
-                or any(not isinstance(entry[k], list) for k in
-                       ("prerequisiteTechIds", "unlockRecipeIds", "matrixRequirements", "itemRequirements"))):
-            raise ValueError("technology_observation_shape_invalid")
+    tech_ids = identities["technologies"]["ids"]
+    validate_entries(entries, tech_ids)
+    latest_path = root / LATEST_OBSERVATION
+    latest = None
+    ledger_entries = entries
+    if latest_path.exists():
+        latest = json.loads(latest_path.read_text(encoding="utf-8"))
+        if (latest.get("nativeVersion") != observed["nativeVersion"]
+                or latest.get("completeNativeTechnologyCount") != len(tech_ids)
+                or not re.fullmatch(r"[0-9a-f]{40}", latest.get("sourceSha", ""))
+                or not re.fullmatch(r"[0-9A-F]{64}", latest.get("originalCaptureSha256", ""))
+                or type(latest.get("capturedAtGameTick")) is not int
+                or latest["capturedAtGameTick"] <= observed["capturedAtGameTick"]):
+            raise ValueError("technology_observation_identity_invalid")
+        ledger_entries = latest.get("technologies")
+        validate_entries(ledger_entries, tech_ids, current=True)
+    for entry in ledger_entries:
         state = (f"{'是' if entry['unlocked'] else '否'}；{entry['currentLevel']} / {entry['maximumLevel']}；"
                  f"{entry['hashUploaded']} / {entry['hashRequired']} hash")
         row = ledger.get(entry["techId"])
@@ -93,14 +122,34 @@ def verify(root, raw_path=None, catalog_raw_path=None):
         by_id = {row["techId"]: row for row in original["technologies"]}
         if any({k: by_id[e["techId"]][k] for k in FIELDS} != e for e in entries):
             raise ValueError("technology_original_fields_changed")
+    if latest_raw_path is not None:
+        raw = Path(latest_raw_path).read_bytes()
+        if latest is None or hashlib.sha256(raw).hexdigest().upper() != latest["originalCaptureSha256"]:
+            raise ValueError("latest_technology_original_capture_changed")
+        original = json.loads(raw.decode("utf-8-sig"))
+        catalog = original["nativeTechnologyCatalog"]
+        if (not catalog["coverageComplete"] or catalog["coverageIssues"]
+                or catalog["declaredPrototypeCount"] != len(tech_ids)
+                or [row["techId"] for row in catalog["entries"]] != tech_ids
+                or not all(row["hasSaveState"] for row in catalog["entries"])
+                or original["capturedAtGameTick"] != latest["capturedAtGameTick"]
+                or sorted(original["technologies"], key=lambda row: row["techId"]) != ledger_entries):
+            raise ValueError("latest_technology_original_fields_changed")
+    latest_observation = None if latest is None else {
+        "sourceSha": latest["sourceSha"], "capturedAtGameTick": latest["capturedAtGameTick"],
+        "unlockedStates": sum(row["unlocked"] for row in ledger_entries),
+        "technologies": len(ledger_entries), "rawCaptureRechecked": latest_raw_path is not None,
+    }
     return {"passed": True, "technologyIds": len(entries), "capturedAtGameTick": observed["capturedAtGameTick"],
             "rawCaptureRechecked": raw_path is not None, "rawCatalogRechecked": catalog_raw_path is not None,
-            "scope": "historical observation, not final acceptance"}
+            "latestObservation": latest_observation, "scope": "recorded technology observations"}
+
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw", type=Path, help="Optional protected raw capture; never committed")
     parser.add_argument("--catalog-raw", type=Path, help="Optional protected raw item/recipe capture; never committed")
+    parser.add_argument("--latest-raw", type=Path, help="Optional protected current capture")
     args = parser.parse_args()
-    print(json.dumps(verify(Path(__file__).resolve().parent.parent, args.raw, args.catalog_raw), ensure_ascii=False))
+    print(json.dumps(verify(Path(__file__).resolve().parent.parent, args.raw, args.catalog_raw, args.latest_raw), ensure_ascii=False))

@@ -62,37 +62,11 @@ def recorded_catalog_attestation(root, coverage):
             "items": proof["items"], "recipes": proof["recipes"], "technologies": proof["technologies"]}
 
 
-def recorded_mature_technology_cut(root, coverage):
-    path = root / "technology-native-observation-2026-12-02.json"
-    if not path.exists():
-        return None
-    proof = json.loads(path.read_text(encoding="utf-8"))
-    manifest = json.loads((root / "catalog-identities.json").read_text(encoding="utf-8"))
-    technologies = proof["technologies"]
-    if (proof["completeNativeTechnologyCount"] != coverage["technologies"]
-            or [tech["techId"] for tech in technologies] != manifest["technologies"]["ids"]
-            or proof["nativeVersion"] != manifest["nativeVersion"]
-            or not re.fullmatch(r"[0-9a-f]{40}", proof["sourceSha"])
-            or not re.fullmatch(r"[0-9A-F]{64}", proof["originalCaptureSha256"])
-            or type(proof["capturedAtGameTick"]) is not int or proof["capturedAtGameTick"] < 0):
-        raise ValueError("recorded_mature_technology_cut_invalid")
-    ledger = rows(root / "technology-ledger.md")
-    for tech in technologies:
-        required_fields = ("currentLevel", "maximumLevel", "hashUploaded", "hashRequired")
-        if type(tech["unlocked"]) is not bool or any(type(tech[key]) is not int or tech[key] < 0 for key in required_fields):
-            raise ValueError("recorded_mature_technology_state_invalid")
-        unlocked = "是" if tech["unlocked"] else "否"
-        row = ledger[tech["techId"]]
-        expected = f"{unlocked}；{tech['currentLevel']} / {tech['maximumLevel']}；{tech['hashUploaded']} / {tech['hashRequired']} hash"
-        if row[1] != tech["name"] or row[4] != expected:
-            raise ValueError("recorded_mature_technology_ledger_differs")
-    return {"sourceSha": proof["sourceSha"], "capturedAtGameTick": proof["capturedAtGameTick"],
-            "unlockedStates": sum(tech["unlocked"] for tech in technologies), "technologies": len(technologies)}
-
-
 if __name__ == "__main__":
+    from verify_technology_observation import verify as verify_technology_observation
+
     base = Path(__file__).resolve().parent.parent
     coverage = verify(base)
     print(json.dumps({"passed": True, "seededIdCoverage": coverage,
                       "nativeCatalogAttestation": recorded_catalog_attestation(base, coverage),
-                      "recordedMatureTechnologyCut": recorded_mature_technology_cut(base, coverage)}, ensure_ascii=False))
+                      "recordedMatureTechnologyCut": verify_technology_observation(base)["latestObservation"]}, ensure_ascii=False))

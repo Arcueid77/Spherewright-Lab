@@ -4,7 +4,7 @@ import shutil
 import tempfile
 import unittest
 
-from verify_technology_observation import verify
+from verify_technology_observation import LATEST_OBSERVATION, verify
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -14,7 +14,7 @@ class TechnologyObservationTests(unittest.TestCase):
     def test_exact_id_cut_and_ledger_disagreement_are_detected(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
-            for name in ("technology-native-observation-2026-12-01.json", "catalog-coverage-2026-12-01.json",
+            for name in ("technology-native-observation-2026-12-01.json", LATEST_OBSERVATION, "catalog-coverage-2026-12-01.json",
                          "catalog-identities.json", "technology-ledger.md", "scope-native-evidence-2026-12-01.json"):
                 shutil.copyfile(ROOT / name, target / name)
             self.assertEqual(315, verify(target)["technologyIds"])
@@ -25,7 +25,7 @@ class TechnologyObservationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "scope_native_technology_mismatch"):
                 verify(target)
             shutil.copyfile(ROOT / scope_path.name, scope_path)
-            path = target / "technology-native-observation-2026-12-01.json"
+            path = target / LATEST_OBSERVATION
             data = json.loads(path.read_text(encoding="utf-8"))
             data["technologies"][0]["hashUploaded"] += 1
             path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
