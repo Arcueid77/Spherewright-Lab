@@ -14,6 +14,35 @@ FIELDS = ("techId", "name", "unlocked", "currentLevel", "maximumLevel", "hashUpl
 
 
 LATEST_OBSERVATION = "technology-native-observation-2026-12-02.json"
+REPEATING_NATIVE_MAXIMUM = 10000
+
+
+def summarize_level_progress(first_cut, current_cut, unresolved_scope):
+    """Interpret the supported Native save's current-level and completed flags."""
+    start = {row["techId"]: row for row in first_cut}
+    bounded = [row for row in current_cut if row["maximumLevel"] != REPEATING_NATIVE_MAXIMUM]
+    completed = [row["techId"] for row in bounded
+                 if row["unlocked"] and row["currentLevel"] == row["maximumLevel"]
+                 and row["hashUploaded"] >= row["hashRequired"]]
+    repeating = []
+    for row in current_cut:
+        if row["maximumLevel"] != REPEATING_NATIVE_MAXIMUM:
+            continue
+        baseline = start[row["techId"]]
+        if (baseline["maximumLevel"] != REPEATING_NATIVE_MAXIMUM or baseline["unlocked"]
+                or baseline["hashUploaded"] != 0 or row["currentLevel"] < baseline["currentLevel"]):
+            raise ValueError("native_repeat_stage_baseline_invalid")
+        repeating.append({
+            "techId": row["techId"], "firstRecordedRepeatLevel": baseline["currentLevel"],
+            "currentNativeLevel": row["currentLevel"],
+            "oneRepeatCompleted": row["currentLevel"] > baseline["currentLevel"],
+        })
+    if not set(unresolved_scope) <= set(start) or len(set(unresolved_scope)) != len(unresolved_scope):
+        raise ValueError("unresolved_technology_scope_ids_invalid")
+    return {"finiteAndOneShotNativeStates": len(bounded), "finiteAndOneShotCompleted": len(completed),
+            "repeatingNativeStates": len(repeating),
+            "repeatStatesWithOneLevelCompleted": sum(row["oneRepeatCompleted"] for row in repeating),
+            "repeatLevels": repeating, "unresolvedScopeTechIds": sorted(unresolved_scope)}
 
 
 def validate_entries(entries, identities, current=False):
@@ -69,6 +98,7 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
         if row is None or len(row) != 6 or row[1] != entry["name"] or row[4] != state:
             raise ValueError("technology_observation_ledger_mismatch")
     scope_path = root / "scope-native-evidence-2026-12-01.json"
+    unresolved_scope = []
     if scope_path.exists():
         scope = json.loads(scope_path.read_text(encoding="utf-8"))
         if (scope.get("sourceSha") != observed["sourceSha"] or scope.get("nativeVersion") != observed["nativeVersion"]
@@ -77,6 +107,7 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
                 or scope.get("itemCatalogCaptureSha256") != attestation.get("itemCaptureSha256")
                 or scope.get("itemCatalogTick") != attestation.get("itemTick")):
             raise ValueError("scope_native_identity_invalid")
+        unresolved_scope = scope.get("ordinaryScope20261202", {}).get("technologyIdsWithDirectOrTransitiveFogMatrixInputs", [])
         by_id = {e["techId"]: e for e in entries}
         scope_tech = scope.get("technologies")
         recipes = scope.get("recipes")
@@ -142,7 +173,8 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
     }
     return {"passed": True, "technologyIds": len(entries), "capturedAtGameTick": observed["capturedAtGameTick"],
             "rawCaptureRechecked": raw_path is not None, "rawCatalogRechecked": catalog_raw_path is not None,
-            "latestObservation": latest_observation, "scope": "recorded technology observations"}
+            "latestObservation": latest_observation, "scope": "recorded technology observations",
+            "nativeLevelProgress": summarize_level_progress(entries, ledger_entries, unresolved_scope)}
 
 
 

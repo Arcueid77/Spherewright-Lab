@@ -4,13 +4,24 @@ import shutil
 import tempfile
 import unittest
 
-from verify_technology_observation import LATEST_OBSERVATION, verify
+from verify_technology_observation import LATEST_OBSERVATION, summarize_level_progress, verify
 
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 class TechnologyObservationTests(unittest.TestCase):
+    def test_native_final_level_requires_completion_and_repeat_uses_the_next_level(self):
+        finite = dict(techId=2407, currentLevel=88, maximumLevel=88, hashUploaded=0, hashRequired=100, unlocked=False)
+        repeat = dict(techId=2106, currentLevel=6, maximumLevel=10000, hashUploaded=0, hashRequired=100, unlocked=False)
+        current = [dict(finite), dict(repeat, currentLevel=7)]
+        result = summarize_level_progress([finite, repeat], current, [])
+        self.assertEqual(1, result["finiteAndOneShotNativeStates"])
+        self.assertEqual(0, result["finiteAndOneShotCompleted"])
+        self.assertEqual(1, result["repeatStatesWithOneLevelCompleted"])
+        current[0].update(unlocked=True, hashUploaded=100)
+        self.assertEqual(1, summarize_level_progress([finite, repeat], current, [])["finiteAndOneShotCompleted"])
+
     def test_exact_id_cut_and_ledger_disagreement_are_detected(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
