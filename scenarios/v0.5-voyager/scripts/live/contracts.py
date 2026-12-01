@@ -1200,7 +1200,8 @@ def validate_steps(steps):
         'observe-sail-conversion':{'entity','count','orbitId','maximumSeconds','baselinePath','baselineSha256'},
         'observe-piler-aggregation':{'piler','input','output','itemId','maximumItems','maximumSeconds'},
         'observe-receiver-power':{'entity','starId','networkId','gameTicks','maximumSampleGapGameTicks','pollSeconds','maximumSeconds'},
-        'observe-rocket-arrival':{'entity','layerId','nodeId','maximumSeconds','baselinePath','baselineSha256'}}
+        'observe-rocket-arrival':{'entity','layerId','nodeId','maximumSeconds','baselinePath','baselineSha256'},
+        'blueprint-work':{'mode','expectedObjectCount','maximumSeconds'}}
     for index,step in enumerate(steps):
         kind=step.get('kind')
         if kind not in required or not ({'kind','role'}|required[kind])<=set(step):
@@ -1210,6 +1211,35 @@ def validate_steps(steps):
             if type(step['itemId']) is not int or step['itemId'] <= 0 or not (
                     type(anchor) is int and anchor > 0 or isinstance(anchor, str) and bool(anchor)):
                 raise ValueError('immutable_stack_identity_invalid')
+        if kind=='blueprint-work':
+            import math
+            mode=step['mode'];count=step['expectedObjectCount'];seconds=step['maximumSeconds']
+            poll=step.get('pollSeconds',2);settle=step.get('settleSeconds',600);batch=step.get('maximumObjectsToSubmit',count)
+            if (mode not in ('new','resume') or type(count)is not int or not 1<=count<=256
+                    or type(seconds)not in(int,float) or not 0<seconds<=7200
+                    or type(poll)not in(int,float) or not .5<=poll<=30
+                    or type(settle)not in(int,float) or not 0<settle<=1800
+                    or type(batch)is not int or not 1<=batch<=count):
+                raise ValueError('bounded_blueprint_work_required')
+            pause=step.get('pauseAfterCompleted')
+            if pause is not None and (type(pause)is not int or not 1<=pause<count):
+                raise ValueError('blueprint_pause_threshold_invalid')
+            if mode=='new':
+                source=step.get('source');site=step.get('site') or {};position=site.get('position') or {}
+                if (not isinstance(source,Mapping) or set(source) not in ({'code'},{'filePath','sha256'})
+                        or not all(isinstance(v,str) and v for v in source.values())
+                        or set(site)!={'position','quarterTurns'} or type(site.get('quarterTurns'))is not int
+                        or not 0<=site['quarterTurns']<=3 or set(position)!={'x','y','z'}
+                        or any(type(position[k])not in(int,float) or not math.isfinite(position[k]) for k in 'xyz')
+                        or 'buildId' in step or 'previousEvidence' in step):
+                    raise ValueError('explicit_blueprint_site_invalid')
+            else:
+                evidence=step.get('previousEvidence') or {}
+                if (not isinstance(step.get('buildId'),str) or not step['buildId']
+                        or not isinstance(evidence,Mapping) or set(evidence)!={'path','sha256'}
+                        or not all(isinstance(v,str) and v for v in evidence.values())
+                        or 'source' in step or 'site' in step):
+                    raise ValueError('exact_blueprint_resume_evidence_required')
         if kind=='build-resource' and any(type(step[key])is not int or step[key]<=0 for key in ('itemId','nodeId')):
             raise ValueError('immutable_resource_build_identity_invalid')
         if kind=='build-belt-between' and (any(not (type(step[key]) is int and step[key]>0 or isinstance(step[key],str) and bool(step[key]))
@@ -1310,6 +1340,23 @@ def validate_native_calls(steps,schemas):
             call('spherewright_prepare_build', dict(buildingItemId=step['itemId'],
                 expectedPlayerStateHash='schema-placeholder', preferredModelIndex=step['modelIndex']))
         elif kind=='read':call(step['tool'],step.get('arguments',{}))
+        elif kind=='blueprint-work':
+            placeholder='sha256:'+'a'*64
+            call('spherewright_get_player_state',{})
+            call('spherewright_get_blueprint_builds',dict(buildId='00000000-0000-4000-8000-000000000001'))
+            if step['mode']=='new':
+                call('spherewright_inspect_blueprint',dict(blueprintCode='BLUEPRINT:placeholder',
+                    site=dict(position=step['site']['position'],quarterTurns=step['site']['quarterTurns'],expectedPlayerStateHash=placeholder)))
+                call('spherewright_prepare_blueprint_build',dict(blueprintCode='BLUEPRINT:placeholder',site={},
+                    expectedStateHash=placeholder,expectedPlayerStateHash=placeholder,maximumObjectsToSubmit=step['expectedObjectCount']))
+            else:
+                call('spherewright_prepare_blueprint_build',dict(resumeBuildId=step['buildId'],
+                    expectedStateHash=placeholder,expectedPlayerStateHash=placeholder,maximumObjectsToSubmit=step['expectedObjectCount']))
+            call('spherewright_commit_blueprint_build',dict(planToken='placeholder',idempotencyKey='00000000-0000-4000-8000-000000000001'))
+            call('spherewright_get_action_result',dict(actionId='00000000-0000-4000-8000-000000000001'))
+            call('spherewright_prepare_cancel_blueprint',dict(buildId='00000000-0000-4000-8000-000000000001',
+                expectedStateHash=placeholder,pauseOnly=True))
+            call('spherewright_commit_cancel_blueprint',dict(planToken='placeholder',idempotencyKey='00000000-0000-4000-8000-000000000001'))
         elif kind=='observe-receiver-power':
             call('spherewright_get_session_state',{})
             call('spherewright_inspect_factory_entity',dict(objectId=1))
