@@ -96,7 +96,7 @@ class BlueprintExecutorTests(unittest.TestCase):
             commits = [e for e in f.events if e[0] == 'spherewright_commit_blueprint_build']
             self.assertEqual(1, len(commits))
             prepare = next(e[1] for e in f.events if e[0] == 'spherewright_prepare_blueprint_build')
-            self.assertEqual(3, prepare['maximumObjectsToSubmit'])
+            self.assertNotIn('maximumObjectsToSubmit', prepare)
 
     def test_unknown_original_keeps_its_full_reservation_and_is_never_replayed(self):
         with tempfile.TemporaryDirectory() as folder:

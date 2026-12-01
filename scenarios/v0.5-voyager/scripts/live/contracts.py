@@ -1342,16 +1342,18 @@ def validate_native_calls(steps,schemas):
         elif kind=='read':call(step['tool'],step.get('arguments',{}))
         elif kind=='blueprint-work':
             placeholder='sha256:'+'a'*64
+            batch=({'maximumObjectsToSubmit':step['maximumObjectsToSubmit']}
+                   if 'maximumObjectsToSubmit' in step else {})
             call('spherewright_get_player_state',{})
             call('spherewright_get_blueprint_builds',dict(buildId='00000000-0000-4000-8000-000000000001'))
             if step['mode']=='new':
                 call('spherewright_inspect_blueprint',dict(blueprintCode='BLUEPRINT:placeholder',
                     site=dict(position=step['site']['position'],quarterTurns=step['site']['quarterTurns'],expectedPlayerStateHash=placeholder)))
                 call('spherewright_prepare_blueprint_build',dict(blueprintCode='BLUEPRINT:placeholder',site={},
-                    expectedStateHash=placeholder,expectedPlayerStateHash=placeholder,maximumObjectsToSubmit=step['expectedObjectCount']))
+                    expectedStateHash=placeholder,expectedPlayerStateHash=placeholder,**batch))
             else:
                 call('spherewright_prepare_blueprint_build',dict(resumeBuildId=step['buildId'],
-                    expectedStateHash=placeholder,expectedPlayerStateHash=placeholder,maximumObjectsToSubmit=step['expectedObjectCount']))
+                    expectedStateHash=placeholder,expectedPlayerStateHash=placeholder,**batch))
             call('spherewright_commit_blueprint_build',dict(planToken='placeholder',idempotencyKey='00000000-0000-4000-8000-000000000001'))
             call('spherewright_get_action_result',dict(actionId='00000000-0000-4000-8000-000000000001'))
             call('spherewright_prepare_cancel_blueprint',dict(buildId='00000000-0000-4000-8000-000000000001',

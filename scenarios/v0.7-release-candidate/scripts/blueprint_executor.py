@@ -125,7 +125,8 @@ def execute(factory, step):
     remaining = expected_count - len(previous_ids)
     limit = step.get('maximumObjectsToSubmit', remaining)
     need(type(limit) is int and 1 <= limit <= remaining, 'blueprint_submission_window_invalid')
-    args['maximumObjectsToSubmit'] = limit
+    if 'maximumObjectsToSubmit' in step:
+        args['maximumObjectsToSubmit'] = limit
     plan = factory.call('spherewright_prepare_blueprint_build', args)
     planned = plan.get('blueprintBuild') or {}; site_objects = (planned.get('site') or {}).get('objects')
     build_id = planned.get('buildId')
