@@ -195,7 +195,9 @@ class Live:
    rows=[row for row in older['rows'] if Path(row['originalPath']).resolve()==path];proof=older['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'previous_remote_backup_copy_changed')
-  if previous.get('remoteRoundtripPausedIsolation'):
+  if previous.get('continuationProfile')=='rc07-saved-primary':
+   self.assert_rc07_primary_history_isolated(previous,older)
+  elif previous.get('remoteRoundtripPausedIsolation'):
    self.assert_remote_roundtrip_paused_isolated(previous,older)
   elif previous.get('remoteHealthySavedIsolation'):
    self.assert_remote_healthy_saved_isolated(previous,older)
@@ -205,6 +207,32 @@ class Live:
   need(loaded.get('saveName')==Path(previous['savePaths']['primary']).stem,'loaded_remote_identity_changed')
   need(home_saved_after_isolated_remote(c,previous,loaded,frozen('homeFlight'),frozen('homeSave'),
    frozen('menuSave'),frozen('normalClose'),backup),'home_return_saved_isolation_unproved')
+
+ def assert_rc07_primary_history_isolated(self,previous,backup):
+  """Retain the exact 0.7 paused-save chain before a distinct home return."""
+  import importlib.util
+  policy_path=Path(__file__).resolve().parents[3]/'v0.7-release-candidate'/'scripts'/'primary_save_policy.py'
+  spec=importlib.util.spec_from_file_location('spherewright_rc07_primary_policy',policy_path)
+  need(spec is not None and spec.loader is not None,'rc07_primary_policy_unavailable')
+  policy=importlib.util.module_from_spec(spec);spec.loader.exec_module(policy)
+  historical_path=previous['historicalIsolationConfigPath'];backup_path=previous['previousCompleteBackupPath']
+  need(sha(historical_path)==previous['historicalIsolationConfigSha256']
+   and sha(backup_path)==previous['previousCompleteBackupSha256'],'rc07_historical_isolation_changed')
+  historical=read(historical_path);prior_backup=read(backup_path)
+  self.assert_remote_healthy_saved_isolated(historical,prior_backup)
+  old=historical.get('originalUnknownActionsNeverReplayed') or ()
+  current=previous.get('originalUnknownActionsNeverReplayed') or ()
+  need(historical.get('originalActionsReconciled') is False and previous.get('originalActionsReconciled') is False
+   and bool(old) and len(set(old))==len(old)==len(current) and set(old)==set(current),
+   'rc07_original_unknowns_not_retained')
+  def frozen(key):
+   row=previous['rc07Evidence'][key]
+   need(sha(row['path'])==row['sha256'],'rc07_original_evidence_changed:'+key)
+   return read(row['path'])
+  need(policy.saved_primary_cut(*(frozen(key) for key in ('pausedCut','hydrogen','blue','red','research',
+   'pausedSave','menuSave','normalClose')),backup,previous['sourceTick']),'rc07_previous_saved_primary_unproved')
+  from preserve_quarantined import closed_caller_for_preservation
+  closed_caller_for_preservation(Path(previous['rc07OriginalWriter']),previous['rc07QuarantineActionId'])
 
  def assert_surface_previous_remote_isolated(self,c):
   link=c.get('surfacePreviousRemoteIsolation') or {}

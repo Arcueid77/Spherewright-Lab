@@ -62,6 +62,10 @@ class LatestSaveDriverTests(unittest.TestCase):
             self.assertIsInstance(validate.create_adapter(runtime), PrimarySavedFactory)
             names = {p.name for p in launch.qualified_inputs(runtime.config, Path(folder) / "input.json")}
             self.assertTrue({"primary_save_driver.py", "primary_save_policy.py"} <= names)
+            runtime.config.update(recoveryProfile="ordinary-owned-home", continuationProfile="rc07-home-after-primary")
+            self.assertEqual("Factory", type(run.create_adapter(runtime)).__name__)
+            names = {p.name for p in launch.qualified_inputs(runtime.config, Path(folder) / "input.json")}
+            self.assertIn("primary_save_policy.py", names)
 
     def driver(self, folder):
         driver = object.__new__(LatestSaveFactory)

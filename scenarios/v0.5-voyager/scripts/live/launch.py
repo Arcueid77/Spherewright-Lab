@@ -11,7 +11,7 @@ from mcp_client import validate_limits,MAX_STDOUT_BYTES,MAX_STDERR_BYTES
 
 def qualified_inputs(config, config_path):
     inputs=[Path(config_path),*ROOT.glob('*.py'),ROOT.parent/'startup_to_action.py',ROOT.parent/'geometry_request.py']
-    if config.get('recoveryProfile') == 'latest-saved-continuation' or config.get('continuationProfile') == 'rc07-saved-primary':
+    if config.get('recoveryProfile') == 'latest-saved-continuation' or config.get('continuationProfile') in ('rc07-saved-primary', 'rc07-home-after-primary'):
         inputs.extend((ROOT.parents[2]/'v0.7-release-candidate'/'scripts').glob('*.py'))
     return inputs
 
