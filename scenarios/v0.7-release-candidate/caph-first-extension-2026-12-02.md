@@ -1,0 +1,28 @@
+# Caph 原球层首轮延伸 / First extension of the existing Caph layer
+
+2026-12-02，唯一写入者使用产品 `5aa7ab956567d6b88f39ad149695bf4a57866b2a` 的 0.7.0 手动归档，在原有 Caph 成熟和平档完成一次普通赴 Caph II、投料、制造和发射。游戏版本为 `0.10.35.29151`。手动归档 SHA-256 为 `24aecccec26d85d18bc34ba5f0d20e04e76749cb23270bb8801c6df1ea123385`。 [准确产品 CI](https://github.com/Arcueid77/Spherewright/actions/runs/46702072125)
+
+| 现场 | 实读结果 |
+| --- | --- |
+| 原有球层 | star 4 / layer 1 / 半径 8000。四个同一原生快照分页分别覆盖原 3 节点、3 框架及 1 面，实交付 150/150 结构点和 224/224 壳面格。 |
+| 产线供料 | tick 138449826，8 个光子合并器 1404 从背包转入本地制造台 43 的太阳帆配方 70。tick 138449844，6 个框架材料 1125 转入制造台 46 的组件配方 81，背包余 4。两份回执都核对了扣料、入料和其他库存守恒。 |
+| 新节点 | tick 138451010，原生操作在原球层一次建成节点 4，增加 30 结构点容量。原结构、交付和背包均经原生回读验证。 |
+| 火箭 | tick 138451872，分拣器 125 实读携 1 枚火箭 1503，送向 Caph 唯一发射井 103。tick 138452686，发射井实读 1 枚在途，来源为 402，目标为球层 1 的节点 4。tick 138454516，在途回到 0、该节点实交付为 1/30。原三节点仍各 30/30。 |
+| 太阳帆 | 原轨道 1、唯一弹射器 64、初始轨道与在途均空。仓 45 的 10 张太阳帆经分拣器 132 和 73 正常进入弹射器。tick 138460928 实读 2 张在途、轨道仍为 0。tick 138462809，仓库、弹射库存、在途均为 0，轨道 1 实有 10 帆。tick 138463569，分拣器 132 的筛选恢复为原物品 1503。 |
+| 接收站 | Caph II 实体 128／发电组件 4／网 2，电力模式，无透镜、无增益，42 个样本日照强度均为 1。tick 138456696 至 138457296，最大采样间隔 18 tick，实发 **219120–219240 W**。新鲜光子模式准备在提交前由原生科技门拒绝，具体错误为 `ray_receiver_photon_product_locked`，接收站继续保持电力模式。 |
+| 普通保存 | tick 138454534 保存首次节点交付，tick **138463579** 保存首批发射与原筛选恢复。 |
+
+该批太阳帆入轨时尚无新的未填壳面。后续须取得全层原生成本、应力纬度、闭合拓扑及各对象完整交付，并在关机冷恢复后重核整球和实际接收功率。光子正向切换和产出需等待原生科技解锁。
+
+The `5aa7ab95` manual package extended the original Caph layer through Native operations in the mature peaceful save. The original paged capture reconciled 150/150 structure points and 224/224 shell cells. The local assemblers received eight photon combiners for sails and six pieces of frame material for Dyson sphere components. One rocket was seen in flight from planet 402 to newly created Layer 1 node 4, which subsequently reached 1/30. The sole ejector sent ten sails from existing storage into orbit 1. The sorter was restored to the rocket filter and the result was normally saved at **138463579**.
+
+With clear daylight, electricity mode and zero catalyst, receiver 128 generated **219120–219240 W** across 42 samples spanning 600 game ticks, with an 18-tick maximum gap. The fresh photon-mode preparation returned `ray_receiver_photon_product_locked` before commit. Full-layer closure and delivery, post-cold receiver output, and positive photon-mode production remain open.
+
+## 受保护证据的指纹 / Protected evidence fingerprints
+
+| 回执 / Capture | SHA-256 |
+| --- | --- |
+| 发射井与火箭在途 / Silo and in-flight rocket | `5c59f75a2581f28ebd0066ac0586a8df013318938e659d557bb02fb8aef7ec38` |
+| 同一发射井的目标结构点 / Target structure delivery | `627f452351edc1a688de2b4bc244c596c23cbb37ee5868b7c90e47580ed7fd9c` |
+| 最终太阳帆原生捕获 / Final Native sail observation | `4cf07d12b8a3ef5f06621377d16b42aa15eed1ddfe0463087314b6a1e3d1db09` |
+| 接收站原始样本 / Receiver samples | `6bc6b95f299a0f7d30b3b8e9270001012c9d1361a4c77f80e1d87ba10cd483c4` |
