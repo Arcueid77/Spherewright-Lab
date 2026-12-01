@@ -1,0 +1,14 @@
+{
+  "sourceSha": "3a6e0b93809f7cbfbcf2403c7e2b4aadc2205075",
+  "nativeVersion": "0.10.35.29151",
+  "itemTick": 137090008,
+  "technologyTick": 137090004,
+  "items": 175,
+  "recipes": 162,
+  "technologies": 315,
+  "allTechnologySaveStatesPresent": true,
+  "matchesSeededIds": true,
+  "scope": "Native catalogue coverage and captured raw state only; not item use, completion or release acceptance",
+  "itemCaptureSha256": "E5CB886CF532AC0572A53E8A460B748C74BEF14834C62667A5D73D81AB03C35A",
+  "technologyCaptureSha256": "C18077066E26D109125EE1485860B59A51C6D00CC834C830C42A0796691651AE"
+}

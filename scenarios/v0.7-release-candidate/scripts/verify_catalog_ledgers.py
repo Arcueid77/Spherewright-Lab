@@ -10,7 +10,7 @@ def rows(path):
         if not re.match(r"^\| [0-9]+ \|", line):
             continue
         parts = [p.strip() for p in re.split(r"(?<!\\)\|", line)[1:-1]]
-        if len(parts) != 4 and len(parts) != 5:
+        if len(parts) not in (4, 5, 6):
             raise ValueError("ledger_row_shape_invalid")
         item_id = int(parts[0])
         if item_id in found:
@@ -42,7 +42,28 @@ def verify(root):
     return results
 
 
+def recorded_catalog_attestation(root, coverage):
+    """Validate a committed summary, without pretending to re-read private Native captures."""
+    path = root / "catalog-coverage-2026-12-01.json"
+    if not path.exists():
+        return {"status": "not_yet_recorded"}
+    proof = json.loads(path.read_text(encoding="utf-8"))
+    manifest = json.loads((root / "catalog-identities.json").read_text(encoding="utf-8"))
+    if (proof.get("items") != coverage["items"] or proof.get("technologies") != coverage["technologies"]
+            or type(proof.get("recipes")) is not int or proof["recipes"] <= 0
+            or proof.get("nativeVersion") != manifest.get("nativeVersion")
+            or proof.get("matchesSeededIds") is not True or proof.get("allTechnologySaveStatesPresent") is not True
+            or not re.fullmatch(r"[0-9a-f]{40}", proof.get("sourceSha", ""))
+            or any(not re.fullmatch(r"[0-9A-F]{64}", proof.get(k, ""))
+                   for k in ("itemCaptureSha256", "technologyCaptureSha256"))
+            or any(type(proof.get(k)) is not int or proof[k] < 0 for k in ("itemTick", "technologyTick"))):
+        raise ValueError("recorded_catalog_attestation_invalid")
+    return {"status": "recorded_snapshot_not_live_rechecked", "sourceSha": proof["sourceSha"],
+            "items": proof["items"], "recipes": proof["recipes"], "technologies": proof["technologies"]}
+
+
 if __name__ == "__main__":
     base = Path(__file__).resolve().parent.parent
-    print(json.dumps({"passed": True, "seededIdCoverage": verify(base),
-                      "nativeCatalogCompleteness": "not_yet_verified"}, ensure_ascii=False))
+    coverage = verify(base)
+    print(json.dumps({"passed": True, "seededIdCoverage": coverage,
+                      "nativeCatalogAttestation": recorded_catalog_attestation(base, coverage)}, ensure_ascii=False))
