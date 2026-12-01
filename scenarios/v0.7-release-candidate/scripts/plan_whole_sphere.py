@@ -11,7 +11,10 @@ import json
 import math
 from pathlib import Path
 
-from verify_sphere_geometry import verify
+from verify_sphere_geometry import cross, dot, verify
+
+
+FRAME_CLEARANCE_SQUARED = .0027562499
 
 
 def unit(p):
@@ -28,6 +31,16 @@ def point_segment2(p, a, b):
     if size == 0: return chord2(p, a)
     t = max(0, min(1, sum((x-y)*d for x, y, d in zip(p, a, delta)) / size))
     return sum((x-(y+t*d))**2 for x, y, d in zip(p, a, delta))
+
+
+def point_arc2(point, start, end):
+    normal = unit(cross(start, end))
+    projection = tuple(p - dot(point, normal)*n for p, n in zip(point, normal))
+    if dot(projection, projection) > 1e-18:
+        foot = unit(projection)
+        if dot(cross(start, foot), normal) >= 0 and dot(cross(foot, end), normal) >= 0:
+            return chord2(point, foot)
+    return min(chord2(point, start), chord2(point, end))
 
 
 def build(layer):
@@ -67,7 +80,10 @@ def build(layer):
         for longitude in range(12):
             if latitude == 0 and longitude == 0:
                 ring[(latitude, longitude)] = 1; continue
-            latr = math.radians(latitude); lonr = origin + math.radians(longitude * 30)
+            # The north seam next to the preserved triangle needs a small
+            # longitude shift to clear original node 3 on the shorter arc.
+            longitude_degrees = longitude * 30 - (.495 if (latitude, longitude) == (30, 0) else 0.)
+            latr = math.radians(latitude); lonr = origin + math.radians(longitude_degrees)
             vector = (math.cos(latr)*math.cos(lonr), math.sin(latr), math.cos(latr)*math.sin(lonr))
             directions[virtual] = vector; ring[(latitude, longitude)] = virtual
             new_nodes.append(dict(localId=virtual, latitudeDegrees=latitude,
@@ -120,10 +136,11 @@ def build(layer):
     if min_node_chord2 < .0051122503 or max_edge_chord > .518 or max_face_centre_chord2 > .26832402*.6:
         raise ValueError(f'offline_native_geometry_bound_failed:node2={min_node_chord2:.8f},'
                          f'edge={max_edge_chord:.8f}:{max_edge},face2={max_face_centre_chord2:.8f}')
-    for a, b in edges:
-        if any(point_segment2(p, directions[a], directions[b]) < .0027562499
-               for i,p in directions.items() if i not in (a,b)):
-            raise ValueError('offline_node_frame_clearance_failed')
+    min_node_arc_clearance2 = min(
+        point_arc2(p, directions[a], directions[b])
+        for a, b in edges for i, p in directions.items() if i not in (a, b))
+    if min_node_arc_clearance2 < FRAME_CLEARANCE_SQUARED:
+        raise ValueError('offline_node_frame_clearance_failed')
     ordered_edges = sorted(edges)
     for index, (a,b) in enumerate(ordered_edges):
         for c,d in ordered_edges[index+1:]:
@@ -140,7 +157,8 @@ def build(layer):
         originalFrameIds=sorted(f['frameId'] for f in frames), originalShellId=shells[0]['shellId'],
         newNodes=new_nodes, edges=[list(x) for x in sorted(edges)], faces=faces,
         limits=dict(maxEdgeChord=max_edge_chord, maxFaceCentreChordSquared=max_face_centre_chord2,
-                    minNodeChordSquared=min_node_chord2))
+                    minNodeChordSquared=min_node_chord2,
+                    minNodeArcClearanceSquared=min_node_arc_clearance2))
 
 
 def synthetic_pages(plan):

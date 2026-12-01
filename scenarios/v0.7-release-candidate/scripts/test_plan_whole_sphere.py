@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from plan_whole_sphere import build, synthetic_pages
+from plan_whole_sphere import FRAME_CLEARANCE_SQUARED, build, synthetic_pages
 from verify_sphere_geometry import verify
 
 
@@ -20,6 +20,7 @@ class WholeSpherePlannerTests(unittest.TestCase):
         self.assertIn([1,2,3], plan['faces']); self.assertEqual([1,2,3], plan['originalFrameIds'])
         self.assertTrue(all(n['localId'] < 0 for n in plan['newNodes']))
         self.assertLessEqual(plan['limits']['maxEdgeChord'], .518)
+        self.assertGreater(plan['limits']['minNodeArcClearanceSquared'], FRAME_CLEARANCE_SQUARED)
         self.assertLessEqual(plan['limits']['maxFaceCentreChordSquared'], .26832402*.6)
         plan['_originalPositions']={n['nodeId']:n['position'] for n in layer['nodes']}
         result=verify(synthetic_pages(plan))
