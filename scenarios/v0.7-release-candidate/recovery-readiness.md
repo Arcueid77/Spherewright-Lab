@@ -2,9 +2,9 @@
 
 本页保留 2026-12-01 的恢复准备与历史停机边界；当前现场以[活动交接](../../operations/active-handoff.md)为准。所有者已授权在成熟自有档正常保存和恢复；不得回滚或覆盖较新进度。完整私有路径、票据、原动作和回执留在受保护本地目录。
 
-## 当前运行边界 / Current running boundary
+## 首次 0.7 运行边界（历史） / Initial 0.7 running boundary (historical)
 
-已实装 `9cff09f6` 的同源组件，并由唯一写入者从主档 **136893004** 冷恢复；该次实测的首笔钛块转运与科研队列保留见[接续记录](recovery-2026-12-01.md)。目前同一成熟档仍在母星运行，活动交接记录最新主档保存与独立副本；其后的现场不可回退。Lab 现选定的后续源码与正在运行的安装组件分别记录在 `source-lock.json`。
+首次实装 `9cff09f6` 的同源组件时，唯一写入者从主档 **136893004** 冷恢复，并实测首笔钛块转运与科研队列保留。Lab 根目录 source lock 记录后续选定源码与当期实装组件。 [接续记录](recovery-2026-12-01.md) [活动交接](../../operations/active-handoff.md)
 
 ## 恢复前停机边界（历史） / Pre-recovery stopped boundary (historical)
 
