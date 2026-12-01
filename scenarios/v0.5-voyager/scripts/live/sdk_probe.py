@@ -59,6 +59,9 @@ def main():
                 restoreRenamedLastExitIdentity=True,expectedRenamedLastExitContentHash='sha256:'+'a'*64)))
         for mode in ('disable-mecha-research-auto-supply','enable-mecha-research-auto-supply'):
             cases.append(('spherewright_prepare_configure_building',dict(ctx,entityId=0,recipeId=0,mode=mode,expectedFactoryStateHash=h)))
+        if 'terrainFoundationPosition' in schemas['spherewright_prepare_configure_building']['properties']:
+            cases.append(('spherewright_prepare_configure_building',dict(ctx,entityId=0,recipeId=0,
+                mode='terrain-foundation',expectedFactoryStateHash=h,terrainFoundationPosition=dict(x=0.,y=200.,z=0.))))
         cases.append(('spherewright_prepare_configure_building',dict(ctx,entityId=0,recipeId=0,
             mode='enable-mecha-warper-auto-supply',expectedFactoryStateHash=h)))
         cases.append(('spherewright_prepare_resume_owned_game',dict(resumeToken='synthetic-offline-token',recoveryMode='default')))
