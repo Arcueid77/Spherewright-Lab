@@ -8,7 +8,7 @@ from evidence import read,sha,need,actual_prior_rpc_count,verified_additional_re
 from runtime import Runtime
 from factory import Factory
 from mcp_client import Client
-from contracts import validate_steps,validate_native_calls,completed_home_window_admitted
+from contracts import validate_steps,validate_native_calls,completed_home_window_admitted,known_failed_gas_arrival
 import startup_to_action as gate
 
 def main():
@@ -58,7 +58,12 @@ def main():
         validate_steps(c['initialSteps']);validate_native_calls(c['initialSteps'],a.schemas)
         s=a.call('spherewright_get_session_state',{})
         expected_planet=c.get('attachmentPlanetId',original['localPlanetId'])
-        if expected_planet!=original['localPlanetId']:
+        gas_failure=c.get('knownGasArrivalFailure')
+        if gas_failure is not None:
+            need(c.get('recoveryProfile')=='ordinary-owned-home' and home_window is None
+                and 'completedPlanetTransition' not in c and expected_planet!=original['localPlanetId']
+                and expected_planet in c['authorizedPlanetIds'],'known_gas_attachment_scope_invalid')
+        elif expected_planet!=original['localPlanetId']:
             proof=c['completedPlanetTransition'];need(sha(proof['path'])==proof['sha256'],'original_arrival_receipt_changed')
             arrival=read(proof['path']);native=arrival.get('voyagerFlightReadback') or {}
             need(arrival['terminal'] and arrival['succeeded'] and arrival['sessionId']==original['sessionId']
@@ -70,12 +75,22 @@ def main():
         player=a.player();physics=player.get('nativePhysics') or {}
         need(physics.get('currentOrderPresent') is False and physics.get('queuedOrderCount')==0,
             'current_native_order_ownership_unproved')
+        if gas_failure is not None:
+            def frozen_gas(key):
+                ref=gas_failure[key]
+                need(sha(ref['path'])==ref['sha256'],'original_gas_flight_evidence_changed')
+                return read(ref['path'])
+            gas_evidence=[frozen_gas(key) for key in ('prepareRequest','prepareResponse','plan','commitRequest','accepted','terminal')]
+            need(known_failed_gas_arrival(original,*gas_evidence,s,player),'original_failed_gas_arrival_not_retained')
         process=a.process();need(process is not None and process['Id']==a.pid,'original_live_process_changed')
-        r.put('attached-existing-session.private.json',dict(passed=True,sessionId=s['sessionId'],gameProcessId=a.pid,
+        attached=dict(passed=True,sessionId=s['sessionId'],gameProcessId=a.pid,
             gameTick=s['gameTick'],priorRpcCount=prior_count,remainingRpc=remaining,
             originalDeadlineUtc=original_deadline or deadline.isoformat(),effectiveCallerDeadlineUtc=deadline.isoformat(),
             completedHomeWindowGranted=home_window is not None,
-            noLoad=True,noSave=True,noLaunch=True,noTickRefund=True,noStartupClockReset=True,sourceSha=c['sourceSha']))
+            noLoad=True,noSave=True,noLaunch=True,noTickRefund=True,noStartupClockReset=True,sourceSha=c['sourceSha'])
+        if gas_failure is not None:
+            attached['retainedKnownGasArrivalFailure']=True
+        r.put('attached-existing-session.private.json',attached)
         if c.get('continueRefusedStartup') is True:
             report=read(origin/'startup-report.private.json')
             need(not report['passed'] and not report['unresolved_commit']

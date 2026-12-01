@@ -1,5 +1,8 @@
 """Interpret public DTO variants without inventing missing evidence."""
 
+import math
+
+
 def owned_saved_recovery_context(config):
     if config.get('recoveryMode')=='authorize_remote_primary_recovery' and config.get('sourceRole')=='lastExit':return True
     if (config.get('recoveryProfile')=='ordinary-owned-remote'
@@ -493,6 +496,59 @@ def home_saved_after_isolated_remote(config, previous, loaded, flight, home_save
         and closed.get('passed') is True and closed.get('gameStopped') is True
         and backup.get('complete') is True and backup.get('verified') is True
         and saved_home_source_covers(config,backup,menu_tick))
+
+
+def known_failed_gas_arrival(loaded, prepare_request, prepared_response, plan, commit_request, accepted,
+                             receipt, current, player):
+    """Bind an expired gas arrival to the living player in the same running world."""
+    request = prepare_request.get('arguments') or {}
+    commit = commit_request.get('arguments') or {}
+    result = (prepared_response.get('response') or {}).get('result')
+    destination = request.get('destinationPlanetId')
+    origin = loaded.get('localPlanetId')
+    session = loaded.get('sessionId')
+    action = accepted.get('actionId')
+    start = receipt.get('startedAtGameTick')
+    tick = receipt.get('completedAtGameTick')
+    source_tick = loaded.get('gameTick')
+    observed_tick = player.get('capturedAtGameTick')
+    key = commit.get('idempotencyKey')
+    token = plan.get('planToken')
+    physics = player.get('nativePhysics') or {}
+    speed = player.get('speed')
+    core = player.get('coreEnergy')
+    return (
+        type(origin) is int and type(destination) is int and origin > 0 and destination > 0 and origin != destination
+        and isinstance(action, str) and bool(action) and isinstance(session, str) and bool(session)
+        and isinstance(key, str) and bool(key) and isinstance(token, str) and bool(token)
+        and prepare_request.get('tool') == 'spherewright_prepare_interplanetary_flight'
+        and request.get('planetId') == commit.get('planetId') == receipt.get('planetId') == origin
+        and request.get('sessionId') == commit.get('sessionId') == receipt.get('sessionId') == session
+        and request.get('useGasAtmosphere') is True
+        and prepared_response.get('toolError') is False and (prepared_response.get('response') or {}).get('success') is True
+        and result == plan and plan.get('prepared') is True and plan.get('commitAllowedNow') is True
+        and plan.get('actionKind') == 'interplanetary-flight' and plan.get('plannedGasAtmosphereFlight') == 'arrival'
+        and commit_request.get('tool') == 'spherewright_commit_interplanetary_flight'
+        and commit.get('planToken') == token and accepted.get('idempotencyKey') == receipt.get('idempotencyKey') == key
+        and accepted.get('accepted') is True and accepted.get('idempotentReplay') is False
+        and accepted.get('actionKind') == receipt.get('actionKind') == 'interplanetary-flight'
+        and receipt.get('actionId') == action and receipt.get('terminal') is True and receipt.get('succeeded') is False
+        and receipt.get('state') == 'recovery_required' and receipt.get('recoveryRequired') is True
+        and receipt.get('voyagerFlightReadback') is None
+        and receipt.get('message') == (
+            f'Native flight on gas planet {destination} did not reach stable atmospheric Fly state within the bounded settling window.')
+        and loaded.get('gameLoaded') is True and loaded.get('ownedBySpherewright') is True and loaded.get('writesAllowed') is True
+        and current.get('gameLoaded') is True and current.get('ownedBySpherewright') is True and current.get('writesAllowed') is True
+        and current.get('sessionId') == player.get('sessionId') == session
+        and current.get('localPlanetId') == player.get('planetId') == destination
+        and player.get('movementState') == 'Fly' and player.get('isAlive') is True
+        and player.get('isOnPlanet') is True and player.get('isFlying') is True and player.get('isSailing') is False
+        and all(type(value) is int for value in (source_tick, start, tick, current.get('gameTick'), observed_tick))
+        and 0 <= source_tick <= start < tick <= current['gameTick'] <= observed_tick
+        and type(speed) in (int, float) and 0 <= speed <= .25
+        and type(core) in (int, float) and math.isfinite(core) and core >= 120_000_000
+        and physics.get('currentOrderPresent') is False and physics.get('queuedOrderCount') == 0
+    )
 
 
 def home_saved_after_isolated_home(config, previous, loaded, menu_save, caller_close, closed, backup):
