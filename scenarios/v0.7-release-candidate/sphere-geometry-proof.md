@@ -1,6 +1,6 @@
 # 整球几何与交付核对 / Whole-sphere geometry and delivery
 
-该核对器分开报告实机拓扑、几何闭合与交付。原有球层已用四个同快照分页核对，0.7 的首枚新增火箭交付一个结构点。两个结果都只覆盖 Caph 的现有局部，整球闭合和完全交付仍待完成。 [首轮延伸与分页证据](caph-first-extension-2026-12-02.md)
+该核对器分开报告实机拓扑、几何闭合与交付。`7e70b58c` 冷读后以五个同快照页核对 Caph 原层，实有 **5 节点、6 框架、2 壳**。新的局部壳面已有交付，整球闭合及全量交付仍待完成。 [首轮延伸与分页证据](caph-first-extension-2026-12-02.md) [冷读证据](recovery-2026-12-01.md)
 
 产品 `f88978fd` 起支持对同一原生捕获分页读取球层。保留每一页的原 MCP 回执，再将其中的 `layerPage` 对象交给 [离线核对器](scripts/verify_sphere_geometry.py)：
 
@@ -18,7 +18,7 @@ python scenarios/v0.7-release-candidate/scripts/verify_sphere_geometry.py <page-
 
 [离线规划器](scripts/plan_whole_sphere.py)以明确指定的历史三节点／三框架／一壳原生读取为输入，保留原三角面，生成使用负数临时引用的新节点和面。对 Caph 的历史 tick **136893079** 切面，候选为 **67 节点、149 框架、84 壳面**，其中原三节点、三框架与一壳继续保留。以合成数据输入几何核对器，得到闭合、两极覆盖和 **4π** 球面面积，交付为 false。离线检查的最大边弦长 **0.5176381**、最大面中心弦长平方 **0.138446**、最小节点间弦长平方 **0.010937**，并筛查节点到非关联框架的最小间距；这些只是源码阈值下的候选筛查。
 
-极区节点需要应力纬度解锁至 **90°**。实际执行前必须重新读取同一层，逐批走原生设计预览与单动作新鲜准备，核算每根框架的原生火箭需求和每个壳面的原生单元需求，核对已有壳不被覆盖。离线网格、合成页、估算阈值均不是 Native 准许、施工、资源成本、全交付或冷恢复证据；当前仍只有原有局部三角壳。
+极区节点需要应力纬度解锁至 **90°**。实际执行前重新读取同一层，逐批走原生设计预览与单动作新鲜准备，核算每根框架的原生火箭需求和每个壳面的原生单元需求，核对已有壳保持原状。整层验收需要已建拓扑、原生预算、实际交付及冷恢复的同版记录。
 
 ## 2026-12-02 整球原生预算 / Native full-layer budget
 
@@ -34,6 +34,12 @@ python scenarios/v0.7-release-candidate/scripts/verify_sphere_geometry.py <page-
 同版于 tick **138536783** 额外核对与既有边 **2↔3** 相邻的四步子图。临时节点 −25、两条框架及壳面 `[2, −25, 3]` 均在当前 **15°** 原生科技内，完整几何预检通过。成本分别为 30、120、120 结构点及 792 壳面单元，已计入上表整层需求。回执 SHA-256 为 `D50BE02134BE6228092F86C61D6888F18011E861894A047D27FE6D75DA5507BF`。实机运行将按实际节点 ID 绑定壳面，单独核对原生施工和交付。支持版本的 `DysonSphereLayer` 只由已交满自身结构点的节点发出吸附订单，`DysonSwarm` 在订单后再经历 14400 原生 tick 才交付。
 
 到达原有返航能量储备后，`1↔4` 赤道框架于 **138544787** 实建为原生框架 **4**。终态回执验证原拓扑存续、背包守恒和结构容量实增 **140**，普通主档保存于 **138544797**。施工回执 SHA-256 `694D847A64EEBD9E8A8049FAA681B99FF56FECEB93C76F4293111B696E648ACC`。这 140 点已纳入整层原火箭需求，交付继续以原生逐项读数核验。
+
+### 原层冷读及局部交付 / Cold read and partial delivery
+
+`7e70b58c` 从母星通过 `observedStarId=4` 读取 Caph。**138570512** 的五页同一快照核对 **5 节点、6 框架、2 壳**，结构 **153/590**，壳格 **234/1016**。原壳 **224/224**，新壳 **10/792**。**138572018–138572882** 的 **64** 次观察均为正功率，最大采样间隔 **16 tick**，接收站 128 电力模式下 **222600–612420 W**，日照 **1** 且无透镜增益。同期原层实交达 **236/1016**。完成整层后仍需同一层闭合、各对象足额实交，并在再一次冷读后采样。 [原生记录与回执哈希](recovery-2026-12-01.md)
+
+Five pages from one `7e70b58c` cold snapshot at **138570512** reconciled the existing Caph layer and read **153/590** structure points and **234/1016** cells. The first shell was **224/224** and the second **10/792**. In the subsequent **864-tick** window, all **64** samples from receiver 128 showed **222600–612420 W**, with a maximum sampling gap of **16 ticks**, full sunlight and no catalyst. The layer reached **236/1016** delivered cells. The complete-sphere acceptance requires the closed same layer, full delivery by object and another cold power sample. [Native receipts](recovery-2026-12-01.md)
 
 ## English
 
