@@ -14,6 +14,16 @@ python scenarios/v0.7-release-candidate/scripts/verify_sphere_geometry.py <page-
 
 八组离线测试涵盖闭合球、386 对象的四页细分球、缺面、部分交付、混合捕获、重复对象、曲线框架和退化面；它们验证算法处理合成输入，不证明游戏内已建或已交付。工具不能独立验证 JSON 的来源，原 MCP 回执、游戏版本与存档身份必须另行保留。
 
+## 同层整球候选网格 / Candidate mesh on the same layer
+
+[离线规划器](scripts/plan_whole_sphere.py)以明确指定的历史三节点／三框架／一壳原生读取为输入，保留原三角面，生成使用负数临时引用的新节点和面。对 Caph 的历史 tick **136893079** 切面，候选为 **67 节点、149 框架、84 壳面**，其中原三节点、三框架与一壳继续保留。以合成数据输入几何核对器，得到闭合、两极覆盖和 **4π** 球面面积，交付为 false。离线检查的最大边弦长 **0.5176381**、最大面中心弦长平方 **0.138446**、最小节点间弦长平方 **0.010937**，并筛查节点到非关联框架的最小间距；这些只是源码阈值下的候选筛查。
+
+极区节点需要应力纬度解锁至 **90°**。实际执行前必须重新读取同一层，逐批走原生设计预览与单动作新鲜准备，核算每根框架的原生火箭需求和每个壳面的原生单元需求，核对已有壳不被覆盖。离线网格、合成页、估算阈值均不是 Native 准许、施工、资源成本、全交付或冷恢复证据；当前仍只有原有局部三角壳。
+
 ## English
 
 This is an acceptance helper, not evidence that the sphere exists. It checks retained pages from one Native capture, deduplicates matching object IDs, and separately reports geometric closure and actual delivery. Its proof is limited to short non-Euler geodesic frames and strictly convex hemispherical faces. It rejects incomplete, ambiguous or unsupported inputs. Eight offline tests use synthetic meshes, including a 386-object sphere split across four pages; real game evidence, a second check after a cold load, and sustained receiver power remain outstanding.
+
+## Candidate mesh on the existing layer
+
+The [offline planner](scripts/plan_whole_sphere.py) preserves the original small triangle and proposes **67 nodes, 149 frames and 84 shells** from the historical Caph cut. Synthetic geometry checks cover both poles and 4π steradians with delivery explicitly false. This is a plan only: fresh Native design and per-step previews, 90-degree stress capability, actual rocket/cell costs, construction, delivery and cold-reload evidence remain required.
