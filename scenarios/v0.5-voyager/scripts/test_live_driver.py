@@ -1056,6 +1056,16 @@ class LiveDriverTests(unittest.TestCase):
    validate_steps([dict(kind='operation',role='bad',prepareTool='spherewright_prepare_save',arguments={},
     reads=[dict(name='bad',tool='spherewright_commit_save')])])
 
+ def test_candidate_blueprint_executor_is_bound_before_any_action(self):
+  from unittest.mock import patch
+  config=dict(existingEntities={},continuationProfile='rc07-home-after-primary')
+  a=Factory(SimpleNamespace(config=config));bound=a.blueprint_execute
+  self.assertTrue(callable(bound))
+  with patch('blueprint_executor.execute',side_effect=AssertionError('late code replacement')):
+   self.assertIs(a.blueprint_execute,bound)
+  old=Factory(SimpleNamespace(config=dict(existingEntities={})))
+  self.assertIsNone(old.blueprint_execute)
+
  def test_only_explicit_unaccepted_stale_reprepares_with_new_evidence_role(self):
   from unittest.mock import patch
   a=Factory.__new__(Factory);a.active=None;seen=[];health=[];receipts=[]

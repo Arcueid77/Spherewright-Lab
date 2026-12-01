@@ -140,6 +140,17 @@ class BlueprintExecutorTests(unittest.TestCase):
             self.assertEqual({}, f.material_holds)
             self.assertEqual(1, sum(e[0] == 'spherewright_commit_cancel_blueprint' for e in f.events))
             self.assertEqual(ACTION, f.records['bp-settled-proof.private.json']['originalActionId'])
+            self.assertTrue(f.records['bp-settled-proof.private.json']['midpointPauseAchieved'])
+
+    def test_explicit_smaller_batch_stops_without_claiming_whole_completion(self):
+        with tempfile.TemporaryDirectory() as folder:
+            f = FakeFactory(folder); f.current = progress(2, 'paused')
+            step = self.step(); step['maximumObjectsToSubmit'] = 2
+            result = execute(f, step)
+            self.assertEqual('paused', result['phase']); self.assertEqual({2001: 2}, f.used)
+            self.assertEqual(1, f.records['bp-settled-proof.private.json']['progress']['objects'].count(unsent(2)))
+            prepare = next(e[1] for e in f.events if e[0] == 'spherewright_prepare_blueprint_build')
+            self.assertEqual(2, prepare['maximumObjectsToSubmit'])
 
     def test_resume_reconciles_previous_receipt_without_recharging_it(self):
         with tempfile.TemporaryDirectory() as folder:

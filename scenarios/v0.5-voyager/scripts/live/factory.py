@@ -81,6 +81,15 @@ class Factory(Live):
  def __init__(self,runtime):
   super().__init__(runtime);self.refs=dict(runtime.config['existingEntities']);self.used={int(k):v for k,v in runtime.config.get('materialUsedAtHandoff',{}).items()}
   self.material_holds=dict(runtime.config.get('materialReservationsAtHandoff',{}))
+  self.blueprint_execute=None
+  if runtime.config.get('continuationProfile')=='rc07-home-after-primary':
+   # Import before any game action, so the detached launch's frozen input
+   # audit covers the exact executor that will later receive a blueprint.
+   import sys
+   from pathlib import Path
+   sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'v0.7-release-candidate'/'scripts'))
+   from blueprint_executor import execute
+   self.blueprint_execute=execute
 
  def read_args(self,tool,args):
   schema=self.schemas[tool];automatic={k:v for k,v in self.ctx.items() if k in schema['properties']}
@@ -192,13 +201,8 @@ class Factory(Live):
   if kind=='save-close':self.cleanup_known_state();return
   self.state()
   if kind=='blueprint-work':
-   # The candidate-specific adapter uses the same sole caller and Native MCP;
-   # the shared historical 0.5 generic paid-resume guard remains unchanged.
-   import sys
-   from pathlib import Path
-   sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'v0.7-release-candidate'/'scripts'))
-   from blueprint_executor import execute
-   return execute(self,s)
+   need(self.blueprint_execute is not None,'frozen_candidate_blueprint_executor_required')
+   return self.blueprint_execute(self,s)
   if kind=='operation':return self.native_operation(s)
   if kind=='prepare-only':return self.native_operation(s,commit_requested=False)
   if kind=='observe-sail-conversion':return observe_sails(self,s)

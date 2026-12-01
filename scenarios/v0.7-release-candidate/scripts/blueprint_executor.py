@@ -209,6 +209,9 @@ def execute(factory, step):
     factory.runtime.put(role + '-settled-proof.private.json', dict(buildId=build_id, originalActionId=original,
         originalResult=result, stopResult=stop_result, progress=progress, previousCompleted=len(previous_ids),
         newlyCompleted=len(new_ids), actualSpentByItem=dict(spent), materialUsed=new_used,
+        requestedMidpointPause=step.get('pauseAfterCompleted'),
+        midpointPauseAchieved=(stop_result is not None and progress.get('phase')=='paused' and observed['remaining']>0)
+            if step.get('pauseAfterCompleted') is not None else None,
         sameBuildNoReplay=True, externalSupplyAndOutputStillUnproved=True))
     factory.used = new_used
     for item in budget: factory.material_holds.pop(original + ':' + str(item))
