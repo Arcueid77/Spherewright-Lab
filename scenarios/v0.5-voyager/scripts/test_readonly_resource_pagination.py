@@ -1,9 +1,14 @@
 import copy
+import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parent/'live'))
+import read_only
+from evidence import sha
 from read_only import collect_resource_pages
 
 
@@ -38,6 +43,18 @@ class ResourcePaginationTests(unittest.TestCase):
             pages=copy.deepcopy(self.pages);mutate(pages)
             with self.subTest(reason=reason),self.assertRaisesRegex(RuntimeError,reason):self.run_pages(pages)
         with self.assertRaisesRegex(RuntimeError,'page_bound_reached'):self.run_pages(maximum=1)
+
+    def test_large_explicit_selection_is_bounded_before_a_client_starts(self):
+        with tempfile.TemporaryDirectory() as folder:
+            plan=Path(folder)/'plan.json';q=dict(name='entity',tool='spherewright_inspect_factory_entity',arguments={'objectId':1})
+            def run(count,samples=1):
+                plan.write_text(json.dumps({'queries':[q]*count,'sampleCount':samples}),encoding='utf-8')
+                args=['read_only.py','unused-config','unused-sha',str(plan),sha(plan),str(Path(folder)/'out')]
+                with patch.object(sys,'argv',args),patch.object(read_only,'Runtime',side_effect=RuntimeError('envelope_passed')):
+                    read_only.main()
+            with self.assertRaisesRegex(RuntimeError,'envelope_passed'):run(154)
+            with self.assertRaisesRegex(RuntimeError,'rejects_prepare_or_commit'):run(257)
+            with self.assertRaisesRegex(RuntimeError,'query_budget_exceeded'):run(154,7)
 
 
 if __name__=='__main__':unittest.main()
