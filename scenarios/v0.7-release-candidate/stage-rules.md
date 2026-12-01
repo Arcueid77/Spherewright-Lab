@@ -17,7 +17,7 @@
 | 档案 | 当前事实 | 验收目标 |
 | --- | --- | --- |
 | 新和平自有档 | 尚未创建；须使用拟晋升 1.0 的最终工件。与成熟档是独立世界。 | 正常制造首颗电磁矩阵，保存、读档并验证进度；新档验收到此结束。 |
-| Caph 成熟自有档 | 见[基线与验收清单](baselines-and-acceptance.md)。最新 LastExit 较主档新，且两者的原生世界创建字段一致；已建立完整保护副本。 | 在同一球层完成全包围球壳，并在同一档完成科技、产物、150 对象蓝图和第二档可靠性验收。 |
+| Caph 成熟自有档 | 见[基线与验收清单](baselines-and-acceptance.md)。初始 LastExit 较主档新，且两者的原生世界创建字段一致。当前主档和 LastExit 及保护集以活动交接页为准。 | 在同一球层完成全包围球壳，并在同一档完成科技、产物、150 对象蓝图和第二档可靠性验收。 |
 
 每次加载前重新核对当前主档、LastExit、身份、进度、完整备份和原动作状态；若任一结果比本记录更新，以实际最新受保护进度为准。不得仅凭相同 tick 判定世界身份，也不得把读取或备份视作游戏内冷恢复证明。
 
@@ -37,4 +37,6 @@
 
 射线接收站已有状态观察，包括电力和光子模式信息，但截至该源码公开配置模式没有接收站模式写入。对当前原生程序集的只读研究发现，原生切回发电时会清空光子缓存并将整数部分尝试交还玩家；切到光子模式还要求原生产物已解锁。实现须证明真实原生路径、缓存和背包守恒、科技、绑定及回读，不能直接改写游戏缓冲或假设切换无副作用。整条光子链仍待实机证明。
 
-戴森观察现有限制每次的层、节点、框架、壳面和边界数量，接口只能按整层选择，不能在同一层内分页；必须确认候选整球能完整读取，或实现同拓扑的安全分段。逐 ID 原生目录、存档当前科技及各物品使用证据尚未建立。首要工作是保全最新档、证明或修复这些能力，并在具备实际条件时优先启动耗时生产或科研。
+初始戴森观察只能按整层选择，存在单次读取截断风险。初始逐 ID 原生目录、存档科技与物品使用证据也需建立。
+
+当前开发源码已提供同拓扑的戴森层分页、射线接收站原生模式配置、玩家蓝图分页和存档容量检查。315 个科技状态已在成熟档冷读，物品证据逐 ID 维护。实际整球、光子链、所有科技与物品、最终包下的蓝图及可靠性均按验收清单核对。/ Development sources expose snapshot-bound Dyson pages, Native ray-receiver mode configuration, player blueprint pages and save-specific capacity checks. The mature cold read covers all 315 technology states, and item evidence is tracked per ID. Use the acceptance checklist for the full sphere, photon chain, all technologies and items, final-package blueprint and reliability gates.
