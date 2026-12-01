@@ -5,7 +5,7 @@
   "spherewright": {
     "repository": "Arcueid77/Spherewright",
     "submodulePath": "deps/Spherewright",
-    "sourceSha": "dbded944b6b284aaf359492aad0e19f01bd99e13",
+    "sourceSha": "ef782dd5a2d35090a13a3897c36f8644b7ee9d99",
     "releaseTag": null,
     "productVersion": "0.7.0"
   },
