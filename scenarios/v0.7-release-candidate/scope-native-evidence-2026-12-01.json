@@ -613,7 +613,7 @@
       1903,
       1904
     ],
-    "unresolvedFogItemIds": [
+    "reviewedFogItemIds": [
       1211,
       1804,
       2318,
@@ -627,5 +627,19 @@
       5206
     ],
     "qualification": "Scope audit from exact Native recipes and prerequisites. Newly included rows retain unknown physical use."
+  },
+  "fogProvenance20261202": {
+    "nativeAssemblySha256": "EF314425DADE51F529F184F07BE136CD3C2660A6A81515603C7226FBE7AB1D8C",
+    "nativeDropMethod": "EnemyDFGroundSystem.RandomDropItemOnce",
+    "nativeExchangeMethods": [
+      "UIPropertyEntry.DoRealize",
+      "PropertySystem.Realize6006AsOtherItemToInventory",
+      "PropertySystem.GetItemAvaliableProperty"
+    ],
+    "metadataExchangeItemIds": [5201, 5202, 5203, 5204, 5205, 5206],
+    "excludedItemIds": [1211, 1804, 2318, 2319, 2902, 5201, 5202, 5203, 5204, 5205, 5206],
+    "excludedTechIds": [1509, 1901, 1902, 1903, 1904],
+    "qualification": "The six Dark Fog materials have a Native Metaverse exchange and no ordinary production recipe. The five remaining items require at least one of them in every Native production recipe. Each excluded technology requires Dark Fog matrices directly. Metaverse availability deducts production from the current cluster. No gameplay, purchase or item use is attested.",
+    "officialExchangeSource": "https://steamcommunity.com/games/1366540/announcements/detail/3887233545943125627"
   }
 }

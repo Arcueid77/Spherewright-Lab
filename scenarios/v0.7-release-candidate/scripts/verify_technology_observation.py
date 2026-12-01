@@ -17,7 +17,7 @@ LATEST_OBSERVATION = "technology-native-observation-2026-12-02.json"
 REPEATING_NATIVE_MAXIMUM = 10000
 
 
-def summarize_level_progress(first_cut, current_cut, unresolved_scope):
+def summarize_level_progress(first_cut, current_cut, excluded_scope):
     """Interpret the supported Native save's current-level and completed flags."""
     start = {row["techId"]: row for row in first_cut}
     bounded = [row for row in current_cut if row["maximumLevel"] != REPEATING_NATIVE_MAXIMUM]
@@ -37,12 +37,45 @@ def summarize_level_progress(first_cut, current_cut, unresolved_scope):
             "currentNativeLevel": row["currentLevel"],
             "oneRepeatCompleted": row["currentLevel"] > baseline["currentLevel"],
         })
-    if not set(unresolved_scope) <= set(start) or len(set(unresolved_scope)) != len(unresolved_scope):
-        raise ValueError("unresolved_technology_scope_ids_invalid")
+    excluded = set(excluded_scope)
+    if not excluded <= {row["techId"] for row in bounded} or len(excluded) != len(excluded_scope):
+        raise ValueError("excluded_technology_scope_ids_invalid")
     return {"finiteAndOneShotNativeStates": len(bounded), "finiteAndOneShotCompleted": len(completed),
+            "finiteAndOneShotInScope": len(bounded) - len(excluded),
+            "finiteAndOneShotInScopeCompleted": len(set(completed) - excluded),
             "repeatingNativeStates": len(repeating),
             "repeatStatesWithOneLevelCompleted": sum(row["oneRepeatCompleted"] for row in repeating),
-            "repeatLevels": repeating, "unresolvedScopeTechIds": sorted(unresolved_scope)}
+            "repeatLevels": repeating, "excludedFogTechIds": sorted(excluded)}
+
+
+def verify_fog_scope(root, proof, items, recipes, technologies, technology_ledger):
+    materials = proof.get("metadataExchangeItemIds")
+    if (materials != list(range(5201, 5207))
+            or not re.fullmatch(r"[0-9A-F]{64}", proof.get("nativeAssemblySha256", ""))):
+        raise ValueError("scope_fog_provenance_invalid")
+    material_ids = set(materials)
+    native_items = {row["itemId"]: row for row in items}
+    if any(item_id not in native_items or native_items[item_id]["nativeRecipeIdsProducingItem"]
+           for item_id in material_ids):
+        raise ValueError("scope_fog_material_recipe_mismatch")
+
+    fog_recipes = {recipe["recipeId"] for recipe in recipes
+                   if any(row["itemId"] in material_ids for row in recipe["inputs"])}
+    excluded_items = sorted(material_ids | {row["itemId"] for row in items
+                           if row["nativeRecipeIdsProducingItem"]
+                           and set(row["nativeRecipeIdsProducingItem"]) <= fog_recipes})
+    excluded_technologies = sorted(row["techId"] for row in technologies
+                                   if any(item["itemId"] in material_ids
+                                          for item in row["itemRequirements"] + row["matrixRequirements"]))
+    if proof.get("excludedItemIds") != excluded_items or proof.get("excludedTechIds") != excluded_technologies:
+        raise ValueError("scope_fog_dependencies_mismatch")
+
+    item_ledger = rows(root / "item-ledger.md")
+    if (sorted(item_id for item_id, row in item_ledger.items() if row[2] == "排除") != excluded_items
+            or sorted(tech_id for tech_id, row in technology_ledger.items()
+                      if row[5].startswith("排除")) != excluded_technologies):
+        raise ValueError("scope_fog_ledger_mismatch")
+    return excluded_technologies
 
 
 def validate_entries(entries, identities, current=False):
@@ -98,7 +131,7 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
         if row is None or len(row) != 6 or row[1] != entry["name"] or row[4] != state:
             raise ValueError("technology_observation_ledger_mismatch")
     scope_path = root / "scope-native-evidence-2026-12-01.json"
-    unresolved_scope = []
+    excluded_scope = []
     if scope_path.exists():
         scope = json.loads(scope_path.read_text(encoding="utf-8"))
         if (scope.get("sourceSha") != observed["sourceSha"] or scope.get("nativeVersion") != observed["nativeVersion"]
@@ -107,7 +140,6 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
                 or scope.get("itemCatalogCaptureSha256") != attestation.get("itemCaptureSha256")
                 or scope.get("itemCatalogTick") != attestation.get("itemTick")):
             raise ValueError("scope_native_identity_invalid")
-        unresolved_scope = scope.get("ordinaryScope20261202", {}).get("technologyIdsWithDirectOrTransitiveFogMatrixInputs", [])
         by_id = {e["techId"]: e for e in entries}
         scope_tech = scope.get("technologies")
         recipes = scope.get("recipes")
@@ -123,6 +155,7 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
                     or t["itemRequirements"] != [{"itemId": x["itemId"], "requiredItemCount": x["requiredItemCount"]}
                                                  for x in full["itemRequirements"]]):
                 raise ValueError("scope_native_technology_mismatch")
+        excluded_scope = verify_fog_scope(root, scope.get("fogProvenance20261202", {}), items, recipes, entries, ledger)
         if catalog_raw_path is not None:
             raw = Path(catalog_raw_path).read_bytes()
             if hashlib.sha256(raw).hexdigest().upper() != scope["itemCatalogCaptureSha256"]:
@@ -174,7 +207,7 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
     return {"passed": True, "technologyIds": len(entries), "capturedAtGameTick": observed["capturedAtGameTick"],
             "rawCaptureRechecked": raw_path is not None, "rawCatalogRechecked": catalog_raw_path is not None,
             "latestObservation": latest_observation, "scope": "recorded technology observations",
-            "nativeLevelProgress": summarize_level_progress(entries, ledger_entries, unresolved_scope)}
+            "nativeLevelProgress": summarize_level_progress(entries, ledger_entries, excluded_scope)}
 
 
 

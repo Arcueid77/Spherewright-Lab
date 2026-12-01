@@ -26,11 +26,18 @@ class TechnologyObservationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
             for name in ("technology-native-observation-2026-12-01.json", LATEST_OBSERVATION, "catalog-coverage-2026-12-01.json",
-                         "catalog-identities.json", "technology-ledger.md", "scope-native-evidence-2026-12-01.json"):
+                         "catalog-identities.json", "technology-ledger.md", "item-ledger.md", "scope-native-evidence-2026-12-01.json"):
                 shutil.copyfile(ROOT / name, target / name)
-            self.assertEqual(315, verify(target)["technologyIds"])
+            report = verify(target)
+            self.assertEqual(315, report["technologyIds"])
+            self.assertEqual(298, report["nativeLevelProgress"]["finiteAndOneShotInScope"])
             scope_path = target / "scope-native-evidence-2026-12-01.json"
             scope = json.loads(scope_path.read_text(encoding="utf-8"))
+            scope["fogProvenance20261202"]["excludedItemIds"].insert(2, 2317)
+            scope_path.write_text(json.dumps(scope, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "scope_fog_dependencies_mismatch"):
+                verify(target)
+            scope["fogProvenance20261202"]["excludedItemIds"].remove(2317)
             scope["technologies"][0]["itemRequirements"][0]["requiredItemCount"] += 1
             scope_path.write_text(json.dumps(scope, ensure_ascii=False), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "scope_native_technology_mismatch"):
