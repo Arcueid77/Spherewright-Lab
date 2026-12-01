@@ -79,6 +79,27 @@ class HomeChainAfterColdTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, 'additional_readonly_rpc_not_carried'):
                     live.assert_home_after_home_isolated(current, {})
 
+    def test_preflight_reuses_resolutions_and_clears_them_after_refusal(self):
+        live = Live(SimpleNamespace(config={}))
+        first_path = Path('first-target')
+        second_path = Path('second-target')
+
+        def refuse():
+            self.assertEqual(first_path, live._resolve_historical_save_path('primary.dsv'))
+            self.assertEqual(first_path, live._resolve_historical_save_path('primary.dsv'))
+            raise RuntimeError('evidence refused')
+
+        def succeed():
+            return live._resolve_historical_save_path('primary.dsv')
+
+        with patch.object(Path, 'resolve', side_effect=[first_path, second_path]) as resolve:
+            with patch.object(live, '_offline_preflight', side_effect=refuse):
+                with self.assertRaisesRegex(RuntimeError, 'evidence refused'):
+                    live.offline_preflight()
+            with patch.object(live, '_offline_preflight', side_effect=succeed):
+                self.assertEqual(second_path, live.offline_preflight())
+            self.assertEqual(2, resolve.call_count)
+
 
 if __name__ == '__main__':
     unittest.main()

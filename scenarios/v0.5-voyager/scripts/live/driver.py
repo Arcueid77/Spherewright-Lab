@@ -68,6 +68,7 @@ class Live:
  def __init__(self,runtime):
   self.runtime=runtime;self.c=None;self.seq=0;self.ctx=None;self.pid=None;self.loaded=False;self.cleanup_entered=False;self.active=None
   self.prior_rpc_count=getattr(runtime,'config',{}).get('priorRpcCount',0)
+  self._historical_save_paths=None
  def call(self,name,args):
   args=json_value(args)
   if name=='spherewright_inspect_factory_entity' and args.get('geometry') is not None: args=dict(args,geometry=complete_geometry_arrays(args['geometry']))
@@ -90,7 +91,8 @@ class Live:
   for key in ('receipt','session','preservation'):
    need(sha(original[key+'Path'])==original[key+'Sha256'],'frozen_local_move_evidence_changed')
   old_backup=read(old['backupManifest']);old_source=old_backup['latest'][old['sourceRole']]
-  rows=[row for row in old_backup['rows'] if Path(row['originalPath']).resolve()==Path(old['savePaths'][old['sourceRole']]).resolve()]
+  original_path=Path(old['savePaths'][old['sourceRole']]).resolve()
+  rows=[row for row in old_backup['rows'] if self._resolve_historical_save_path(row['originalPath'])==original_path]
   need(old_backup.get('complete') is True and old_backup.get('verified') is True and len(rows)==1
    and rows[0]['sha256']==old_source['sha256'] and sha(rows[0]['backupPath'])==old_source['sha256'],
    'original_surface_backup_copy_changed')
@@ -113,7 +115,7 @@ class Live:
   for role in ('primary','lastExit'):
    home_path=Path(home['savePaths'][role]).resolve()
    need(home_path==Path(c['savePaths'][role]).resolve(),'remote_save_identity_changed')
-   rows=[row for row in previous['rows'] if Path(row['originalPath']).resolve()==home_path]
+   rows=[row for row in previous['rows'] if self._resolve_historical_save_path(row['originalPath'])==home_path]
    proof=previous['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'historical_home_backup_copy_changed')
@@ -153,7 +155,7 @@ class Live:
   for role in ('primary','lastExit'):
    path=Path(previous['savePaths'][role]).resolve()
    need(path==Path(c['savePaths'][role]).resolve(),'roundtrip_save_identity_changed')
-   rows=[row for row in older['rows'] if Path(row['originalPath']).resolve()==path];proof=older['latest'][role]
+   rows=[row for row in older['rows'] if self._resolve_historical_save_path(row['originalPath'])==path];proof=older['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'previous_remote_backup_copy_changed')
   if previous.get('remoteSavedUnknownIsolation'):
@@ -192,7 +194,7 @@ class Live:
   for role in ('primary','lastExit'):
    path=Path(previous['savePaths'][role]).resolve()
    need(path==Path(c['savePaths'][role]).resolve(),'home_return_save_identity_changed')
-   rows=[row for row in older['rows'] if Path(row['originalPath']).resolve()==path];proof=older['latest'][role]
+   rows=[row for row in older['rows'] if self._resolve_historical_save_path(row['originalPath'])==path];proof=older['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'previous_remote_backup_copy_changed')
   if previous.get('continuationProfile')=='rc07-saved-primary':
@@ -248,7 +250,7 @@ class Live:
   for role in ('primary','lastExit'):
    path=Path(previous['savePaths'][role]).resolve()
    need(path==Path(c['savePaths'][role]).resolve(),'home_save_identity_changed')
-   rows=[row for row in older['rows'] if Path(row['originalPath']).resolve()==path];proof=older['latest'][role]
+   rows=[row for row in older['rows'] if self._resolve_historical_save_path(row['originalPath'])==path];proof=older['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'previous_home_backup_copy_changed')
   if previous.get('homeAfterHomeIsolation'):
@@ -277,7 +279,7 @@ class Live:
   for role in ('primary','lastExit'):
    path=Path(previous['savePaths'][role]).resolve()
    need(path==Path(c['savePaths'][role]).resolve(),'surface_save_identity_changed')
-   rows=[row for row in backup['rows'] if Path(row['originalPath']).resolve()==path];proof=backup['latest'][role]
+   rows=[row for row in backup['rows'] if self._resolve_historical_save_path(row['originalPath'])==path];proof=backup['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'previous_surface_backup_copy_changed')
   moves=c.get('quarantinedLocalMoveOriginals') or ()
@@ -307,7 +309,7 @@ class Live:
   for role in ('primary','lastExit'):
    path=Path(previous['savePaths'][role]).resolve()
    need(path==Path(c['savePaths'][role]).resolve(),'surface_save_identity_changed')
-   rows=[row for row in older['rows'] if Path(row['originalPath']).resolve()==path];proof=older['latest'][role]
+   rows=[row for row in older['rows'] if self._resolve_historical_save_path(row['originalPath'])==path];proof=older['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'previous_surface_backup_copy_changed')
   if previous.get('surfaceAfterFailedResumeIsolation'):
@@ -338,7 +340,7 @@ class Live:
   for role in ('primary','lastExit'):
    path=Path(previous['savePaths'][role]).resolve()
    need(path==Path(c['savePaths'][role]).resolve(),'remote_paid_save_identity_changed')
-   rows=[row for row in older['rows'] if Path(row['originalPath']).resolve()==path]
+   rows=[row for row in older['rows'] if self._resolve_historical_save_path(row['originalPath'])==path]
    proof=older['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'previous_remote_backup_copy_changed')
@@ -362,7 +364,7 @@ class Live:
   for role in ('primary','lastExit'):
    path=Path(previous['savePaths'][role]).resolve()
    need(path==Path(c['savePaths'][role]).resolve(),'failed_resume_save_identity_changed')
-   rows=[row for row in older['rows'] if Path(row['originalPath']).resolve()==path]
+   rows=[row for row in older['rows'] if self._resolve_historical_save_path(row['originalPath'])==path]
    proof=older['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'previous_paid_backup_copy_changed')
@@ -391,7 +393,7 @@ class Live:
   for role in ('primary','lastExit'):
    path=Path(previous['savePaths'][role]).resolve()
    need(path==Path(c['savePaths'][role]).resolve(),'healthy_remote_save_identity_changed')
-   rows=[row for row in older['rows'] if Path(row['originalPath']).resolve()==path];proof=older['latest'][role]
+   rows=[row for row in older['rows'] if self._resolve_historical_save_path(row['originalPath'])==path];proof=older['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'previous_remote_backup_copy_changed')
   if previous.get('remoteFailedResumeSavedIsolation'):
@@ -429,7 +431,7 @@ class Live:
   for role in ('primary','lastExit'):
    path=Path(previous['savePaths'][role]).resolve()
    need(path==Path(c['savePaths'][role]).resolve(),'remote_live_exit_save_identity_changed')
-   rows=[row for row in older['rows'] if Path(row['originalPath']).resolve()==path];proof=older['latest'][role]
+   rows=[row for row in older['rows'] if self._resolve_historical_save_path(row['originalPath'])==path];proof=older['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'previous_remote_backup_copy_changed')
   if previous.get('remoteFailedResumeSavedIsolation'):
@@ -484,7 +486,7 @@ class Live:
   for role in ('primary','lastExit'):
    path=Path(previous['savePaths'][role]).resolve()
    need(path==Path(c['savePaths'][role]).resolve(),'paused_harvest_save_identity_changed')
-   rows=[row for row in older['rows'] if Path(row['originalPath']).resolve()==path];proof=older['latest'][role]
+   rows=[row for row in older['rows'] if self._resolve_historical_save_path(row['originalPath'])==path];proof=older['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'previous_remote_backup_copy_changed')
   if previous.get('remoteHealthySavedIsolation'):
@@ -521,7 +523,7 @@ class Live:
   for role in ('primary','lastExit'):
    path=Path(previous['savePaths'][role]).resolve()
    need(path==Path(c['savePaths'][role]).resolve(),'same_tick_resume_save_identity_changed')
-   rows=[row for row in older['rows'] if Path(row['originalPath']).resolve()==path];proof=older['latest'][role]
+   rows=[row for row in older['rows'] if self._resolve_historical_save_path(row['originalPath'])==path];proof=older['latest'][role]
    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
     'previous_remote_backup_copy_changed')
   if previous.get('remotePausedHarvestSavedIsolation'):
@@ -538,7 +540,23 @@ class Live:
   need(remote_failed_same_tick_saved_after_isolation(c,previous,frozen('failedResume'),frozen('quarantinedSession'),
    frozen('pausedSavePlan'),frozen('pausedSave'),frozen('normalClose'),backup),'same_tick_failed_resume_isolation_unproved')
 
+ def _resolve_historical_save_path(self,path):
+  cache=self._historical_save_paths
+  if cache is None:
+   return Path(path).resolve()
+  if path not in cache:
+   cache[path]=Path(path).resolve()
+  return cache[path]
+
  def offline_preflight(self):
+  # Successive archived manifests repeat the same original paths.
+  self._historical_save_paths={}
+  try:
+   return self._offline_preflight()
+  finally:
+   self._historical_save_paths=None
+
+ def _offline_preflight(self):
   s=self.runtime;c=s.config;s.stopped();s.cohort();s.verify_revision_stamps();m=s.verify_backup()
   for ref in c['qualifiedInputs']:
    need(sha(ref['path'])==ref['sha256'],'qualified_input_changed')
