@@ -33,6 +33,8 @@ python scenarios/v0.7-release-candidate/scripts/verify_sphere_geometry.py <page-
 
 同版于 tick **138536783** 额外核对与既有边 **2↔3** 相邻的四步子图。临时节点 −25、两条框架及壳面 `[2, −25, 3]` 均在当前 **15°** 原生科技内，完整几何预检通过。成本分别为 30、120、120 结构点及 792 壳面单元，已计入上表整层需求。回执 SHA-256 为 `D50BE02134BE6228092F86C61D6888F18011E861894A047D27FE6D75DA5507BF`。实机运行将按实际节点 ID 绑定壳面，单独核对原生施工和交付。支持版本的 `DysonSphereLayer` 只由已交满自身结构点的节点发出吸附订单，`DysonSwarm` 在订单后再经历 14400 原生 tick 才交付。
 
+到达原有返航能量储备后，`1↔4` 赤道框架于 **138544787** 实建为原生框架 **4**。终态回执验证原拓扑存续、背包守恒和结构容量实增 **140**，普通主档保存于 **138544797**。施工回执 SHA-256 `694D847A64EEBD9E8A8049FAA681B99FF56FECEB93C76F4293111B696E648ACC`。这 140 点已纳入整层原火箭需求，交付继续以原生逐项读数核验。
+
 ## English
 
 This is an acceptance helper, not evidence that the sphere exists. It checks retained pages from one Native capture, deduplicates matching object IDs, and separately reports geometric closure and actual delivery. Its proof is limited to short non-Euler geodesic frames and strictly convex hemispherical faces. It rejects incomplete, ambiguous or unsupported inputs. Eight offline tests use synthetic meshes, including a 386-object sphere split across four pages; real game evidence, a second check after a cold load, and sustained receiver power remain outstanding.
