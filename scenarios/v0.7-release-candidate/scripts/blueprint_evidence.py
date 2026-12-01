@@ -22,6 +22,8 @@ def explicit_blueprint(source):
         code = raw.decode('utf-8-sig')
     else:
         raise ValueError('explicit_blueprint_source_required')
+    # A normal text file may end in a newline; preserve the code's interior.
+    code = code.strip()
     if not code.startswith('BLUEPRINT:') or len(code.encode('utf-8')) > 256 * 1024:
         raise ValueError('explicit_native_blueprint_invalid')
     return code
@@ -101,6 +103,7 @@ def audit_progress(progress, build_id, blueprint_hash, previous_completed=None, 
            for i, value in prior.items()):
         raise ValueError('blueprint_previous_object_changed')
     if (progress.get('submittedCount') != submitted_count or progress.get('completedCount') != len(completed)
-            or progress.get('phase') not in ('running', 'paused', 'cancelled', 'blocked', 'completed')):
+            or progress.get('phase') not in ('running', 'paused', 'cancelled', 'blocked', 'completed',
+                                             'interrupted_requires_fresh_prepare')):
         raise ValueError('blueprint_progress_counts_invalid')
     return {'completed': completed, 'paidByItem': dict(prepaid), 'remaining': len(objects) - len(completed)}

@@ -22,7 +22,7 @@ class BlueprintEvidenceTests(unittest.TestCase):
 
     def test_file_source_is_explicit_and_byte_bound(self):
         with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / 'given.txt'; path.write_text('BLUEPRINT:sample', encoding='utf-8')
+            path = Path(folder) / 'given.txt'; path.write_text('BLUEPRINT:sample\n', encoding='utf-8')
             digest = hashlib.sha256(path.read_bytes()).hexdigest().upper()
             self.assertEqual('BLUEPRINT:sample', explicit_blueprint({'filePath': str(path), 'sha256': digest}))
             self.assertEqual('BLUEPRINT:literal', explicit_blueprint({'code': 'BLUEPRINT:literal'}))
@@ -45,6 +45,8 @@ class BlueprintEvidenceTests(unittest.TestCase):
     def test_cold_resume_requires_the_same_paid_objects_and_unique_debits(self):
         first = audit_progress(self.progress, 'exact-build', 'exact-code')
         self.assertEqual({2001: 1}, first['paidByItem']); self.assertEqual(2, first['remaining'])
+        interrupted = copy.deepcopy(self.progress); interrupted['phase'] = 'interrupted_requires_fresh_prepare'
+        self.assertEqual(2, audit_progress(interrupted, 'exact-build', 'exact-code')['remaining'])
         later = copy.deepcopy(self.progress)
         later['objects'][1] = dict(self.completed, index=1, prebuildId=2, entityId=11,
                                    submittedAtGameTick=120, completedAtGameTick=130,
