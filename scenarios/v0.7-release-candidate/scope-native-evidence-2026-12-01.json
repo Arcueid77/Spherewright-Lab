@@ -1,0 +1,343 @@
+{
+  "sourceSha": "3a6e0b93809f7cbfbcf2403c7e2b4aadc2205075",
+  "nativeVersion": "0.10.35.29151",
+  "itemCatalogTick": 137090008,
+  "technologyTick": 137090004,
+  "itemCatalogCaptureSha256": "E5CB886CF532AC0572A53E8A460B748C74BEF14834C62667A5D73D81AB03C35A",
+  "technologyCaptureSha256": "C18077066E26D109125EE1485860B59A51C6D00CC834C830C42A0796691651AE",
+  "scope": "Native prototype recipes and research requirements only. No in-game item use or complete acquisition-route proof is claimed.",
+  "technologies": [
+    {
+      "techId": 1509,
+      "name": "黑雾引力透镜",
+      "itemRequirements": [
+        {
+          "itemId": 5201,
+          "requiredItemCount": 1000
+        }
+      ],
+      "unlockRecipeIds": [
+        162
+      ]
+    },
+    {
+      "techId": 1901,
+      "name": "数字模拟计算",
+      "itemRequirements": [
+        {
+          "itemId": 5201,
+          "requiredItemCount": 800
+        }
+      ],
+      "unlockRecipeIds": [
+        153
+      ]
+    },
+    {
+      "techId": 1902,
+      "name": "物质重组",
+      "itemRequirements": [
+        {
+          "itemId": 5201,
+          "requiredItemCount": 600
+        }
+      ],
+      "unlockRecipeIds": [
+        154
+      ]
+    },
+    {
+      "techId": 1903,
+      "name": "负熵递归",
+      "itemRequirements": [
+        {
+          "itemId": 5201,
+          "requiredItemCount": 1200
+        }
+      ],
+      "unlockRecipeIds": [
+        155
+      ]
+    },
+    {
+      "techId": 1904,
+      "name": "高密度可控湮灭",
+      "itemRequirements": [
+        {
+          "itemId": 5201,
+          "requiredItemCount": 2000
+        }
+      ],
+      "unlockRecipeIds": [
+        156
+      ]
+    },
+    {
+      "techId": 1305,
+      "name": "亚微观量子纠缠",
+      "itemRequirements": [
+        {
+          "itemId": 6001,
+          "requiredItemCount": 1000
+        },
+        {
+          "itemId": 6002,
+          "requiredItemCount": 1000
+        },
+        {
+          "itemId": 6003,
+          "requiredItemCount": 1000
+        },
+        {
+          "itemId": 6004,
+          "requiredItemCount": 1000
+        }
+      ],
+      "unlockRecipeIds": [
+        124
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "recipeId": 124,
+      "name": "量子化工厂",
+      "prerequisiteTechId": 1305,
+      "inputs": [
+        {
+          "itemId": 2309,
+          "count": 1
+        },
+        {
+          "itemId": 1119,
+          "count": 10
+        },
+        {
+          "itemId": 1127,
+          "count": 3
+        },
+        {
+          "itemId": 1305,
+          "count": 3
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": 2317,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "recipeId": 153,
+      "name": "自演化研究站",
+      "prerequisiteTechId": 1901,
+      "inputs": [
+        {
+          "itemId": 2901,
+          "count": 1
+        },
+        {
+          "itemId": 5202,
+          "count": 10
+        },
+        {
+          "itemId": 5201,
+          "count": 20
+        },
+        {
+          "itemId": 1305,
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": 2902,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "recipeId": 154,
+      "name": "重组式制造台",
+      "prerequisiteTechId": 1902,
+      "inputs": [
+        {
+          "itemId": 2305,
+          "count": 1
+        },
+        {
+          "itemId": 5203,
+          "count": 10
+        },
+        {
+          "itemId": 5206,
+          "count": 30
+        },
+        {
+          "itemId": 1305,
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": 2318,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "recipeId": 155,
+      "name": "负熵熔炉",
+      "prerequisiteTechId": 1903,
+      "inputs": [
+        {
+          "itemId": 2315,
+          "count": 1
+        },
+        {
+          "itemId": 5204,
+          "count": 10
+        },
+        {
+          "itemId": 5206,
+          "count": 30
+        },
+        {
+          "itemId": 1305,
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": 2319,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "recipeId": 156,
+      "name": "奇异湮灭燃料棒",
+      "prerequisiteTechId": 1904,
+      "inputs": [
+        {
+          "itemId": 1803,
+          "count": 8
+        },
+        {
+          "itemId": 5205,
+          "count": 1
+        },
+        {
+          "itemId": 1127,
+          "count": 2
+        },
+        {
+          "itemId": 1125,
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": 1804,
+          "count": 1
+        }
+      ]
+    },
+    {
+      "recipeId": 162,
+      "name": "黑雾引力透镜",
+      "prerequisiteTechId": 1509,
+      "inputs": [
+        {
+          "itemId": 1209,
+          "count": 1
+        },
+        {
+          "itemId": 5201,
+          "count": 12
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": 1211,
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "itemId": 1211,
+      "name": "黑雾引力透镜",
+      "nativeRecipeIdsProducingItem": [
+        162
+      ]
+    },
+    {
+      "itemId": 1804,
+      "name": "奇异湮灭燃料棒",
+      "nativeRecipeIdsProducingItem": [
+        156
+      ]
+    },
+    {
+      "itemId": 2317,
+      "name": "量子化工厂",
+      "nativeRecipeIdsProducingItem": [
+        124
+      ]
+    },
+    {
+      "itemId": 2318,
+      "name": "重组式制造台",
+      "nativeRecipeIdsProducingItem": [
+        154
+      ]
+    },
+    {
+      "itemId": 2319,
+      "name": "负熵熔炉",
+      "nativeRecipeIdsProducingItem": [
+        155
+      ]
+    },
+    {
+      "itemId": 2902,
+      "name": "自演化研究站",
+      "nativeRecipeIdsProducingItem": [
+        153
+      ]
+    },
+    {
+      "itemId": 5201,
+      "name": "黑雾矩阵",
+      "nativeRecipeIdsProducingItem": []
+    },
+    {
+      "itemId": 5202,
+      "name": "硅基神经元",
+      "nativeRecipeIdsProducingItem": []
+    },
+    {
+      "itemId": 5203,
+      "name": "物质重组器",
+      "nativeRecipeIdsProducingItem": []
+    },
+    {
+      "itemId": 5204,
+      "name": "负熵奇点",
+      "nativeRecipeIdsProducingItem": []
+    },
+    {
+      "itemId": 5205,
+      "name": "核心素",
+      "nativeRecipeIdsProducingItem": []
+    },
+    {
+      "itemId": 5206,
+      "name": "能量碎片",
+      "nativeRecipeIdsProducingItem": []
+    }
+  ]
+}
