@@ -225,7 +225,8 @@ class SavedSurfaceDriverTests(unittest.TestCase):
         shapes = json.loads((Path(__file__).parent / 'fixtures/captured-sdk-surface-shapes.json').read_text())
         instances = []
         class FakeClient:
-            def __init__(self, executable, directory, maximum, seconds):
+            def __init__(self, executable, directory, maximum, seconds, *, descriptor_path):
+                self.descriptor_path = descriptor_path
                 self.maximum = maximum; self.count = 0; self.calls = []; instances.append(self)
             def initialize(self):
                 self.count = 4
@@ -243,6 +244,8 @@ class SavedSurfaceDriverTests(unittest.TestCase):
             with patch.object(sdk_probe, 'Client', FakeClient), patch.object(sys, 'argv', ['sdk_probe', 'synthetic', str(output)]):
                 sdk_probe.main()
             self.assertTrue(json.loads((output / 'result.private.json').read_text())['passed'])
+            self.assertEqual(output / 'unavailable-bridge-descriptor.json', instances[0].descriptor_path)
+            self.assertFalse(instances[0].descriptor_path.exists())
         client = instances[0]
         self.assertLessEqual(client.count, client.maximum)
         surface = [args for name,args in client.calls if name == 'spherewright_prepare_resume_owned_game'
@@ -261,7 +264,8 @@ class SavedSurfaceDriverTests(unittest.TestCase):
             ('sessionId','planetId','expectedRevision','preserveQuarantinedProgress')}, required=[])
         calls=[]
         class FakeClient:
-            def __init__(self, executable, directory, maximum, seconds): self.maximum=maximum; self.count=4
+            def __init__(self, executable, directory, maximum, seconds, *, descriptor_path):
+                self.maximum=maximum; self.count=4
             def initialize(self): return None,[dict(name=n,inputSchema=s) for n,s in shapes.items()],None,None
             def call(self,name,args):
                 self.count+=1;calls.append((name,args))
