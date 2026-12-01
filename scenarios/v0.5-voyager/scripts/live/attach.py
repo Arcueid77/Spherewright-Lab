@@ -4,7 +4,7 @@ import json
 import sys,datetime as dt,time
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT.parent));sys.dont_write_bytecode=True
-from evidence import read,sha,need,actual_prior_rpc_count
+from evidence import read,sha,need,actual_prior_rpc_count,verified_additional_readonly_rpc_count
 from runtime import Runtime
 from factory import Factory
 from mcp_client import Client
@@ -36,11 +36,18 @@ def main():
         dispatched=[e for e in events if e.get('event')=='launch_dispatched'];need(len(dispatched)==1,'original_launch_clock_unproved')
         deadline=dt.datetime.fromisoformat(dispatched[0]['atUtc'].replace('Z','+00:00'))+dt.timedelta(seconds=c['maximumWallSeconds'])
     else:deadline=dt.datetime.fromisoformat(prepared['effectiveRecoveryDeadlineUtc'].replace('Z','+00:00'))
-    prior_count=actual_prior_rpc_count(prior,old)
-    if prior_count!=old.get('priorRpcCount',0)+old['requestCount']:
+    retained_count=actual_prior_rpc_count(prior,old)
+    if retained_count!=old.get('priorRpcCount',0)+old['requestCount']:
         r.put('inherited-rpc-accounting-correction.private.json',dict(originalHandoffRetained=True,
-            correctedActualPriorRpcCount=prior_count,sourceAttachment=str(prior/'attached-existing-session.private.json'),
+            correctedActualPriorRpcCount=retained_count,sourceAttachment=str(prior/'attached-existing-session.private.json'),
             noRefund=True,noNativeJournalEdit=True))
+    additional_count=verified_additional_readonly_rpc_count(c.get('additionalReadOnlyObservers',[]),
+        c.get('alreadyCountedRpcEventPaths',[]))
+    prior_count=retained_count+additional_count
+    if additional_count:
+        r.put('additional-read-only-rpc-accounting.private.json',dict(retainedCount=retained_count,
+            additionalReadOnlyCount=additional_count,actualPriorRpcCount=prior_count,
+            originalReceiptsRetained=True,noGameWriteOrReplay=True))
     a.prior_rpc_count=prior_count
     seconds=(deadline-dt.datetime.now(dt.timezone.utc)).total_seconds();remaining=c['maximumRpc']-prior_count
     need(seconds>60 and remaining>0,'original_finite_caller_allowance_ended');r.cohort()

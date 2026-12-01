@@ -26,6 +26,57 @@ def actual_prior_rpc_count(prior,closed):
     count=closed['requestCount']
     need(type(base)is int and base>=0 and type(count)is int and count>=0,'actual_rpc_counts_invalid')
     return base+count
+
+def verified_additional_readonly_rpc_count(references, already_counted_paths=()):
+    """Add complete, distinct read-only clients without changing old receipts."""
+    from contracts import is_read_tool
+    need(isinstance(references, (list, tuple)) and len(references) <= 64, 'additional_observer_list_invalid')
+    seen = {str(Path(path).resolve()).casefold() for path in already_counted_paths}
+    total = 0
+    for ref in references:
+        need(isinstance(ref, Mapping), 'additional_observer_reference_invalid')
+        files = {}
+        for label in ('close', 'complete', 'events', 'rpc'):
+            entry = ref.get(label)
+            need(isinstance(entry, Mapping) and isinstance(entry.get('path'), str)
+                 and isinstance(entry.get('sha256'), str), 'additional_observer_reference_incomplete')
+            path = Path(entry['path']).resolve()
+            need(path.is_file() and sha(path) == entry['sha256'].upper(), 'additional_observer_evidence_changed')
+            files[label] = path
+        root = files['close'].parent
+        need(files['close'].name == 'client-close.private.json' and files['complete'] == root/'read-only-complete.private.json'
+             and files['events'] == root/'client'/'client-events.private.jsonl'
+             and files['rpc'] == root/'client'/'rpc.jsonl', 'additional_observer_evidence_mixed')
+        key = str(files['events']).casefold()
+        need(key not in seen, 'additional_observer_already_counted')
+        seen.add(key)
+        closed, completed = read(files['close']), read(files['complete'])
+        count = closed.get('requestCount')
+        need(type(count) is int and count > 0 and closed.get('normalEof') is True
+             and closed.get('processExitCode') == 0 and closed.get('readerThreadsStopped') is True
+             and closed.get('phaseClosed') is True and completed.get('passed') is True
+             and all(completed.get(key) == 0 for key in ('gameCommits', 'prepares', 'saves', 'loads'))
+             and completed.get('noGameWriterCreated') is True, 'additional_observer_not_closed_read_only')
+        dispatches = []
+        with files['events'].open(encoding='utf-8') as stream:
+            for line in stream:
+                event = json.loads(line)
+                if event.get('kind') == 'request_dispatch': dispatches.append(event.get('requestCount'))
+        need(dispatches == list(range(1, count + 1)), 'additional_observer_dispatch_count_mismatch')
+        requests = 0
+        with files['rpc'].open(encoding='utf-8') as stream:
+            for line in stream:
+                row = json.loads(line); request = row.get('request') or {}; method = request.get('method')
+                need(method in ('initialize', 'tools/list', 'resources/list', 'resources/read', 'tools/call'),
+                     'additional_observer_request_not_read_only')
+                if method == 'tools/call':
+                    need(is_read_tool((request.get('params') or {}).get('name', '')),
+                         'additional_observer_request_not_read_only')
+                requests += 1
+        need(requests == count, 'additional_observer_rpc_count_mismatch')
+        total += count
+    return total
+
 def sha(p):
     h=hashlib.sha256()
     with Path(p).open('rb') as f:
