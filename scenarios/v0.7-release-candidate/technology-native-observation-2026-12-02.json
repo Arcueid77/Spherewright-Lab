@@ -1,10 +1,10 @@
 {
-  "sourceSha": "a955c97b7f2ab5403f5c86f8a8892a1cad92acfa",
+  "sourceSha": "2671f0084162bcac2cd09a83269ff58630bb7fc8",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 138174445,
-  "originalCaptureSha256": "BEF534A9E173ADAEE865CE0666D1B79B6E64CD8444519242A73194C3682A8D7E",
+  "capturedAtGameTick": 138504362,
+  "originalCaptureSha256": "CFBECE2AE8D011F5FE06ACA7FB650080B3ED0FC548771D8674B182CE83B5031D",
   "completeNativeTechnologyCount": 315,
-  "scope": "Cold scoped Native progression of the existing mature owned save",
+  "scope": "Mature Home after coherent archive cold reload, ordinary production and actual gravity-matrix consumption. Current Native states and requirements.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,11 +2715,11 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 0,
+      "hashUploaded": 2160,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
-      "isQueued": false,
+      "isQueued": true,
       "prerequisiteTechIds": [
         1504,
         1704
@@ -3320,7 +3320,7 @@
       "unlocked": false,
       "currentLevel": 2,
       "maximumLevel": 6,
-      "hashUploaded": 3780,
+      "hashUploaded": 4680,
       "hashRequired": 540000,
       "unlockTick": 0,
       "isLabTech": true,
