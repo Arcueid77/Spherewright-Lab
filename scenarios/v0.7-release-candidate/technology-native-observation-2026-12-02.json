@@ -1,10 +1,10 @@
 {
-  "sourceSha": "7e70b58c6a4441907831e5b66ac3806a4509d208",
+  "sourceSha": "0c6a7c678fe266cdb6e1b66b2632eeccffaeb584",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 138581099,
-  "originalCaptureSha256": "9461C3ABD5DB88B3E34056E14519D86A3616ADE1DC78FFC39514AE90F6C35AA8",
+  "capturedAtGameTick": 138594981,
+  "originalCaptureSha256": "495519F2DB1636FEA4C68C8CF3CCA6613B5F2217A23A04FCECFB46B780D060B4",
   "completeNativeTechnologyCount": 315,
-  "scope": "Mature Home after the exact-source cold load, conserving native ore and quantum-chain production and gravity-matrix research.",
+  "scope": "Current mature world through the exact native gas-atmosphere attachment, preserving the retained photon research and Home supply.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 6300,
+      "hashUploaded": 6480,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
