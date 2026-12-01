@@ -41,6 +41,10 @@ python scenarios/v0.7-release-candidate/scripts/verify_sphere_geometry.py <page-
 
 Five pages from one `7e70b58c` cold snapshot at **138570512** reconciled the existing Caph layer and read **153/590** structure points and **234/1016** cells. The first shell was **224/224** and the second **10/792**. In the subsequent **864-tick** window, all **64** samples from receiver 128 showed **222600–612420 W**, with a maximum sampling gap of **16 ticks**, full sunlight and no catalyst. The layer reached **236/1016** delivered cells. The complete-sphere acceptance requires the closed same layer, full delivery by object and another cold power sample. [Native receipts](recovery-2026-12-01.md)
 
+实装 `0c6a7c67` 从气巨星 **103** 继续核对 Caph 原层。**138591547** 的同一快照，五页完整覆盖 **5 节点、6 框架、2 壳**。原壳 **224/224**，新壳 **18/792**，总壳格 **242/1016**，结构仍为 **153/590**。首个只读归档器在有效首页后因 ID 字段解析失误终止，随后另一个只读调用端沿原首页游标补完同一捕获，逐类核对唯一 ID 并保留首个回执。两端共 **17** 请求。最终索引 SHA-256 `90C5B6941DEE6BDC509C2D1F8763B2FBDBC780989877EEA7D385FD3374689FA5`。
+
+From gas planet **103**, installed `0c6a7c67` reconciled the original Caph layer in five pages from the **138591547** capture. The original shell held **224/224** cells and the second **18/792**. The layer totals were **242/1016** cells and **153/590** structure points. After the first observer stopped at an object-ID parsing error, a separate read-only client continued from its recorded page-zero cursor and reconciled unique IDs for the same capture. The two clients made **17** requests.
+
 ## English
 
 This is an acceptance helper, not evidence that the sphere exists. It checks retained pages from one Native capture, deduplicates matching object IDs, and separately reports geometric closure and actual delivery. Its proof is limited to short non-Euler geodesic frames and strictly convex hemispherical faces. It rejects incomplete, ambiguous or unsupported inputs. Eight offline tests use synthetic meshes, including a 386-object sphere split across four pages; real game evidence, a second check after a cold load, and sustained receiver power remain outstanding.
