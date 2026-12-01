@@ -329,6 +329,7 @@ class Factory(Live):
    power=self.call('spherewright_get_power_summary',self.ctx);self.runtime.put(role+'-proof.private.json',dict(entities=entities,power=power));return
   if kind=='dump':
    for query in s['queries']:
+    need(is_read_tool(query['tool']),'dump_step_cannot_submit')
     args=resolve_refs(query.get('arguments',{}),dict(context=self.ctx,refs=self.refs))
     self.runtime.put(role+'-'+query['name']+'.private.json',self.call(query['tool'],self.read_args(query['tool'],args)))
    return

@@ -1046,6 +1046,16 @@ class LiveDriverTests(unittest.TestCase):
   self.assertTrue(records['observed-complete.private.json']['callerHandoffOnly'])
   self.assertFalse(records['observed-complete.private.json']['normalSavedAndClosed'])
 
+ def test_dump_allows_explicit_blueprint_export_but_never_a_game_write(self):
+  query=dict(name='native',tool='spherewright_export_blueprint',arguments=dict(entities=[]))
+  validate_steps([dict(kind='dump',role='export',queries=[query])])
+  for bad in ('spherewright_commit_blueprint_build','spherewright_prepare_save',None):
+   with self.subTest(tool=bad),self.assertRaisesRegex(ValueError,'immutable_dump_read_queries_required'):
+    validate_steps([dict(kind='dump',role='bad',queries=[dict(query,tool=bad)])])
+  with self.assertRaisesRegex(ValueError,'immutable_dependency_read_tool_required'):
+   validate_steps([dict(kind='operation',role='bad',prepareTool='spherewright_prepare_save',arguments={},
+    reads=[dict(name='bad',tool='spherewright_commit_save')])])
+
  def test_only_explicit_unaccepted_stale_reprepares_with_new_evidence_role(self):
   from unittest.mock import patch
   a=Factory.__new__(Factory);a.active=None;seen=[];health=[];receipts=[]

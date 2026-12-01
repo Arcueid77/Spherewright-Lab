@@ -215,7 +215,8 @@ def isolated_paid_belt_build_accounted(config,receipt,plan,observation,preservat
 
 
 def is_read_tool(name):
-    return name.startswith(('spherewright_get_','spherewright_inspect_','spherewright_list_')) or name=='spherewright_preview_voyager_route'
+    return isinstance(name,str) and (name.startswith(('spherewright_get_','spherewright_inspect_','spherewright_list_'))
+        or name in ('spherewright_preview_voyager_route','spherewright_export_blueprint'))
 
 def native_warper_auto_supply_enabled(result):
     detail=result.get('mechaWarperAutoSupplyReadback') or {}
@@ -1215,8 +1216,15 @@ def validate_steps(steps):
                     or not isinstance(value,str) or len(value)!=71 or not value.startswith('sha256:')
                     or any(ch not in '0123456789abcdefABCDEF' for ch in value[7:])):
                 raise ValueError('wind_impact_binding_invalid')
-        if kind=='dump' and any(not {'name','tool'}<=set(q) for q in step['queries']):
-            raise ValueError('immutable_dump_query_shape_invalid')
+        if kind=='read' and not is_read_tool(step['tool']):
+            raise ValueError('immutable_read_tool_required')
+        if kind=='dump':
+            queries=step['queries']
+            if (not isinstance(queries,(list,tuple)) or len(queries)>256
+                    or any(not isinstance(q,Mapping) or not {'name','tool'}<=set(q) or not is_read_tool(q['tool']) for q in queries)):
+                raise ValueError('immutable_dump_read_queries_required')
+        if kind in ('operation','prepare-only') and any(not is_read_tool(q.get('tool')) for q in step.get('reads',[])):
+            raise ValueError('immutable_dependency_read_tool_required')
         if kind=='operation' and step.get('requireObservedShortCrossingDryLanding'):
             stop=steps[index+1] if index+1<len(steps) else {}
             if (step.get('prepareTool')!='spherewright_prepare_move' or stop.get('kind')!='wait-player-still'
