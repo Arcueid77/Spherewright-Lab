@@ -38,7 +38,8 @@ def validate_limits(maximum,seconds,total_stdout_limit=MAX_STDOUT_BYTES,total_st
 
 class Client:
     def __init__(self, executable, directory, maximum=8, seconds=120,
-                 total_stdout_limit=MAX_STDOUT_BYTES,total_stderr_limit=MAX_STDERR_BYTES):
+                 total_stdout_limit=MAX_STDOUT_BYTES,total_stderr_limit=MAX_STDERR_BYTES,
+                 descriptor_path=None):
         validate_limits(maximum,seconds,total_stdout_limit,total_stderr_limit)
         self.directory = pathlib.Path(directory)
         self.directory.mkdir(exist_ok=True)
@@ -61,8 +62,11 @@ class Client:
         self.error_raw = (self.directory / 'stderr.log').open('xb')
         env = os.environ.copy()
         env.pop('SPHEREWRIGHT_BRIDGE_DESCRIPTOR', None)
+        command = [str(executable)]
+        if descriptor_path is not None:
+            command.extend(('--bridge-descriptor', str(pathlib.Path(descriptor_path).resolve())))
         try:
-            self.process = subprocess.Popen([str(executable)], cwd=str(pathlib.Path(executable).parent),
+            self.process = subprocess.Popen(command, cwd=str(pathlib.Path(executable).parent),
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env,
                     creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         except Exception as error:

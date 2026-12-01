@@ -6,7 +6,8 @@ from mcp_client import Client
 
 def main():
     executable,output=sys.argv[1:];out=Path(output);out.mkdir(exist_ok=False)
-    c=Client(executable,out/'client',maximum=64,seconds=60)
+    c=Client(executable,out/'client',maximum=64,seconds=60,
+             descriptor_path=out/'unavailable-bridge-descriptor.json')
     try:
         _,tools,_,_=c.initialize();schemas={t['name']:t['inputSchema'] for t in tools}
         ctx=dict(sessionId='synthetic-offline-session',planetId=402);h='sha256:'+'a'*64
