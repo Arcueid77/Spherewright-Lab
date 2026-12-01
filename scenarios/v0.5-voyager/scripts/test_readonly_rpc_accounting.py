@@ -53,6 +53,21 @@ class ReadOnlyRpcAccountingTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'evidence_changed'):
                 verified_additional_readonly_rpc_count([ref])
 
+    def test_failed_but_closed_read_only_observer_is_counted_without_claiming_success(self):
+        with tempfile.TemporaryDirectory() as temp:
+            ref = self.fixture(temp)
+            old = Path(ref.pop('complete')['path']); old.unlink()
+            failure = old.with_name('read-only-failure.private.json')
+            failure.write_text(json.dumps({'error': 'STALE_CURSOR', 'gameCommits': 0, 'prepares': 0,
+                                           'noGameWriterCreated': True}), encoding='utf-8')
+            ref['failure'] = {'path': str(failure), 'sha256': sha(failure)}
+            self.assertEqual(2, verified_additional_readonly_rpc_count([ref]))
+            failure.write_text(json.dumps({'error': 'STALE_CURSOR', 'gameCommits': 1, 'prepares': 0,
+                                           'noGameWriterCreated': True}), encoding='utf-8')
+            ref['failure']['sha256'] = sha(failure)
+            with self.assertRaisesRegex(RuntimeError, 'not_closed_read_only'):
+                verified_additional_readonly_rpc_count([ref])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -36,7 +36,9 @@ def verified_additional_readonly_rpc_count(references, already_counted_paths=())
     for ref in references:
         need(isinstance(ref, Mapping), 'additional_observer_reference_invalid')
         files = {}
-        for label in ('close', 'complete', 'events', 'rpc'):
+        need(('complete' in ref) != ('failure' in ref), 'additional_observer_outcome_ambiguous')
+        outcome = 'complete' if 'complete' in ref else 'failure'
+        for label in ('close', outcome, 'events', 'rpc'):
             entry = ref.get(label)
             need(isinstance(entry, Mapping) and isinstance(entry.get('path'), str)
                  and isinstance(entry.get('sha256'), str), 'additional_observer_reference_incomplete')
@@ -44,18 +46,21 @@ def verified_additional_readonly_rpc_count(references, already_counted_paths=())
             need(path.is_file() and sha(path) == entry['sha256'].upper(), 'additional_observer_evidence_changed')
             files[label] = path
         root = files['close'].parent
-        need(files['close'].name == 'client-close.private.json' and files['complete'] == root/'read-only-complete.private.json'
+        expected_outcome = 'read-only-complete.private.json' if outcome == 'complete' else 'read-only-failure.private.json'
+        need(files['close'].name == 'client-close.private.json' and files[outcome] == root/expected_outcome
              and files['events'] == root/'client'/'client-events.private.jsonl'
              and files['rpc'] == root/'client'/'rpc.jsonl', 'additional_observer_evidence_mixed')
         key = str(files['events']).casefold()
         need(key not in seen, 'additional_observer_already_counted')
         seen.add(key)
-        closed, completed = read(files['close']), read(files['complete'])
+        closed, completed = read(files['close']), read(files[outcome])
         count = closed.get('requestCount')
         need(type(count) is int and count > 0 and closed.get('normalEof') is True
              and closed.get('processExitCode') == 0 and closed.get('readerThreadsStopped') is True
-             and closed.get('phaseClosed') is True and completed.get('passed') is True
-             and all(completed.get(key) == 0 for key in ('gameCommits', 'prepares', 'saves', 'loads'))
+             and closed.get('phaseClosed') is True
+             and (completed.get('passed') is True and all(completed.get(key) == 0 for key in ('gameCommits', 'prepares', 'saves', 'loads'))
+                  if outcome == 'complete' else isinstance(completed.get('error'), str) and bool(completed['error'])
+                       and completed.get('gameCommits') == 0 and completed.get('prepares') == 0)
              and completed.get('noGameWriterCreated') is True, 'additional_observer_not_closed_read_only')
         dispatches = []
         with files['events'].open(encoding='utf-8') as stream:
