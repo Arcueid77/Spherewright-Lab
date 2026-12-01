@@ -38,14 +38,30 @@ def summarize_level_progress(first_cut, current_cut, excluded_scope):
             "oneRepeatCompleted": row["currentLevel"] > baseline["currentLevel"],
         })
     excluded = set(excluded_scope)
-    if not excluded <= {row["techId"] for row in bounded} or len(excluded) != len(excluded_scope):
+    if not excluded <= set(start) or len(excluded) != len(excluded_scope):
         raise ValueError("excluded_technology_scope_ids_invalid")
+    bounded_in_scope = [row for row in bounded if row["techId"] not in excluded]
+    repeating_in_scope = [row for row in repeating if row["techId"] not in excluded]
     return {"finiteAndOneShotNativeStates": len(bounded), "finiteAndOneShotCompleted": len(completed),
-            "finiteAndOneShotInScope": len(bounded) - len(excluded),
+            "finiteAndOneShotInScope": len(bounded_in_scope),
             "finiteAndOneShotInScopeCompleted": len(set(completed) - excluded),
             "repeatingNativeStates": len(repeating),
             "repeatStatesWithOneLevelCompleted": sum(row["oneRepeatCompleted"] for row in repeating),
+            "repeatingInScopeStates": len(repeating_in_scope),
+            "repeatStatesInScopeWithOneLevelCompleted": sum(row["oneRepeatCompleted"] for row in repeating_in_scope),
             "repeatLevels": repeating, "excludedFogTechIds": sorted(excluded)}
+
+
+def ids_with_recorded_reasons(groups):
+    ids = set()
+    for group in groups:
+        members, reason = group.get("ids"), group.get("reason")
+        if (not isinstance(members, list) or not members or any(type(i) is not int or i <= 0 for i in members)
+                or len(set(members)) != len(members) or ids.intersection(members)
+                or not isinstance(reason, str) or not reason.strip()):
+            raise ValueError("scope_combat_reason_invalid")
+        ids.update(members)
+    return ids
 
 
 def verify_fog_scope(root, proof, items, recipes, technologies, technology_ledger):
@@ -70,12 +86,22 @@ def verify_fog_scope(root, proof, items, recipes, technologies, technology_ledge
     if proof.get("excludedItemIds") != excluded_items or proof.get("excludedTechIds") != excluded_technologies:
         raise ValueError("scope_fog_dependencies_mismatch")
 
+    combat = proof["combatExclusive"]
+    combat_item_ids = ids_with_recorded_reasons(combat["itemUseGroups"])
+    combat_tech_ids = ids_with_recorded_reasons(combat["technologyEffectGroups"])
+    all_excluded_items = set(excluded_items) | combat_item_ids
+    all_excluded_technologies = set(excluded_technologies) | combat_tech_ids
+    if (all_excluded_items.intersection(combat["retainedSharedItems"])
+            or all_excluded_technologies.intersection(combat["retainedSharedTechIds"])
+            or any(set(tech["prerequisiteTechIds"]).intersection(all_excluded_technologies)
+                   for tech in technologies if tech["techId"] not in all_excluded_technologies)):
+        raise ValueError("scope_combat_exclusion_breaks_ordinary_dependencies")
     item_ledger = rows(root / "item-ledger.md")
-    if (sorted(item_id for item_id, row in item_ledger.items() if row[2] == "排除") != excluded_items
-            or sorted(tech_id for tech_id, row in technology_ledger.items()
-                      if row[5].startswith("排除")) != excluded_technologies):
+    if ({item_id for item_id, row in item_ledger.items() if row[2] == "排除"} != all_excluded_items
+            or {tech_id for tech_id, row in technology_ledger.items()
+                if row[5].startswith("排除")} != all_excluded_technologies):
         raise ValueError("scope_fog_ledger_mismatch")
-    return excluded_technologies
+    return sorted(all_excluded_technologies), combat_item_ids
 
 
 def validate_entries(entries, identities, current=False):
@@ -155,7 +181,7 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
                     or t["itemRequirements"] != [{"itemId": x["itemId"], "requiredItemCount": x["requiredItemCount"]}
                                                  for x in full["itemRequirements"]]):
                 raise ValueError("scope_native_technology_mismatch")
-        excluded_scope = verify_fog_scope(root, scope.get("fogProvenance20261202", {}), items, recipes, entries, ledger)
+        excluded_scope, combat_item_ids = verify_fog_scope(root, scope.get("fogProvenance20261202", {}), items, recipes, entries, ledger)
         if catalog_raw_path is not None:
             raw = Path(catalog_raw_path).read_bytes()
             if hashlib.sha256(raw).hexdigest().upper() != scope["itemCatalogCaptureSha256"]:
@@ -170,6 +196,11 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
                 if recipe != expected:
                     raise ValueError("scope_original_recipe_mismatch")
             originals = {i["itemId"]: i for i in original["items"]}
+            if (any(originals[item_id]["acceptedAsMechaFuel"] for item_id in combat_item_ids)
+                    or any(any(slot["itemId"] in combat_item_ids for slot in recipe["inputs"])
+                           and any(slot["itemId"] not in combat_item_ids for slot in recipe["outputs"])
+                           for recipe in original["recipes"])):
+                raise ValueError("combat_item_has_ordinary_use_in_original_catalog")
             for item in items:
                 expected = {"itemId": item["itemId"], "name": originals[item["itemId"]]["name"],
                             "nativeRecipeIdsProducingItem": [r["recipeId"] for r in original["recipes"]

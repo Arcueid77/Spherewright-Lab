@@ -640,6 +640,294 @@
     "excludedItemIds": [1211, 1804, 2318, 2319, 2902, 5201, 5202, 5203, 5204, 5205, 5206],
     "excludedTechIds": [1509, 1901, 1902, 1903, 1904],
     "qualification": "The six Dark Fog materials have a Native Metaverse exchange and no ordinary production recipe. The five remaining items require at least one of them in every Native production recipe. Each excluded technology requires Dark Fog matrices directly. Metaverse availability deducts production from the current cluster. No gameplay, purchase or item use is attested.",
-    "officialExchangeSource": "https://steamcommunity.com/games/1366540/announcements/detail/3887233545943125627"
+    "officialExchangeSource": "https://steamcommunity.com/games/1366540/announcements/detail/3887233545943125627",
+    "combatExclusive": {
+      "itemUseGroups": [
+        {
+          "ids": [
+            1601,
+            1602,
+            1603
+          ],
+          "reason": "弹箱是高斯塔或机甲动能武器弹药，后续制造用途限于更高等级同族弹箱。"
+        },
+        {
+          "ids": [
+            1604,
+            1605,
+            1606
+          ],
+          "reason": "炮弹组是聚爆加农炮弹药，后续制造用途限于更高等级同族炮弹。"
+        },
+        {
+          "ids": [
+            1607,
+            1608
+          ],
+          "reason": "电浆与反物质胶囊用于武器，胶囊升级链止于武器弹药。"
+        },
+        {
+          "ids": [
+            1609,
+            1610,
+            1611
+          ],
+          "reason": "导弹组用于导弹防御塔或机甲导弹武器，后续制造用途限于更高等级同族导弹。"
+        },
+        {
+          "ids": [
+            1612,
+            1613
+          ],
+          "reason": "战斗胶囊用于干扰塔压制黑雾，普通产线没有对应的解锁用途。"
+        },
+        {
+          "ids": [
+            3001,
+            3002,
+            3003,
+            3004,
+            3005,
+            3010
+          ],
+          "reason": "属于黑雾目标防御炮塔，独立功能为武器瞄准与攻击。"
+        },
+        {
+          "ids": [
+            3006
+          ],
+          "reason": "干扰塔为黑雾单位施加电磁干扰或压制。"
+        },
+        {
+          "ids": [
+            3008
+          ],
+          "reason": "行星护盾发生器提供黑雾来袭防护。"
+        },
+        {
+          "ids": [
+            5101,
+            5102,
+            5103
+          ],
+          "reason": "是地面战斗无人机或同族战斗机的制造输入。"
+        },
+        {
+          "ids": [
+            5111,
+            5112
+          ],
+          "reason": "是太空战斗编队舰艇，用途为对敌作战。"
+        }
+      ],
+      "technologyEffectGroups": [
+        {
+          "ids": [
+            1807
+          ],
+          "reason": "只解锁聚爆加农炮和炮弹。"
+        },
+        {
+          "ids": [
+            1809
+          ],
+          "reason": "只解锁激光武器及行星防御护盾。"
+        },
+        {
+          "ids": [
+            1810
+          ],
+          "reason": "只解锁干扰塔和干扰战斗胶囊。"
+        },
+        {
+          "ids": [
+            1811
+          ],
+          "reason": "只解锁电浆武器和电浆胶囊。"
+        },
+        {
+          "ids": [
+            1812,
+            1813,
+            1814,
+            1815,
+            1816,
+            1817,
+            1818
+          ],
+          "reason": "只解锁对应型号的武器弹药。"
+        },
+        {
+          "ids": [
+            1819,
+            1820,
+            1821,
+            1822,
+            1823
+          ],
+          "reason": "只解锁对应型号的地面战斗无人机或太空战斗舰。"
+        },
+        {
+          "ids": [
+            1824
+          ],
+          "reason": "只解锁压制黑雾用的战斗胶囊。"
+        },
+        {
+          "ids": [
+            2801,
+            2802,
+            2803,
+            2804,
+            2805,
+            2806,
+            2807
+          ],
+          "reason": "机甲战斗护盾，原生抵抗路径由 SkillSystem 的战斗判定调用。"
+        },
+        {
+          "ids": [
+            5001,
+            5002,
+            5003,
+            5004,
+            5005,
+            5006
+          ],
+          "reason": "只改变动能武器对目标的伤害倍率。"
+        },
+        {
+          "ids": [
+            5101,
+            5102,
+            5103,
+            5104,
+            5105,
+            5106
+          ],
+          "reason": "只改变能量武器对目标的伤害倍率。"
+        },
+        {
+          "ids": [
+            5201,
+            5202,
+            5203,
+            5204,
+            5205,
+            5206
+          ],
+          "reason": "只改变爆破武器对目标的伤害倍率。"
+        },
+        {
+          "ids": [
+            5301,
+            5302,
+            5303,
+            5304,
+            5305
+          ],
+          "reason": "只改变战斗无人机的武器伤害。"
+        },
+        {
+          "ids": [
+            5401,
+            5402,
+            5403,
+            5404,
+            5405
+          ],
+          "reason": "只改变战斗无人机的武器射速。"
+        },
+        {
+          "ids": [
+            5601,
+            5602,
+            5603,
+            5604,
+            5605
+          ],
+          "reason": "只改变战斗无人机的耐久。"
+        },
+        {
+          "ids": [
+            5701,
+            5702,
+            5703,
+            5704,
+            5705
+          ],
+          "reason": "只改变行星护盾对黑雾来袭的防护能力。"
+        },
+        {
+          "ids": [
+            5801,
+            5802,
+            5803,
+            5804,
+            5805,
+            5806,
+            5807
+          ],
+          "reason": "只扩容地面战斗编队。"
+        },
+        {
+          "ids": [
+            5901,
+            5902,
+            5903,
+            5904,
+            5905,
+            5906,
+            5907
+          ],
+          "reason": "只扩容太空战斗编队。"
+        },
+        {
+          "ids": [
+            6101,
+            6102,
+            6103,
+            6104,
+            6105,
+            6106
+          ],
+          "reason": "只改变战斗电磁武器的干扰及压制效果。"
+        }
+      ],
+      "nativeMethodEvidence": [
+        "PrefabDesc.ReadPrefabDesc: turret, field generator and battle base roles",
+        "DefenseSystem.GameTick_Turret: consumes weapon ammo and combat upgrade data",
+        "CombatGroundSystem.NewUnitComponent and CombatSpaceSystem.NewUnitComponent: combat craft and stat effects",
+        "GameHistoryData.UnlockTechFunction: separate weapon, combat fleet and shield effects",
+        "SkillSystem.MechaEnergyShieldResist: sole call to Mecha.EnergyShieldResist",
+        "BattleBaseComponent: ordinary construction module and AutoPickTrash"
+      ],
+      "retainedSharedItems": [
+        1128,
+        1129,
+        1130,
+        1407,
+        3007,
+        3009
+      ],
+      "retainedSharedTechIds": [
+        1801,
+        1802,
+        1803,
+        1804,
+        1805,
+        1806,
+        1808,
+        1826,
+        6001,
+        6002,
+        6003,
+        6004,
+        6005,
+        6006
+      ],
+      "officialCombatSource": "https://steamcommunity.com/games/1366540/announcements/detail/3887233545927082162",
+      "nativeBuildCatalogCaptureSha256": "8E206E125536DF65802A7455EC9F60D54B63333671C6A1BCAD9C8B30F6997E14"
+    }
   }
 }

@@ -30,9 +30,16 @@ class TechnologyObservationTests(unittest.TestCase):
                 shutil.copyfile(ROOT / name, target / name)
             report = verify(target)
             self.assertEqual(315, report["technologyIds"])
-            self.assertEqual(298, report["nativeLevelProgress"]["finiteAndOneShotInScope"])
+            self.assertEqual(221, report["nativeLevelProgress"]["finiteAndOneShotInScope"])
+            self.assertEqual(7, report["nativeLevelProgress"]["repeatingInScopeStates"])
             scope_path = target / "scope-native-evidence-2026-12-01.json"
             scope = json.loads(scope_path.read_text(encoding="utf-8"))
+            group = scope["fogProvenance20261202"]["combatExclusive"]["technologyEffectGroups"][0]
+            group["ids"].append(1801)
+            scope_path.write_text(json.dumps(scope, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "scope_combat_exclusion_breaks_ordinary_dependencies"):
+                verify(target)
+            group["ids"].pop()
             scope["fogProvenance20261202"]["excludedItemIds"].insert(2, 2317)
             scope_path.write_text(json.dumps(scope, ensure_ascii=False), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "scope_fog_dependencies_mismatch"):
