@@ -547,7 +547,8 @@ class Factory(Live):
   for s in steps:
    self.step(s)
    if self.c is None:
-    self.runtime.put(label+'-complete.private.json',dict(refs=self.refs,materialUsed=self.used,materialReservations=self.material_holds,normalSavedAndClosed=self.cleanup_entered,callerHandoffOnly=not self.cleanup_entered));return
+    handoff=s['kind']=='handoff-caller'
+    self.runtime.put(label+'-complete.private.json',dict(refs=self.refs,materialUsed=self.used,materialReservations=self.material_holds,normalSavedAndClosed=not handoff and self.cleanup_entered,callerHandoffOnly=handoff));return
   self.runtime.put(label+'-complete.private.json',dict(refs=self.refs,materialUsed=self.used,materialReservations=self.material_holds,session=self.call('spherewright_get_session_state',{})))
 
  def await_next_plan(self):

@@ -1037,6 +1037,15 @@ class LiveDriverTests(unittest.TestCase):
   self.assertTrue(a.cleanup_entered)
   with self.assertRaisesRegex(RuntimeError,'original_cleanup_or_action_unsettled'):a.cleanup_known_state()
 
+ def test_caller_handoff_is_not_reported_as_a_normal_save(self):
+  a=Factory.__new__(Factory);a.c=object();a.cleanup_entered=True;a.refs={};a.used={};a.material_holds={};records={}
+  a.runtime=SimpleNamespace(put=lambda name,value:records.update({name:value}))
+  a.validate_plan=lambda _:None
+  a.step=lambda _:setattr(a,'c',None)
+  a.execute_plan([dict(kind='handoff-caller',role='handoff')],'observed')
+  self.assertTrue(records['observed-complete.private.json']['callerHandoffOnly'])
+  self.assertFalse(records['observed-complete.private.json']['normalSavedAndClosed'])
+
  def test_only_explicit_unaccepted_stale_reprepares_with_new_evidence_role(self):
   from unittest.mock import patch
   a=Factory.__new__(Factory);a.active=None;seen=[];health=[];receipts=[]
