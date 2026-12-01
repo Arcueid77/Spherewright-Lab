@@ -90,9 +90,41 @@ def capture_metadata(directory, expected_version):
     return output
 
 
+def validate_clean_promotion(provenance):
+    baseline = provenance["baseline"]
+    candidate = provenance["candidate"]
+    need(not baseline["sourceDirty"] and not candidate["sourceDirty"],
+         "promotion requires two clean source cohorts")
+    before, after = baseline["sourceSha"], candidate["sourceSha"]
+    if before == after:
+        return "same-source"
+
+    product = LAB / "deps/Spherewright"
+
+    def git(*arguments):
+        try:
+            return subprocess.check_output(["git", "-C", str(product), *arguments],
+                                           stderr=subprocess.PIPE, timeout=30)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, OSError) as error:
+            raise RuntimeError("promotion requires the exact baseline and descendant candidate commits locally") from error
+
+    git("merge-base", "--is-ancestor", before, after)
+    version_path = "src/Spherewright.Contracts/Versioning/SpherewrightProduct.cs"
+    paths = git("diff", "--name-only", "--no-renames", before, after).decode("utf-8").splitlines()
+    need(paths == [version_path], "promotion source differs beyond the product version file")
+    original = git("show", f"{before}:{version_path}")
+    promoted = git("show", f"{after}:{version_path}")
+    old_line = f'public const string CurrentVersion = "{baseline["productVersion"]}";'.encode()
+    new_line = f'public const string CurrentVersion = "{candidate["productVersion"]}";'.encode()
+    need(original.count(old_line) == 1 and original.replace(old_line, new_line, 1) == promoted,
+         "promotion changes more than the exact product version constant")
+    return "version-constant-only"
+
+
 def verify(args):
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
+    require_clean_promotion = getattr(args, "require_clean_promotion", False)
     archives = [
         ("Baseline", args.baseline_archive, args.baseline_sha256),
         ("Candidate", args.candidate_archive, args.candidate_sha256),
@@ -110,13 +142,20 @@ def verify(args):
             need(not manifest["sourceDirty"], "the qualified 0.7 baseline requires clean source")
         provenance[label.lower()] = {"archiveSha256": hash_value.upper(), "sourceSha": manifest["sourceCommit"],
                                      "sourceDirty": manifest["sourceDirty"], "productVersion": version}
+    same_clean_source = (not any(archive["sourceDirty"] for archive in provenance.values())
+                         and provenance["baseline"]["sourceSha"] == provenance["candidate"]["sourceSha"])
+    source_change = validate_clean_promotion(provenance) if require_clean_promotion else None
+    for label, _, _ in archives:
+        directory = output / label.lower()
+        identity = provenance[label.lower()]
+        version = identity["productVersion"]
         capture = capture_metadata(directory, version + ".0")
         contracts = directory / "mcp/Spherewright.Contracts.dll"
         command.extend([
             "-" + label + "MetadataPath", str(capture), "-" + label + "MetadataSha256", sha(capture),
             "-" + label + "ContractsPath", str(contracts), "-" + label + "ContractsSha256", sha(contracts),
             "-Expected" + label + "ServerVersion", version + ".0",
-            "-Expected" + label + "SourceSha", manifest["sourceCommit"],
+            "-Expected" + label + "SourceSha", identity["sourceSha"],
         ])
     report = output / "interface-comparison.json"
     result = subprocess.run([*command, "-OutputPath", str(report)], capture_output=True, timeout=120, check=False)
@@ -125,7 +164,9 @@ def verify(args):
     need(result.returncode == 0 and report.is_file() and read(report)["passed"],
          f"archive interface comparison failed; review evidence in {output}")
     evidence = {"comparison": read(report), "archives": provenance,
-                "scope": "Actual archived MCP and Contracts interface; a dirty candidate is a local trial."}
+                "requireCleanPromotion": require_clean_promotion, "sameCleanSource": same_clean_source,
+                "promotionSourceChange": source_change,
+                "scope": "Actual archived MCP and Contracts interface. A dirty candidate is a local trial."}
     put(output / "archive-interface-evidence.json", evidence)
     print(json.dumps(evidence, ensure_ascii=False))
 
@@ -136,4 +177,6 @@ if __name__ == "__main__":
         parser.add_argument("--" + flag, type=Path, required=True)
     for flag in ("baseline-sha256", "candidate-sha256"):
         parser.add_argument("--" + flag, required=True)
+    parser.add_argument("--require-clean-promotion", action="store_true",
+                        help="Require clean exact commits with only the product version constant changed.")
     verify(parser.parse_args())

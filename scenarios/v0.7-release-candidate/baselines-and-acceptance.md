@@ -42,6 +42,8 @@
 
 归档接口核对器直接校验两份 ZIP 的 SHA-256、提取并核对清单中的 MCP 文件、启动隔离 MCP 后读取完整接口，并输出带来源戳和文件哈希的比较报告。`ef782dd5` 的 0.7.0 原归档与其本地 1.0.0 版本试片实读 **76 工具、1 资源、360 个公共契约类型**，比较零差异。错哈希输入在启动 MCP 前拒绝。报告为本地试片保留 `sourceDirty=true`，最终验收仍用实际合格归档，另行核对存档和行为。 [归档核对器](scripts/verify_manual_archive_interface.py)
 
+执行同批合格工件的晋升核对时，使用 `--require-clean-promotion`。两个归档必须来自 clean 源码。若提交不同，核对器在启动两端 MCP 前要求候选是基线的后代，且只修改 `SpherewrightProduct.CurrentVersion` 常量。后续仍实读两套归档的 MCP、协议握手和公共契约比较。/ For a version-only promotion of a qualified cohort, use `--require-clean-promotion`. Both archives must bind clean source. If their commits differ, the check requires a descendant commit with only the exact `SpherewrightProduct.CurrentVersion` constant changed before either MCP starts. The live archived MCP, handshake and public Contracts comparison still runs. [归档核对器 / Archive comparator](scripts/verify_manual_archive_interface.py)
+
 - [ ] 冻结 MCP、协议、错误码、版本握手、兼容及迁移规则，自动证明最终合格 0.7.x 与拟晋升 1.0.0 公共接口差异为零。
 - [ ] 无已知 P0/P1；中英文文档、诊断、版本清单和发行说明一致。
 - [ ] 准备同源 GitHub 手动包和 Thunderstore 兼容包，验证自包含安装、升级、卸载、失败回滚和组件部分替换；记录两份 SHA-256 和准确产品 CI。
