@@ -45,6 +45,10 @@ Five pages from one `7e70b58c` cold snapshot at **138570512** reconciled the exi
 
 From gas planet **103**, installed `0c6a7c67` reconciled the original Caph layer in five pages from the **138591547** capture. The original shell held **224/224** cells and the second **18/792**. The layer totals were **242/1016** cells and **153/590** structure points. After the first observer stopped at an object-ID parsing error, a separate read-only client continued from its recorded page-zero cursor and reconciled unique IDs for the same capture. The two clients made **17** requests.
 
+以该完整实机层和已保留原规划核对当前 **15°** 纬度。实际节点 **4、5** 与已记录的规划引用 **−35、−25** 的坐标偏差均约 **0.00023 m**，实际框架和壳边界均为整层规划的子集。原规划在当前限度内有 **14** 个可用节点，当前还有两条邻接已建节点的候选框架 `[-35,-34]`、`[-26,-25]`，没有新的规划壳面可完整落在这个纬度内。待从 Caph 原生现场重新算量、校验并逐步实际建造。该阶段预备索引 SHA-256 `B850FD1426201FDD90983A5708686F8080151CFCB8054C77137BE74F7A76F956`。
+
+At the current **15°** Native latitude, the retained full-layer plan has **14** eligible vertices. Native nodes 4 and 5 matched the recorded planned references −35 and −25 within about **0.00023 m**. The plan leaves two additional eligible frames adjacent to a built node and zero additional complete faces at this latitude. Re-quote those frames from the actual Caph site when construction resumes.
+
 ### 分段产能预算 / Production-stage sizing
 
 实装 `0c6a7c67` 在 **138596493–138596721** 通过公开 Foundry 回读正常配方、机器和额定制造功率。120 火箭/游戏分钟的全依赖计算触发 **256 台**机器上限，随后将火箭、组件、氘棒和量子芯片按明确供料边界分别核算。运行材料、场地、电网、运输和实产仍须现场验证。 / The live Foundry reads at **138596493–138596721** sized ordinary recipes, equipment and rated work power. A full dependency plan for 120 rockets per game minute exceeded the 256-machine planner limit. Separate stage queries bind their own explicit supply boundaries. Actual supply, siting, grids, transport and output require field checks.
