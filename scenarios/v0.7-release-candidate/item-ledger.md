@@ -11,6 +11,10 @@
 
 燃烧、爆破、晶石爆破单元 **1128–1130** 都可作机甲燃料，动力引擎 **1407** 可制造配送运输机，信号塔 **3007** 的原生目录确认供电及充电，战场分析基站 **3009** 自带普通建造模块。六项均保留。 [支持版本依据](scope-native-evidence-2026-12-01.json) [Youthcat 战场分析基站说明](https://steamcommunity.com/games/1366540/announcements/detail/3906373040043459605)
 
+在 **138597877** 从气巨星 103 读到同一成熟世界 **32** 颗恒星，宇宙探索为 **2**。母星系的原生完整资源汇总中 **1012–1016** 矿脉为零，其他 **31** 星资源仍为未知。Caph 恒星 4 距 **2.7832 光年**，当前远程读资源要求 **3**。中子星 31、黑洞 32 分别距 **16.84、23.46 光年**，远程资源要求 **4**，尚待实地或研究后勘察。原回执 SHA-256 `C3A0413CEA15950E4074147DAF578516F47CE136E9E476F3A7B98D2A320D9813`。原生科技 **4103** 需要蓝、红、紫各 **1000**，**4104** 需要蓝、红、紫、绿各 **2000**。继续复用已到访 Caph 的本地勘察，远程 `unknown` 保持待核。 [同档科技原生状态](technology-native-observation-2026-12-02.json)
+
+The same mature world's **32-star** catalog at **138597877** showed exploration level **2**. The complete Home system read showed zero veins for **1012–1016**. Resources at the other **31** stars remain unknown in that remote view. Caph's current remote resource threshold is **3**. The observed neutron star 31 and black hole 32 require **4**. Native technology **4103** requires **1000** each of blue, red and purple matrices. **4104** requires **2000** each of blue, red, purple and green. Keep the earlier local Caph observations when resuming the rare-material checks. [Native technology cut](technology-native-observation-2026-12-02.json)
+
 | 物品 ID | 原生名称 | 范围 | 实际用途及证据 |
 | ---: | --- | --- | --- |
 | 1000 | 水 | 纳入 | 既有钛化玻璃线从供料仓吸入水，两台机器水输入均为 4 并实际工作；[同档接续记录](recovery-2026-12-01.md)。 |
