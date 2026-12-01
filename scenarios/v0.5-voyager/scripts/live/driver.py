@@ -791,7 +791,15 @@ class Live:
   if s['gameLoaded']:
    need(s['ownedBySpherewright'] and s['writesAllowed'],'unsafe_cleanup_world')
    self.ctx=dict(sessionId=s['sessionId'],planetId=s['localPlanetId'])
-   q=self.call('spherewright_prepare_return_to_main_menu',dict(self.ctx,expectedRevision=s['revision']))
+   try:
+    q=self.call('spherewright_prepare_return_to_main_menu',dict(self.ctx,expectedRevision=s['revision']))
+   except ToolRefused as error:
+    # A structured prepare refusal cannot have accepted a menu action. Keep
+    # its receipt, but permit a new prepare after the observed cause changes.
+    # Transport/commit uncertainty must leave cleanup locked against replay.
+    if error.tool=='spherewright_prepare_return_to_main_menu' and self.active is None:
+     self.cleanup_entered=False
+    raise
    h=self.commit('normal-save-menu','spherewright_commit_return_to_main_menu',dict(self.ctx,planToken=q['planToken'],idempotencyKey=str(uuid.uuid4())))
    need(self.wait_original(h)['succeeded'],'original_save_menu_failed')
    s=self.call('spherewright_get_session_state',{})

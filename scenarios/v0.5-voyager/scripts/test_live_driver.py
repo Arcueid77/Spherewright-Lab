@@ -1003,6 +1003,40 @@ class LiveDriverTests(unittest.TestCase):
   self.assertEqual(30,records['client-close.private.json']['priorRpcCount']);self.assertEqual(7,records['client-close.private.json']['requestCount'])
   self.assertIsNone(a.c)
 
+ def test_only_authoritative_menu_prepare_refusal_allows_fresh_cleanup(self):
+  a=Live.__new__(Live);a.active=None;a.cleanup_entered=False;a.ctx=None
+  session=dict(gameLoaded=True,ownedBySpherewright=True,writesAllowed=True,sessionId='owned',localPlanetId=104,revision=1)
+  calls=[]
+  def refused(tool,args):
+   calls.append(tool)
+   if tool=='spherewright_get_session_state':return session
+   raise ToolRefused(tool,dict(code='STALE_STATE',message='not grounded'))
+  a.call=refused
+  for _ in range(2):
+   with self.assertRaises(ToolRefused):a.cleanup_known_state()
+   self.assertFalse(a.cleanup_entered);self.assertIsNone(a.active)
+  self.assertEqual(2,calls.count('spherewright_prepare_return_to_main_menu'))
+
+  def unknown(tool,args):
+   if tool=='spherewright_get_session_state':return session
+   raise TimeoutError('prepare transport outcome unavailable')
+  a.call=unknown
+  with self.assertRaises(TimeoutError):a.cleanup_known_state()
+  self.assertTrue(a.cleanup_entered)
+  with self.assertRaisesRegex(RuntimeError,'original_cleanup_or_action_unsettled'):a.cleanup_known_state()
+
+ def test_menu_commit_uncertainty_never_reopens_cleanup(self):
+  a=Live.__new__(Live);a.active=None;a.cleanup_entered=False;a.ctx=None
+  session=dict(gameLoaded=True,ownedBySpherewright=True,writesAllowed=True,sessionId='owned',localPlanetId=104,revision=1)
+  a.call=lambda tool,args:session if tool=='spherewright_get_session_state' else dict(planToken='synthetic')
+  def uncertain(*args):
+   a.active='unresolved_submission:normal-save-menu'
+   raise TimeoutError('commit outcome unavailable')
+  a.commit=uncertain
+  with self.assertRaises(TimeoutError):a.cleanup_known_state()
+  self.assertTrue(a.cleanup_entered)
+  with self.assertRaisesRegex(RuntimeError,'original_cleanup_or_action_unsettled'):a.cleanup_known_state()
+
  def test_only_explicit_unaccepted_stale_reprepares_with_new_evidence_role(self):
   from unittest.mock import patch
   a=Factory.__new__(Factory);a.active=None;seen=[];health=[];receipts=[]
