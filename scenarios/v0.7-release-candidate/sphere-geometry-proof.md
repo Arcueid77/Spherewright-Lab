@@ -76,3 +76,5 @@ This is an acceptance helper, not evidence that the sphere exists. It checks ret
 ## Candidate mesh on the existing layer
 
 The [offline planner](scripts/plan_whole_sphere.py) preserves the original small triangle and proposes **67 nodes, 149 frames and 84 shells** from the historical Caph cut. Synthetic geometry checks cover both poles and 4π steradians with delivery explicitly false. This is a plan only: fresh Native design and per-step previews, 90-degree stress capability, actual rocket/cell costs, construction, delivery and cold-reload evidence remain required.
+
+`b8068dbe` 在 Caph II 当地落地后，**138924413** 以一个完整原生快照复读了半径 **8000** 的原层。实读 **5 节点、6 框架、2 壳**，**153/590** 结构、**242/1016** 壳格。原生捕获 SHA-256 `D9DBA5C58CCDFAB0741027E79F96685C375D9DA478FD669FEF2A894998B0407C`，核对器返回 `insufficient_closed_mesh`。 / The exact cohort read the local Caph layer after grounded landing. Its complete Native capture confirms the partial shell and delivery totals. The geometry verifier reported an insufficient closed mesh. [现场保存与接续](recovery-2026-12-01.md)
