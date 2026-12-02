@@ -18,7 +18,7 @@
     "thunderstore": null
   },
   "installed": {
-    "sourceSha": "0c6a7c678fe266cdb6e1b66b2632eeccffaeb584",
+    "sourceSha": "e75fe1d10bf4da742555c58c1eecf1f58da2d087",
     "productVersion": "0.7.0",
     "releaseTag": null,
     "native": {
@@ -28,13 +28,13 @@
     "packages": {
       "manual": {
         "file": "Spherewright-0.7.0-win-x64.zip",
-        "sha256": "614926E429B7B0E05A9130778F05AEA71F0796299CA5ABF5C89AC413058C7618",
-        "size": 37829107
+        "sha256": "D6724D8A9E3FFC1081F84CD681272014A406FA39612FF991069FA1733EF29A42",
+        "size": 37830499
       },
       "thunderstore": {
         "file": "Spherewright-0.7.0-thunderstore.zip",
-        "sha256": "C79A0D1C939602E3546CE6981B8DABED91929E912400B3411A08AEC9A1890F82",
-        "size": 33537514
+        "sha256": "71CC55C5865F0D749BA1DD49F51910F48E5642A2E0DFE80E0FE0F236515E8EF5",
+        "size": 33538777
       }
     },
     "evidence": "scenarios/v0.7-release-candidate/recovery-2026-12-01.md",
