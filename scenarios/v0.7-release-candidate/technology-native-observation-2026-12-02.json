@@ -1,8 +1,8 @@
 {
   "sourceSha": "b8068dbe037f3c42fb3a8d511a30f50da1dd197b",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 139058261,
-  "originalCaptureSha256": "0794652179654230AF936A9E791D366DA961F6DCF1B707EE72E10045FB13A1AC",
+  "capturedAtGameTick": 139067089,
+  "originalCaptureSha256": "EF949E1A9E11A3E42934B3985A234C84431596E6BBFCCE15F8C91AD070E427F3",
   "completeNativeTechnologyCount": 315,
   "scope": "Current mature world after original energy-circuit completion, further physical gravity matrices and Native bulk feed renewals.",
   "technologies": [
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 18000,
+      "hashUploaded": 19080,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
