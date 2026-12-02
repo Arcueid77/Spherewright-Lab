@@ -5,7 +5,7 @@
   "spherewright": {
     "repository": "Arcueid77/Spherewright",
     "submodulePath": "deps/Spherewright",
-    "sourceSha": "62e720f9a447d420aba8cdd62ebedf352522250c",
+    "sourceSha": "2b8cea5741d3c08c650eb9b1cbd90e28d5089852",
     "releaseTag": null,
     "productVersion": "0.7.0"
   },
@@ -39,7 +39,7 @@
     },
     "evidence": "scenarios/v0.7-release-candidate/recovery-2026-12-01.md",
     "verification": "disk_verified",
-    "runtimeState": "running_verified"
+    "runtimeState": "not_running"
   },
   "acceptance": {
     "spec": "v0.4.0",
