@@ -1,10 +1,10 @@
 {
-  "sourceSha": "0c6a7c678fe266cdb6e1b66b2632eeccffaeb584",
+  "sourceSha": "7cc34b7ef2eeb6004325b253eaa4952276345bf5",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 138594981,
-  "originalCaptureSha256": "495519F2DB1636FEA4C68C8CF3CCA6613B5F2217A23A04FCECFB46B780D060B4",
+  "capturedAtGameTick": 138695088,
+  "originalCaptureSha256": "6F241AF1F9CEF89048DF61774FCE3047F214B65FABC19FA5E090429B1A866F80",
   "completeNativeTechnologyCount": 315,
-  "scope": "Current mature world through the exact native gas-atmosphere attachment, preserving the retained photon research and Home supply.",
+  "scope": "Current mature world after exact Native distributor cohort cold load and ordinary Save.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 6480,
+      "hashUploaded": 8640,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
