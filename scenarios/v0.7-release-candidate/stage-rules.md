@@ -12,6 +12,10 @@
 
 `deps/Spherewright` 是固定只读依赖，通用代码在独立产品仓修改。源码、准确 CI、Lab 选定源码、实装和每份实机证据分别记录；本规则或文档提交本身不改变安装。最终两份包及其完整哈希在候选源码收敛后生成，并以最终同批工件完成要求的实机验收。保存、票据、私有身份、原始请求和完整备份留在受保护的忽略目录，公开记录仅保留脱敏结论。
 
+### 工业扩产顺序 / Industrial expansion priority
+
+2026-12-02 所有者要求以整个版本的实际完成时间调整顺序。按当前原生余量、实际产量和有效交付速度识别限制，优先补齐持续供电、产线与自动物流。利用相同产线同时服务科研、火箭和太阳帆所需的共用中间品，让各处原生设备在允许的运行阶段持续加工与发运。自动化优先使用现有设施和接口，随后按实测速率扩建真正限制交付的环节。将最终候选版的 150 对象实测放到实际需要扩产的产线，并把已有 150 对象模块投入常规生产。现行目标、权限和验收口径沿用。/ Sequence work by actual time to completion. Use measured factory output and effective deliveries to size the next supply, logistics and power expansion. Keep independent native work running where feasible. Commission the existing module and use the final 150-object run to add needed production capacity.
+
 ## 两档基线 / Two-save baseline
 
 | 档案 | 当前事实 | 验收目标 |

@@ -71,6 +71,20 @@ At the current **15°** Native latitude, the retained full-layer plan has **14**
 
 两次只读调用分别记录 **10** 请求。独立找到并读取实际 150 对象生产蓝图文本，`0c6a7c67` 原生检查返回完整 **150** 对象，原回执 SHA-256 `5E5BC2455645CBAF86191C6FD99122ADF2C8B5F251E1931AE94A1D10DEEEA674`。最终包的场地、施工、冷续和首批成品仍在验收清单。 / The two read-only clients each made **10** requests. The same Native installation decoded all **150** records in the selected production blueprint text file. Selected-site, construction, cold continuation and first-product evidence on the final package remain on the acceptance list.
 
+### 工业扩产起点 / Industrial production baseline
+
+`59f0749b` 在 **139224262–139224320** 实读全部四个已有工厂。600 tick 样本中，母星 **2 处理器**，两地所查六色矩阵和 Caph 火箭、帆产量均为零。Caph 的 **312** 个对象同快照全部读取，现有 **1 发射井、1 弹射器**。主网 **19.4566 MW 容量、0.999 MW 实发**，一台聚变机的缓冲为 **0**，其另一台有 **7** 根。母星全网容量合计 **54.12 MW**，扩产按所接子网、完整负载及持续燃料选择供电。观测继续跨多组原生窗口跟踪产出、物流与球层实际交付。/ The exact four-factory cut measures the current rates, generator supply and native launch hardware. The two worlds' sampled rates are the reference for choosing the next production expansion. Use service and fuel headroom on the actual connected network.
+
+| 核算路线 / Rated segment | 每游戏分钟 / Per game minute | 设备与工作功率 / Machines and work power |
+| --- | ---: | --- |
+| 火箭组装，外供组件、氘棒、量子芯片 / Rocket assembly with supplied components, rods and chips | 120 | **12，6.48 MW** |
+| 太阳帆组装，外供石墨烯、合并器 / Sail assembly with supplied graphene and combiners | 2400 | **80，43.20 MW** |
+| 共享处理器，外供电路板、铜及高纯硅 / Shared processors with supplied boards, copper and refined silicon | 240 | **28，15.12 MW** |
+| 光子合并器，外供玻璃与电路板 / Photon combiners with supplied glass and boards | 1200 | **100，54.00 MW** |
+| 引力矩阵，外供透镜与量子芯片 / Gravity matrices with supplied lenses and chips | 120 | **24，11.52 MW** |
+
+上表为分段额定预算，逐线按上游实供和发射瓶颈部署。母星已建的原 150 对象模块包括 **2 玻璃熔炉、2 钛化玻璃机、各 1 卡西米尔、位面过滤器及量子芯片机**，以及 **112 带、28 分拣器、3 仓**。接续导入实物并走图外产出线路，使其服务量子芯片及引力链。最终 150 对象施工以能实际增加短缺产能的布局为验收现场。/ The existing native module has seven useful production machines and connects into the gravity and quantum-chip chain. Scale the actual constrained producers and launchers using measured feed and power. The final-package 150-object build adds needed factory capacity.
+
 ## English
 
 This is an acceptance helper, not evidence that the sphere exists. It checks retained pages from one Native capture, deduplicates matching object IDs, and separately reports geometric closure and actual delivery. Its proof is limited to short non-Euler geodesic frames and strictly convex hemispherical faces. It rejects incomplete, ambiguous or unsupported inputs. Eight offline tests use synthetic meshes, including a 386-object sphere split across four pages; real game evidence, a second check after a cold load, and sustained receiver power remain outstanding.
