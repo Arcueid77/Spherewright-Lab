@@ -1,10 +1,10 @@
 {
   "sourceSha": "7cc34b7ef2eeb6004325b253eaa4952276345bf5",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 138695088,
-  "originalCaptureSha256": "6F241AF1F9CEF89048DF61774FCE3047F214B65FABC19FA5E090429B1A866F80",
+  "capturedAtGameTick": 138716345,
+  "originalCaptureSha256": "1DBD9FD2ACD2AF55C29C1860B2DD7B5DE9F095A3D0F63443EEAE07C86F95902D",
   "completeNativeTechnologyCount": 315,
-  "scope": "Current mature world after exact Native distributor cohort cold load and ordinary Save.",
+  "scope": "Current saved mature world after Native 2301 completion, one ordinary harvest and original research-queue restoration.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 8640,
+      "hashUploaded": 9000,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
@@ -6611,12 +6611,12 @@
     {
       "techId": 2301,
       "name": "机舱容量",
-      "unlocked": false,
+      "unlocked": true,
       "currentLevel": 1,
       "maximumLevel": 1,
-      "hashUploaded": 0,
+      "hashUploaded": 7200,
       "hashRequired": 7200,
-      "unlockTick": 0,
+      "unlockTick": 138714538,
       "isLabTech": false,
       "isQueued": false,
       "prerequisiteTechIds": [
