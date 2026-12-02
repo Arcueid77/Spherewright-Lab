@@ -1,5 +1,7 @@
 # 整球几何与交付核对 / Whole-sphere geometry and delivery
 
+`dcf88c71` 的准确运行时再次分页实读 Caph 原层。**140357700** 使用每页 4 项取得 **5 页**，核对同一快照、设计哈希、完整页码及去重后 **7 节点、8 框架、2 壳面**。原生实交结构 **154/930**、壳格 **245/1016**，几何未闭合。原 RPC SHA-256 `01056C5C234EF32EE2B5EBED342BF5517814CC7287442A4214F0BC90F85ABF5F`。 / The exact candidate returned five immutable pages for the same live topology, with delivery separately audited. [现役物流与施工 / Live factory and freight](recovery-2026-12-01.md)
+
 该核对器分开报告实机拓扑、几何闭合与交付。`7e70b58c` 冷读后以五个同快照页核对 Caph 原层，实有 **5 节点、6 框架、2 壳**。新的局部壳面已有交付，整球闭合及全量交付仍待完成。 [首轮延伸与分页证据](caph-first-extension-2026-12-02.md) [冷读证据](recovery-2026-12-01.md)
 
 产品 `f88978fd` 起支持对同一原生捕获分页读取球层。保留每一页的原 MCP 回执，再将其中的 `layerPage` 对象交给 [离线核对器](scripts/verify_sphere_geometry.py)：
