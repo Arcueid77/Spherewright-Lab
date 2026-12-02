@@ -50,6 +50,8 @@
 
 `2b8cea57` 准确 CI 的独立安装夹具通过 **13** 项事务测试（**82** 个故障点）、**3** 项中断恢复检查（**2** 次子进程中断）和 **7** 项跨运行时升级、回滚与恢复用例。随后同源开发手动包已实际原位安装，完整保护并冷读成熟档。最终晋升包、独立存档的异常退出和多日记录继续核验。 / Exact `2b8cea57` CI passed the synthetic transaction, interruption and cross-runtime installer checks. The same-source development manual archive was then installed and cold-loaded in the protected mature save. [Windows 事务测试 / Windows transaction job](https://github.com/Arcueid77/Spherewright/actions/runs/46795823923/job/143169551446) [跨运行时测试 / Cross-runtime job](https://github.com/Arcueid77/Spherewright/actions/runs/46795823923/job/143169551174)
 
+两份已核来源的 `0.7.0` 开发手动归档 `2b8cea57` 与 `b8068dbe` 重新解包，在隔离 MCP 中读取完整初始化、目录和指南，再比较公共程序集。双方均为 **76 个工具、1 个资源、366 个公共契约类型**。初始化、资源定义及契约投影相同。比较器记录三处差异，分别为 `spherewright_list_resource_nodes` 和 `spherewright_prepare_harvest` 的说明，以及嵌入指南内容。两工具的参数模式相同。比较原件 SHA-256 `A6F3EFD7C2E46298212FB78DADBA7383D5DC2C574EE05EC10E9B52264B844577`。此记录用于开发回归，归档晋升仍需最终两包运行严格比较。 / The two exact development archives exposed the same initialization, resource definitions and 366 public contract types. The isolated MCP captures had 76 tools and one resource each. The comparison detected the two documented harvest descriptions and the guide content. Both tool argument schemas matched. The final archive pair still requires its strict promotion check. [准确产品 CI / Exact product CI](https://github.com/Arcueid77/Spherewright/actions/runs/46802582175)
+
 - [ ] 冻结 MCP、协议、错误码、版本握手、兼容及迁移规则，自动证明最终合格 0.7.x 与拟晋升 1.0.0 公共接口差异为零。
 - [ ] 无已知 P0/P1；中英文文档、诊断、版本清单和发行说明一致。
 - [ ] 准备同源 GitHub 手动包和 Thunderstore 兼容包，验证自包含安装、升级、卸载、失败回滚和组件部分替换；记录两份 SHA-256 和准确产品 CI。
