@@ -73,6 +73,8 @@ At the current **15°** Native latitude, the retained full-layer plan has **14**
 
 ### 工业扩产起点 / Industrial production baseline
 
+用 **140001996** 同拓扑的完整实读把现有 **7 节点、8 框架、2 面** 与上方拟建整层逐一核对，现有对象均对应其中的唯一个节点、边或面。该方案剩 **60 节点、141 框架、82 面**。原生应力上限 **15°**，离线方案中有 **7** 个剩余节点在当前纬度内，准备这些节点后可再连接 **8** 条范围内的边。当前实交仍为 **154/930 结构、245/1016 壳格**。每个拟建项仍需新鲜原生几何、科技和成本预览。离线续跑原件 SHA-256 `DABE2C671E88EC5C1EF2746EFFCE297CB838B247AAC6A143ED5712AA1D17C1F1`。/ All objects in the complete live cut map uniquely to the candidate mesh. The offline remainder identifies work within the current latitude unlock while higher stress is researched. Fresh Native validation and delivery remain required.
+
 `59f0749b` 在 **139224262–139224320** 实读全部四个已有工厂。600 tick 样本中，母星 **2 处理器**，两地所查六色矩阵和 Caph 火箭、帆产量均为零。Caph 的 **312** 个对象同快照全部读取，现有 **1 发射井、1 弹射器**。主网 **19.4566 MW 容量、0.999 MW 实发**，一台聚变机的缓冲为 **0**，其另一台有 **7** 根。母星全网容量合计 **54.12 MW**，扩产按所接子网、完整负载及持续燃料选择供电。观测继续跨多组原生窗口跟踪产出、物流与球层实际交付。/ The exact four-factory cut measures the current rates, generator supply and native launch hardware. The two worlds' sampled rates are the reference for choosing the next production expansion. Use service and fuel headroom on the actual connected network.
 
 | 核算路线 / Rated segment | 每游戏分钟 / Per game minute | 设备与工作功率 / Machines and work power |
