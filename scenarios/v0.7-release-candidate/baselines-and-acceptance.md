@@ -46,6 +46,8 @@
 
 两份 clean 0.7.0 开发归档 `e75fe1d1` 和 `62e720f9` 的隔离实读仍各有 **76 工具、1 资源**。比较器抓到仓间配送及补机带来的 **9** 项差异，其中公共契约类型数 **364→366**，涉及配置、转运、代理操作手册及配送器契约。比较报告 SHA-256 `C81D0F8D00BF3FF23C46D1914782F328C83BFF9E27DD6465A02D0617644A5D03`。严格晋升命令对两份 0.7.0 归档保留版本拒绝。/ The two clean 0.7.0 development archives expose 76 tools and one resource each. The projection reports nine courier-related differences, including an increase from 364 to 366 public contract types. The strict promotion command rejects a pair of 0.7.0 archives on its version check.
 
+下一对 clean 开发归档 `62e720f9` 和 `2b8cea57` 复核 **76 工具、1 资源、366 公共契约类型**。实际差异仅为仓间开通的 `spherewright_prepare_configure_building` 模式说明和资源操作手册内容。报告 SHA-256 `E7C656028883A4A0B48B0730CC46291739D6F54420F3ADABFECBBA8DF77C12FA`。/ The next two 0.7.0 archives retain those counts and their public contract types. The projection reports two changes tied to the stocked commissioning description and the published agent playbook.
+
 - [ ] 冻结 MCP、协议、错误码、版本握手、兼容及迁移规则，自动证明最终合格 0.7.x 与拟晋升 1.0.0 公共接口差异为零。
 - [ ] 无已知 P0/P1；中英文文档、诊断、版本清单和发行说明一致。
 - [ ] 准备同源 GitHub 手动包和 Thunderstore 兼容包，验证自包含安装、升级、卸载、失败回滚和组件部分替换；记录两份 SHA-256 和准确产品 CI。
