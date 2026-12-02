@@ -44,6 +44,8 @@
 
 执行同批合格工件的晋升核对时，使用 `--require-clean-promotion`。两个归档必须来自 clean 源码。若提交不同，核对器在启动两端 MCP 前要求候选是基线的后代，且只修改 `SpherewrightProduct.CurrentVersion` 常量。后续仍实读两套归档的 MCP、协议握手和公共契约比较。/ For a version-only promotion of a qualified cohort, use `--require-clean-promotion`. Both archives must bind clean source. If their commits differ, the check requires a descendant commit with only the exact `SpherewrightProduct.CurrentVersion` constant changed before either MCP starts. The live archived MCP, handshake and public Contracts comparison still runs. [归档核对器 / Archive comparator](scripts/verify_manual_archive_interface.py)
 
+两份 clean 0.7.0 开发归档 `e75fe1d1` 和 `62e720f9` 的隔离实读仍各有 **76 工具、1 资源**。比较器抓到仓间配送及补机带来的 **9** 项差异，其中公共契约类型数 **364→366**，涉及配置、转运、代理操作手册及配送器契约。比较报告 SHA-256 `C81D0F8D00BF3FF23C46D1914782F328C83BFF9E27DD6465A02D0617644A5D03`。严格晋升命令对两份 0.7.0 归档保留版本拒绝。/ The two clean 0.7.0 development archives expose 76 tools and one resource each. The projection reports nine courier-related differences, including an increase from 364 to 366 public contract types. The strict promotion command rejects a pair of 0.7.0 archives on its version check.
+
 - [ ] 冻结 MCP、协议、错误码、版本握手、兼容及迁移规则，自动证明最终合格 0.7.x 与拟晋升 1.0.0 公共接口差异为零。
 - [ ] 无已知 P0/P1；中英文文档、诊断、版本清单和发行说明一致。
 - [ ] 准备同源 GitHub 手动包和 Thunderstore 兼容包，验证自包含安装、升级、卸载、失败回滚和组件部分替换；记录两份 SHA-256 和准确产品 CI。
