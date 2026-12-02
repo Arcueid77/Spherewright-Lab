@@ -1,10 +1,10 @@
 {
   "sourceSha": "dcf88c71689b5a663a98bf8045201fde68026268",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 140339052,
-  "originalCaptureSha256": "AD593B78EBAD2BF10150378B8AABF656D4257300379F91C9B7F02F02E1D7B236",
+  "capturedAtGameTick": 140358764,
+  "originalCaptureSha256": "CD41F62E4A6B46A2A0E1FA62C809ED7A0A1A25C9562619C327F80081955410EE",
   "completeNativeTechnologyCount": 315,
-  "scope": "Same mature Native world during the paid western blueprint. The original photon research is active, the stress and cabin progress are retained, and the native catalog and all save entries were observed.",
+  "scope": "Same mature Native world while the original 150-object construction resumed after cold load and the western raw station received physical mineral, hydrogen and titanium freight.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 47276,
+      "hashUploaded": 52560,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
