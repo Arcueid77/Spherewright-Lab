@@ -1,10 +1,10 @@
 {
   "sourceSha": "dcf88c71689b5a663a98bf8045201fde68026268",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 140358764,
-  "originalCaptureSha256": "CD41F62E4A6B46A2A0E1FA62C809ED7A0A1A25C9562619C327F80081955410EE",
+  "capturedAtGameTick": 140612809,
+  "originalCaptureSha256": "A6D7E89213FFC9AD5D5AB3CB4744DEBA27BF202AAD667A0D3C3706566B88BCC1",
   "completeNativeTechnologyCount": 315,
-  "scope": "Same mature Native world while the original 150-object construction resumed after cold load and the western raw station received physical mineral, hydrogen and titanium freight.",
+  "scope": "Same mature Native world after normal completion of energy storage and priority selection of interstellar power while the red-matrix hydrogen supply is operating.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 52560,
+      "hashUploaded": 57521,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
@@ -3025,12 +3025,12 @@
     {
       "techId": 1511,
       "name": "能量储存",
-      "unlocked": false,
+      "unlocked": true,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 0,
+      "hashUploaded": 108000,
       "hashRequired": 108000,
-      "unlockTick": 0,
+      "unlockTick": 140605785,
       "isLabTech": true,
       "isQueued": false,
       "prerequisiteTechIds": [
@@ -3079,11 +3079,11 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 0,
+      "hashUploaded": 4,
       "hashRequired": 216000,
       "unlockTick": 0,
       "isLabTech": true,
-      "isQueued": false,
+      "isQueued": true,
       "prerequisiteTechIds": [
         1414,
         1511
