@@ -1,10 +1,10 @@
 {
   "sourceSha": "2b8cea5741d3c08c650eb9b1cbd90e28d5089852",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 138848962,
-  "originalCaptureSha256": "FD6923DA7627802B1EC29C893FAB3506EA7B4C09990D4E36C0D5B5B02D6322CD",
+  "capturedAtGameTick": 138866169,
+  "originalCaptureSha256": "0C09BB59BD1FB73C7795A51C526079E555882D55224327A9C4644A54D15C2317",
   "completeNativeTechnologyCount": 315,
-  "scope": "Current mature world after the exact stocked distributor commissioning, physical processor delivery and cold gravity-matrix transfer.",
+  "scope": "Current mature world with a working independent coal outlet and Native energy-circuit research at its remaining wood requirement.",
   "technologies": [
     {
       "techId": 1,
@@ -7387,11 +7387,11 @@
       "unlocked": false,
       "currentLevel": 1,
       "maximumLevel": 1,
-      "hashUploaded": 0,
+      "hashUploaded": 5400,
       "hashRequired": 7200,
       "unlockTick": 0,
       "isLabTech": false,
-      "isQueued": false,
+      "isQueued": true,
       "prerequisiteTechIds": [
         2101
       ],
