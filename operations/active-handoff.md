@@ -2,6 +2,8 @@
 
 ## 从这里续跑 / Resume here
 
+- **填海已解锁，光子原队列已恢复。Foundation research completed and the photon queue resumed.** **139590456** 原生完成 **1415，72000/72000**。同档 **139595720** 核到全部 **315** 个科技状态，范围内有限及单级 **91/221**，原 **1505 23760/360000**、**1523 4680/540000** 保留。**139600876** 实扣 **120 石材、40 钢材**制出 **40 地基**，普通主档 **139600891**。唯一 `r7-live27` 正沿已测岸线返回扩产区。接收站 **8338** 已实收 **1036 氢、960 钛块**，下一信号是货实际进原模块钛化玻璃和卡西米尔产线并交下游。 / The native unlock and the original research queue are saved. The freight receiver has both materials. The sole writer is returning to connect their physical feeds and observe output downstream. [现场与配方实耗 / Field and recipe evidence](../scenarios/v0.7-release-candidate/recovery-2026-12-01.md) [逐 ID 科技 / Technology by ID](../scenarios/v0.7-release-candidate/technology-native-observation-2026-12-02.json)
+
 - **货运原料已在原模块实耗。Freighted materials are being used at the original module.** **139494402** 原火电 8079 实烧货运煤，实发 **0.894 MW**。**139508911** 接通末端石矿分拣器 **8392** 的供电，原仓 **8069→8070→7933** 接货后，**139509295** 原仓 **7935** 玻璃 **7→8**。普通主档 **139509308**。**139509322** 接收站实有 **643 煤、317 石矿、996 氢、160 钛块**。唯一 `r7-live27` 正沿实走线路回科研区，优先打通 **22→旧磁铁带 48→73→76** 的蓝矩阵供料并核实原生流向。 填海 **1415** 实需 **400 蓝**。接收站、煤电及玻璃供料在背后继续正常运行。 [原生发电、出料与下一步 / Freight, generation and actual output](../scenarios/v0.7-release-candidate/recovery-2026-12-01.md)
 
 - **煤和石矿已由原生运输机跨区实到。Both minerals have physically arrived by Native freight.** **139466875** 原 150 模块旁实建接收站 **8338**，配置煤和石矿需求。独立端 **139471131** 观察来源站两机工作，接收端实收订单 **80**。**139472383** 先实到 **80 煤**，**139474877** 实有 **120 煤、40 石矿**。独立端正常 EOF **125** 请求。煤的 11 段出站带与分拣 **8350** 已实接原火电送料仓 **8081**。石矿直线因旧带占位被拒，保留原件，下一步绕接原仓 **8069** 并核实际发电和玻璃出料。 [双料配送与实物 / Two-material freight](../scenarios/v0.7-release-candidate/recovery-2026-12-01.md)

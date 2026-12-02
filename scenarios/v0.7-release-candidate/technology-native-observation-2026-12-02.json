@@ -1,10 +1,10 @@
 {
-  "sourceSha": "b8068dbe037f3c42fb3a8d511a30f50da1dd197b",
+  "sourceSha": "59f0749bcec0a3824f9689d610a943dd4ae196c8",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 139067089,
-  "originalCaptureSha256": "EF949E1A9E11A3E42934B3985A234C84431596E6BBFCCE15F8C91AD070E427F3",
+  "capturedAtGameTick": 139595720,
+  "originalCaptureSha256": "E89DBD802F387BA5EF6F1F677C50B9CB500AA00F3A0BE9849E468FB504863149",
   "completeNativeTechnologyCount": 315,
-  "scope": "Current mature world after original energy-circuit completion, further physical gravity matrices and Native bulk feed renewals.",
+  "scope": "Same mature Native world after the foundation technology completed and the original photon and stress queue resumed.",
   "technologies": [
     {
       "techId": 1,
@@ -2342,12 +2342,12 @@
     {
       "techId": 1415,
       "name": "移山填海工程",
-      "unlocked": false,
+      "unlocked": true,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 0,
+      "hashUploaded": 72000,
       "hashRequired": 72000,
-      "unlockTick": 0,
+      "unlockTick": 139590456,
       "isLabTech": true,
       "isQueued": false,
       "prerequisiteTechIds": [
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 19080,
+      "hashUploaded": 23760,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
