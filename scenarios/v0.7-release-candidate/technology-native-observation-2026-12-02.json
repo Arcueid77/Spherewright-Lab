@@ -1,10 +1,10 @@
 {
-  "sourceSha": "7cc34b7ef2eeb6004325b253eaa4952276345bf5",
+  "sourceSha": "62e720f9a447d420aba8cdd62ebedf352522250c",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 138716345,
-  "originalCaptureSha256": "1DBD9FD2ACD2AF55C29C1860B2DD7B5DE9F095A3D0F63443EEAE07C86F95902D",
+  "capturedAtGameTick": 138759447,
+  "originalCaptureSha256": "37CB0B1702ADC4DA48389FFD436669D307A5E59C0170881109A8515BE4F5558B",
   "completeNativeTechnologyCount": 315,
-  "scope": "Current saved mature world after Native 2301 completion, one ordinary harvest and original research-queue restoration.",
+  "scope": "Current mature world after exact 62e cold load, actual courier delivery and Native processor outlet activation.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 9000,
+      "hashUploaded": 11880,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
