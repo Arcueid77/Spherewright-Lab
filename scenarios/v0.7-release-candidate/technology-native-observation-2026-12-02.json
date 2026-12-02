@@ -1,10 +1,10 @@
 {
   "sourceSha": "59f0749bcec0a3824f9689d610a943dd4ae196c8",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 139595720,
-  "originalCaptureSha256": "E89DBD802F387BA5EF6F1F677C50B9CB500AA00F3A0BE9849E468FB504863149",
+  "capturedAtGameTick": 139937770,
+  "originalCaptureSha256": "6C879301B83A671A7A6296438D09E913A8909ADD91E7D1DEFF79B0BDFACF1B87",
   "completeNativeTechnologyCount": 315,
-  "scope": "Same mature Native world after the foundation technology completed and the original photon and stress queue resumed.",
+  "scope": "Same mature Native world after the first automatic green-matrix deliveries into the original photon research queue.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 23760,
+      "hashUploaded": 29261,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
