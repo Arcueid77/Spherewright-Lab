@@ -2,6 +2,8 @@
 
 ## 从这里续跑 / Resume here
 
+- **原钛化玻璃机已自动收钛，新石矿站已通电。Titanium arrives automatically and the new mineral receiver is powered.** **140019121** 原 **6918** 实有 **478 水、10 钛块**，两台机器均实有水和钛。**140017693** 原机 **6920** 工作。当前缺原玻璃的石矿。已付新站 **8877** 接网 **3**、两类原矿需求、三架机。唯一 `r7-live31` 正接出站石矿至 **6915**。原料端实测 **8296** 持 **45 石矿**、旧仓 **8276** 有 **3000 煤**，下一信号是新站发货后提高原进站吞吐。/ Both local feeds reached the original machines. The writer is bringing stone to the existing smelters and preparing a capacity increase at the source. [实际物料与球层现状 / Physical materials and the current Dyson layer](../scenarios/v0.7-release-candidate/recovery-2026-12-01.md)
+
 - **原钛化玻璃线已自动收水，钛块成为最后缺料。The original glass line has an automatic water supply.** 新泵 **8773** 接网 **3**、工作，经 **21** 段实付带入原仓 **6918**。**139989797** 仓实有 **52 水**，原机 **6919、6920** 各有 **4 水、4 玻璃**，钛为 **0**。唯一 `r7-live29` 正按原生制造连续钛道的带和分拣，保存后以同一进程接续。下一信号是原仓 **768** 的钛块实到原机并产出。 / Both original machines have local water and glass. The next link feeds their titanium from the existing stock. [实物供水 / Physical water delivery](../scenarios/v0.7-release-candidate/recovery-2026-12-01.md)
 
 - **蓝矩阵恢复生产，旧红矩阵实到科研。Blue production resumed and the original red belt reached research.** **7032→22** 专用铁矿线已实运，**139976442** 原炉实有 **37 磁铁**，**139976451** 原蓝仓 **26** 实有 **31**。原红仓 **260** 通过原 **342→528→529→84**，**139976463** 末带实有 **2 红**。原生 **1505** 最新 **32760/360000**。新水泵 **8773** 及联络塔已建，唯一 `r7-live29` 接原钛化玻璃仓 **6918**，随后由原仓 **768**（实有 **3000 钛块**）建连续料路。 / Both existing science inputs now have physical delivery evidence. The writer is connecting water and titanium to the next measured production constraint. [实际送矿与矩阵 / Ore and matrix evidence](../scenarios/v0.7-release-candidate/recovery-2026-12-01.md)
