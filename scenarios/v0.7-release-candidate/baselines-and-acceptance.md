@@ -38,6 +38,8 @@
 
 ## 发行工程 / Release engineering
 
+逐 ID 验收账本可用 `verify_catalog_ledgers.py --require-complete` 作最终对账。它报告待证物品 ID，以及有限科技和无限档首级的完成数。交审时同时核对两档的原生回执。 / The optional `--require-complete` gate reports the remaining item IDs and requires the recorded in-scope technology levels and item use at review. Check those recorded entries against the two saves' Native receipts. [账本核对器 / Ledger verifier](scripts/verify_catalog_ledgers.py)
+
 已用 `dbded944` 的真实 0.7.0 手动归档和从同一快照只改两个产品版本定义的本地 1.0.0 提案做自动比较。在核对双方预期版本、源码戳及输入哈希后，初始化、76 工具、1 资源和 358 个公共契约类型及常量的比较为零差异。最终交审仍使用最终合格归档完成比较、行为兼容与迁移验收。 [准确 0.7 源码 CI](https://github.com/Arcueid77/Spherewright/actions/runs/46725468550)
 
 归档接口核对器直接校验两份 ZIP 的 SHA-256、提取并核对清单中的 MCP 文件、启动隔离 MCP 后读取完整接口，并输出带来源戳和文件哈希的比较报告。`ef782dd5` 的 0.7.0 原归档与其本地 1.0.0 版本试片实读 **76 工具、1 资源、360 个公共契约类型**，比较零差异。错哈希输入在启动 MCP 前拒绝。报告为本地试片保留 `sourceDirty=true`，最终验收仍用实际合格归档，另行核对存档和行为。 [归档核对器](scripts/verify_manual_archive_interface.py)
