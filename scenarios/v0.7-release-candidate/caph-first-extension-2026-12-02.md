@@ -45,3 +45,9 @@ With clear daylight, electricity mode and zero catalyst, receiver 128 generated 
 - 原生 tick **138554353** 在同一拓扑下报告既有 **10** 帆全部进入吸附订单，节点 **2、3** 分别排队 **5**，实交仍 **224/1016**。支持版本的吸附按原生 tick 推进。层回执 SHA-256 `E4801C5F1E4AF8DC274547EBAB7AB042B9DEEC626AFFECFA2A327182B3A23954`。
 - 实物仓 45 的 **8** 枚新帆已全部经正常分拣与传送进入唯一弹射器 64。tick **138554367** 实读弹药 **8**、无在途，原生瞄准 `Blocked`。原筛选 **1503** 于 **138554331** 恢复并在 **138554343** 普通保存。弹射器回执 SHA-256 `CF9F7623891E200187439E9285342C0C00AA2697F2745FFFF14026EC6A80D8E5`。
 - 原生守恒取出 **24 处理器与 20 钛锭**用作母星科研备料。站 133 **76→52**，普通主档 **138554415**。随后原旅程返航受理，使用原返回目的地及保留额度。备料和保存阶段索引 SHA-256 `F98CCB686660237A675D50C386189617C878D7AE3A127271D7B12CC3BDF2FC0C`。
+
+## 母星原生跨星运输 / Native Home-to-Caph shipping
+
+- 同一成熟档在 `62e720f9` 通过母星实际链 **7525→7535→7526→1657** 向 Caph II 星际站 **2**（全局站 **3**）发出 **3 氘棒**。**138781272** 原生船实载 3 指向全局站 3，**138782130** 原生翘曲状态为 1，船剩一个翘曲器。两份回执 SHA-256 `CC74E07178F64A3D335CAA92C6F937DDBE585BC0B117002A23E8680B7C197370`、`3DF12453CE0CE1FDFF014F9A5C94E77D8F8F1CDB77BB53B12A6AA8DD49385202`。18 组到港前样本及 **77** 次只读调用正常结束。
+- **138784482** Caph 为 **0 实物、3 在途**。**138787692、138788273、138790503** 实读 **3 实物、0 远程订单**，同期母星船已空载回航。首末实物回执 SHA-256 `254A2C84A3A10D25841BBC9AAA6223404DEB1519A5D12B340136611BE8864BCF`、`0F0FCBAEA74F090E059D778D7D6F322760494DD57221F91E5BAD587502D70682`。普通主档 **138790462** 覆盖此批。阶段未向 Caph 仓人工入料。
+- Caph 星际站设本地供应、远程需求。末次行星站 133 尚无 1802 实物或订单，两空闲运输机，设最小配送 **10%**。下游搬运须另以原生门槛、订单和物理交付核实。 / The shipment belongs to the original Home export feeder and the original Caph destination. The port held three actual rods after the vessel switched to empty return. PLS 133 still had zero rods and orders at the later cut. Follow the local Native distribution leg before counting any rocket feed.

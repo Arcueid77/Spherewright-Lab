@@ -1,10 +1,10 @@
 {
   "sourceSha": "62e720f9a447d420aba8cdd62ebedf352522250c",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 138759447,
-  "originalCaptureSha256": "37CB0B1702ADC4DA48389FFD436669D307A5E59C0170881109A8515BE4F5558B",
+  "capturedAtGameTick": 138793620,
+  "originalCaptureSha256": "BBE383125363CC786C8E15D43A84D9B07954EE9FA489FB14DFD352EA337CDD8F",
   "completeNativeTechnologyCount": 315,
-  "scope": "Current mature world after exact 62e cold load, actual courier delivery and Native processor outlet activation.",
+  "scope": "Current mature world after first verified Caph interstellar rod cargo and additional Native gravity-matrix research.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 11880,
+      "hashUploaded": 12600,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
