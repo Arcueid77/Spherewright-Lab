@@ -1,10 +1,10 @@
 {
   "sourceSha": "62e720f9a447d420aba8cdd62ebedf352522250c",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 138793620,
-  "originalCaptureSha256": "BBE383125363CC786C8E15D43A84D9B07954EE9FA489FB14DFD352EA337CDD8F",
+  "capturedAtGameTick": 138831859,
+  "originalCaptureSha256": "2193A402BCF4C6CC3BA6FF5DDC386EA5D66F765DD2A5BFD913EE896DF2056EEF",
   "completeNativeTechnologyCount": 315,
-  "scope": "Current mature world after first verified Caph interstellar rod cargo and additional Native gravity-matrix research.",
+  "scope": "Current mature world after the stocked Native distributor build, renewed titanium alloy production and added gravity matrices.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 12600,
+      "hashUploaded": 13320,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
