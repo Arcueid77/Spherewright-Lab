@@ -1,10 +1,10 @@
 {
-  "sourceSha": "59f0749bcec0a3824f9689d610a943dd4ae196c8",
+  "sourceSha": "dcf88c71689b5a663a98bf8045201fde68026268",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 140295063,
-  "originalCaptureSha256": "015735849B56C2E86ABF1AE84BE1321F4C43ACD43CA53CD1BCB93C00ED763889",
+  "capturedAtGameTick": 140339052,
+  "originalCaptureSha256": "AD593B78EBAD2BF10150378B8AABF656D4257300379F91C9B7F02F02E1D7B236",
   "completeNativeTechnologyCount": 315,
-  "scope": "Same mature Native world after batch construction level two and solar-sail lifespan level one completed. The original photon and stress queue resumed while the automatic iron feed reached the strange-matter collider.",
+  "scope": "Same mature Native world during the paid western blueprint. The original photon research is active, the stress and cabin progress are retained, and the native catalog and all save entries were observed.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 34920,
+      "hashUploaded": 47276,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
@@ -6648,11 +6648,11 @@
       "unlocked": false,
       "currentLevel": 2,
       "maximumLevel": 2,
-      "hashUploaded": 0,
+      "hashUploaded": 18468,
       "hashRequired": 36000,
       "unlockTick": 0,
       "isLabTech": true,
-      "isQueued": false,
+      "isQueued": true,
       "prerequisiteTechIds": [
         2101,
         2301
