@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from bootstrap_catalog_ledgers import build
-from verify_catalog_ledgers import verify
+from verify_catalog_ledgers import recorded_item_use, verify
 
 
 def envelope(collection, entries):
@@ -79,6 +79,17 @@ class CatalogLedgerTests(unittest.TestCase):
         item.write_text("| 1 | A | 纳入 | 已使用 |\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "evidence_link_missing"):
             verify(dest)
+
+    def test_pending_use_with_catalog_link_does_not_count_as_use(self):
+        (self.root / "item-ledger.md").write_text(
+            "| 1 | A | 纳入 | 实际使用未证。 [原生配方](catalog.md) |\n"
+            "| 2 | B | 纳入 | 实际运输 1 个，末端未证。 [原回执](transport.md) |\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(
+            {"inScope": 2, "withRecordedUse": 1, "pendingItemIds": [1], "unclassifiedItemIds": []},
+            recorded_item_use(self.root),
+        )
 
 
 if __name__ == "__main__":

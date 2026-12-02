@@ -5,6 +5,9 @@ import re
 from pathlib import Path
 
 
+PENDING_ITEM_USE_PREFIXES = ("未证", "实际使用未证")
+
+
 def rows(path):
     found = {}
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -33,11 +36,12 @@ def verify(root):
         if key == "items":
             for row in actual.values():
                 scope, evidence = row[2], row[3]
+                pending = evidence.startswith(PENDING_ITEM_USE_PREFIXES)
                 if scope not in ("待判定", "纳入", "排除") or not evidence:
                     raise ValueError("item_scope_or_evidence_invalid")
-                if scope == "排除" and (evidence == "未证" or len(evidence) < 6):
+                if scope == "排除" and (pending or len(evidence) < 6):
                     raise ValueError("exclusion_reason_missing")
-                if scope == "纳入" and evidence != "未证" and not re.search(r"\]\([^)]+\)", evidence):
+                if scope == "纳入" and not pending and not re.search(r"\]\([^)]+\)", evidence):
                     raise ValueError("item_use_evidence_link_missing")
         results[key] = len(actual)
     return results
@@ -66,7 +70,7 @@ def recorded_catalog_attestation(root, coverage):
 def recorded_item_use(root):
     ledger = rows(root / "item-ledger.md")
     included = [row for row in ledger.values() if row[2] == "纳入"]
-    pending = sorted(int(row[0]) for row in included if row[3] == "未证")
+    pending = sorted(int(row[0]) for row in included if row[3].startswith(PENDING_ITEM_USE_PREFIXES))
     unclassified = sorted(item_id for item_id, row in ledger.items() if row[2] == "待判定")
     return {"inScope": len(included), "withRecordedUse": len(included) - len(pending),
             "pendingItemIds": pending, "unclassifiedItemIds": unclassified}
