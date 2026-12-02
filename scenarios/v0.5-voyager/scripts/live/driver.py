@@ -236,38 +236,42 @@ class Live:
   from preserve_quarantined import closed_caller_for_preservation
   closed_caller_for_preservation(Path(previous['rc07OriginalWriter']),previous['rc07QuarantineActionId'])
 
- def assert_home_after_home_isolated(self,c,backup,depth=0):
-  need(type(depth)is int and 0<=depth<16,'home_save_chain_outside_bound')
-  isolation=c.get('homeAfterHomeIsolation') or {}
-  need(isolation and not c.get('homeAfterRemoteIsolation'),'home_save_isolation_evidence_ambiguous')
-  def frozen(key):
-   need(sha(isolation[key+'Path'])==isolation[key+'Sha256'],'frozen_home_save_evidence_changed')
-   return read(isolation[key+'Path'])
-  previous=frozen('previousConfig')
-  need(sha(previous['backupManifest'])==previous['backupManifestSha256'],'previous_home_backup_manifest_changed')
-  older=read(previous['backupManifest'])
-  need(older.get('complete') is True and older.get('verified') is True,'previous_home_backup_unproved')
-  for role in ('primary','lastExit'):
-   path=Path(previous['savePaths'][role]).resolve()
-   need(path==Path(c['savePaths'][role]).resolve(),'home_save_identity_changed')
-   rows=[row for row in older['rows'] if self._resolve_historical_save_path(row['originalPath'])==path];proof=older['latest'][role]
-   need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
-    'previous_home_backup_copy_changed')
-  if previous.get('homeAfterHomeIsolation'):
-   self.assert_home_after_home_isolated(previous,older,depth+1)
-  elif previous.get('homeAfterRemoteIsolation'):
+ def assert_home_after_home_isolated(self,c,backup):
+  seen_configs=set()
+  while True:
+   isolation=c.get('homeAfterHomeIsolation') or {}
+   need(isolation and not c.get('homeAfterRemoteIsolation'),'home_save_isolation_evidence_ambiguous')
+   def frozen(key):
+    need(sha(isolation[key+'Path'])==isolation[key+'Sha256'],'frozen_home_save_evidence_changed')
+    return read(isolation[key+'Path'])
+   previous_path=Path(isolation['previousConfigPath']).resolve()
+   need(previous_path not in seen_configs,'home_save_chain_cycle')
+   seen_configs.add(previous_path)
+   previous=frozen('previousConfig')
+   need(sha(previous['backupManifest'])==previous['backupManifestSha256'],'previous_home_backup_manifest_changed')
+   older=read(previous['backupManifest'])
+   need(older.get('complete') is True and older.get('verified') is True,'previous_home_backup_unproved')
+   for role in ('primary','lastExit'):
+    path=Path(previous['savePaths'][role]).resolve()
+    need(path==Path(c['savePaths'][role]).resolve(),'home_save_identity_changed')
+    rows=[row for row in older['rows'] if self._resolve_historical_save_path(row['originalPath'])==path];proof=older['latest'][role]
+    need(len(rows)==1 and rows[0]['sha256']==proof['sha256'] and sha(rows[0]['backupPath'])==proof['sha256'],
+     'previous_home_backup_copy_changed')
+   loaded=frozen('loadedSession')
+   need(loaded.get('saveName')==Path(previous['savePaths']['primary']).stem,'loaded_home_identity_changed')
+   caller=frozen('callerClose')
+   extra=verified_additional_readonly_rpc_count(c.get('additionalReadOnlyObservers',()),c.get('alreadyCountedRpcEventPaths',()))
+   need(type(caller.get('priorRpcCount'))is int and type(caller.get('requestCount'))is int
+    and type(c.get('priorRpcCount'))is int and c['priorRpcCount']>=caller['priorRpcCount']+caller['requestCount']+extra,
+    'home_save_additional_readonly_rpc_not_carried')
+   need(home_saved_after_isolated_home(c,previous,loaded,frozen('menuSave'),caller,
+    frozen('normalClose'),backup),'home_after_home_saved_isolation_unproved')
+   if previous.get('homeAfterHomeIsolation'):
+    c,backup=previous,older
+    continue
+   need(previous.get('homeAfterRemoteIsolation'),'previous_home_isolation_missing')
    self.assert_home_after_remote_isolated(previous,older)
-  else:
-   raise RuntimeError('previous_home_isolation_missing')
-  loaded=frozen('loadedSession')
-  need(loaded.get('saveName')==Path(previous['savePaths']['primary']).stem,'loaded_home_identity_changed')
-  caller=frozen('callerClose')
-  extra=verified_additional_readonly_rpc_count(c.get('additionalReadOnlyObservers',()),c.get('alreadyCountedRpcEventPaths',()))
-  need(type(caller.get('priorRpcCount'))is int and type(caller.get('requestCount'))is int
-   and type(c.get('priorRpcCount'))is int and c['priorRpcCount']>=caller['priorRpcCount']+caller['requestCount']+extra,
-   'home_save_additional_readonly_rpc_not_carried')
-  need(home_saved_after_isolated_home(c,previous,loaded,frozen('menuSave'),caller,
-   frozen('normalClose'),backup),'home_after_home_saved_isolation_unproved')
+   return
 
  def assert_surface_previous_remote_isolated(self,c):
   link=c.get('surfacePreviousRemoteIsolation') or {}

@@ -100,6 +100,45 @@ class HomeChainAfterColdTests(unittest.TestCase):
                 self.assertEqual(second_path, live.offline_preflight())
             self.assertEqual(2, resolve.call_count)
 
+    def test_driver_checks_each_link_of_a_long_home_chain_and_rejects_a_cycle(self):
+        with tempfile.TemporaryDirectory() as folder:
+            directory = Path(folder)
+            paths = {role: str(directory / (role + '.dsv')) for role in ('primary', 'lastExit')}
+            backup_path = str(directory / 'backup.json')
+            backup = dict(complete=True, verified=True,
+                latest={role: dict(sha256='HASH') for role in paths},
+                rows=[dict(originalPath=path, backupPath=str(directory / (role + '-copy.dsv')), sha256='HASH')
+                      for role, path in paths.items()])
+            base = dict(savePaths=paths, backupManifest=backup_path, backupManifestSha256='HASH')
+            earliest = dict(base, homeAfterRemoteIsolation={'proved': True})
+            current = earliest
+            documents = {backup_path: backup}
+            records = dict(loadedSession=dict(saveName='primary'), menuSave={},
+                           callerClose=dict(priorRpcCount=10, requestCount=20), normalClose={})
+            for number in range(18):
+                link_records = dict(records, previousConfig=current)
+                refs = {}
+                for key, record in link_records.items():
+                    path = str(directory / f'{number}-{key}.json')
+                    documents[path] = record
+                    refs[key + 'Path'] = path
+                    refs[key + 'Sha256'] = 'HASH'
+                current = dict(base, homeAfterHomeIsolation=refs, priorRpcCount=30)
+
+            live = Live(SimpleNamespace(config={}))
+            with (
+                patch('driver.sha', return_value='HASH'),
+                patch('driver.read', side_effect=lambda path: documents[str(path)]),
+                patch.object(live, 'assert_home_after_remote_isolated') as remote,
+                patch('driver.home_saved_after_isolated_home', return_value=True) as contract,
+            ):
+                live.assert_home_after_home_isolated(current, backup)
+                self.assertEqual(18, contract.call_count)
+                remote.assert_called_once_with(earliest, backup)
+                documents[current['homeAfterHomeIsolation']['previousConfigPath']] = current
+                with self.assertRaisesRegex(RuntimeError, 'home_save_chain_cycle'):
+                    live.assert_home_after_home_isolated(current, backup)
+
 
 if __name__ == '__main__':
     unittest.main()
