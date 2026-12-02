@@ -3,6 +3,7 @@ from pathlib import Path
 import pathlib,datetime as dt,hashlib,importlib.util,json,os,struct,tempfile,time
 from collections.abc import Mapping
 NATIVE='0.10.35.29151'
+MAX_ADDITIONAL_READONLY_OBSERVERS=256
 def need(ok,why):
     if not ok: raise RuntimeError(why)
 require=need
@@ -30,7 +31,8 @@ def actual_prior_rpc_count(prior,closed):
 def verified_additional_readonly_rpc_count(references, already_counted_paths=()):
     """Add complete, distinct read-only clients without changing old receipts."""
     from contracts import is_read_tool
-    need(isinstance(references, (list, tuple)) and len(references) <= 64, 'additional_observer_list_invalid')
+    need(isinstance(references, (list, tuple)) and len(references) <= MAX_ADDITIONAL_READONLY_OBSERVERS,
+         'additional_observer_list_invalid')
     seen = {str(Path(path).resolve()).casefold() for path in already_counted_paths}
     total = 0
     for ref in references:

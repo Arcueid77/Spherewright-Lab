@@ -36,6 +36,15 @@ class ReadOnlyRpcAccountingTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'already_counted'):
                 verified_additional_readonly_rpc_count([ref], [ref['events']['path']])
 
+    def test_many_distinct_observers_remain_bounded_and_deduplicated(self):
+        with tempfile.TemporaryDirectory() as temp:
+            refs = [self.fixture(Path(temp) / str(index)) for index in range(70)]
+            self.assertEqual(140, verified_additional_readonly_rpc_count(refs))
+            with self.assertRaisesRegex(RuntimeError, 'already_counted'):
+                verified_additional_readonly_rpc_count(refs + [refs[0]])
+            with self.assertRaisesRegex(RuntimeError, 'additional_observer_list_invalid'):
+                verified_additional_readonly_rpc_count(refs + [refs[0]] * 187)
+
     def test_write_requests_and_count_mismatch_refuse(self):
         with tempfile.TemporaryDirectory() as temp:
             ref = self.fixture(temp, tool='spherewright_commit_build')
