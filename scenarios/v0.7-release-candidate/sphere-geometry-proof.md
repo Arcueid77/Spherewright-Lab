@@ -12,7 +12,9 @@ python scenarios/v0.7-release-candidate/scripts/verify_sphere_geometry.py <page-
 
 当前证明范围刻意较窄：边必须是非 Euler 的短球面弧，每个壳面必须是严格凸的单半球多边形。核对网格连通性、边界匹配、每边恰有两个方向相反的邻面、各顶点邻接环、球面 Euler 特征、框架相交／重叠、球面总面积为 4π，以及南北极覆盖。无法识别的曲线、非凸面、截断、混合快照、几何歧义或缺页会拒绝，不假称无缺口。一次捕获和离线计算也不能替代冷启动后的第二次同样核对与接收功率采样。
 
-八组离线测试涵盖闭合球、386 对象的四页细分球、缺面、部分交付、混合捕获、重复对象、曲线框架和退化面；它们验证算法处理合成输入，不证明游戏内已建或已交付。工具不能独立验证 JSON 的来源，原 MCP 回执、游戏版本与存档身份必须另行保留。
+`delivery` 给出捕获内的结构点和壳面单元实交、需求及未交齐的对象 ID。即使几何仍开放，页齐全且点数有效时也会保留这些信息。旧的 `delivered` 字段只在几何闭合且每个对象交齐时为真。几何开放时命令仍以非零状态退出。实装 `b8068dbe` 的 Caph 原层捕获 **139101649** 验得几何开放，结构 **154/930**、壳面 **245/1016**。 / The report retains physical delivery counts and unfinished object IDs from valid complete captures, including open meshes. An open mesh still returns a nonzero exit code. The Caph capture verified an open mesh with **154/930** structure points and **245/1016** cells delivered.
+
+九组离线测试涵盖闭合球、386 对象的四页细分球、缺面、部分交付、混合捕获、重复对象、曲线框架和退化面。工具无法独立验证 JSON 的来源，仍应保留原 MCP 回执、游戏版本与存档身份。
 
 ## 同层整球候选网格 / Candidate mesh on the same layer
 

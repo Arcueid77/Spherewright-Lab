@@ -120,14 +120,55 @@ def normalize_pages(pages):
     return first, result
 
 
-def verify(pages):
+def summarize_delivery(nodes, frames, shells):
+    structure = dict(delivered=0, required=0, pendingNodeIds=[], pendingFrameIds=[])
+    cells = dict(delivered=0, required=0, pendingShellIds=[])
+    for node_id, node in sorted(nodes.items()):
+        current, maximum = node.get('structurePoints'), node.get('maximumStructurePoints')
+        require(integer(current) and integer(maximum, 1) and current <= maximum, 'invalid_node_delivery')
+        structure['delivered'] += current
+        structure['required'] += maximum
+        if current < maximum:
+            structure['pendingNodeIds'].append(node_id)
+    for frame_id, frame in sorted(frames.items()):
+        left, right, maximum = frame.get('structurePointsA'), frame.get('structurePointsB'), frame.get('maximumStructurePoints')
+        require(integer(left) and integer(right) and integer(maximum, 1) and left + right <= maximum, 'invalid_frame_delivery')
+        structure['delivered'] += left + right
+        structure['required'] += maximum
+        if left + right < maximum:
+            structure['pendingFrameIds'].append(frame_id)
+    for shell_id, shell in sorted(shells.items()):
+        current, maximum = shell.get('cellPoints'), shell.get('maximumCellPoints')
+        require(integer(current) and integer(maximum, 1) and current <= maximum, 'invalid_cell_delivery')
+        cells['delivered'] += current
+        cells['required'] += maximum
+        if current < maximum:
+            cells['pendingShellIds'].append(shell_id)
+    return {'structurePoints': structure, 'cellPoints': cells,
+            'allCapturedObjectsDelivered': any((nodes, frames, shells)) and
+            structure['delivered'] == structure['required'] and cells['delivered'] == cells['required']}
+
+
+def verify(pages, *, report_open_geometry=False):
     first, objects = normalize_pages(pages)
     nodes, frames, shells = (objects[k] for k in ('nodes', 'frames', 'shells'))
+    delivery = summarize_delivery(nodes, frames, shells)
+    try:
+        geometry = verify_geometry(first['orbitRadius'], nodes, frames, shells)
+    except ValueError as error:
+        if not report_open_geometry:
+            raise
+        geometry = {'geometryClosed': False, 'reason': str(error)}
+    return {**geometry, 'delivered': geometry['geometryClosed'] and delivery['allCapturedObjectsDelivered'],
+            'delivery': delivery, 'nodes': len(nodes), 'frames': len(frames), 'shells': len(shells),
+            'snapshotId': first['snapshotId'], 'capturedAtGameTick': first['capturedAtGameTick'],
+            'designStateHash': first['designStateHash'], 'scope': 'supplied complete same-capture geodesic layer pages'}
+
+
+def verify_geometry(radius, nodes, frames, shells):
     require(len(nodes) >= 4 and len(frames) >= 6 and len(shells) >= 4, 'insufficient_closed_mesh')
-    radius = first['orbitRadius']
     require(type(radius) in (float, int) and math.isfinite(radius) and radius > 0, 'invalid_radius')
     positions = {}
-    delivered = True
     for node_id, node in nodes.items():
         p = node.get('position')
         require(isinstance(p, dict) and all(type(p.get(k)) in (int, float) and math.isfinite(p[k]) for k in ('x', 'y', 'z')),
@@ -135,9 +176,6 @@ def verify(pages):
         vector = tuple(p[k] for k in ('x', 'y', 'z'))
         require(abs(norm(vector) - radius) <= max(.01, radius * 1e-6), 'node_off_layer')
         positions[node_id] = unit(vector)
-        current, maximum = node.get('structurePoints'), node.get('maximumStructurePoints')
-        require(integer(current) and integer(maximum, 1) and current <= maximum, 'invalid_node_delivery')
-        delivered &= current == maximum
     node_ids = list(nodes)
     for index, node_id in enumerate(node_ids):
         for other_id in node_ids[index + 1:]:
@@ -152,9 +190,6 @@ def verify(pages):
         require(key not in by_pair, 'duplicate_frame_edge')
         by_pair[key] = frame_id
         edges[frame_id] = (a, b)
-        left, right, maximum = frame.get('structurePointsA'), frame.get('structurePointsB'), frame.get('maximumStructurePoints')
-        require(integer(left) and integer(right) and integer(maximum, 1) and left + right <= maximum, 'invalid_frame_delivery')
-        delivered &= left + right == maximum
 
     incidence, links = defaultdict(list), defaultdict(lambda: defaultdict(set))
     face_normals, total_area = [], 0.0
@@ -186,9 +221,6 @@ def verify(pages):
         face_normals.append(normals)
         total_area += sum(spherical_triangle_area(positions[ids[0]], positions[ids[i]], positions[ids[i + 1]])
                           for i in range(1, len(ids) - 1))
-        current, maximum = shell.get('cellPoints'), shell.get('maximumCellPoints')
-        require(integer(current) and integer(maximum, 1) and current <= maximum, 'invalid_cell_delivery')
-        delivered &= current == maximum
 
     require(set(incidence) == set(by_pair) and all(len(v) == 2 and v[0] == tuple(reversed(v[1])) for v in incidence.values()),
             'open_or_inconsistent_edge')
@@ -230,10 +262,8 @@ def verify(pages):
     poles = ((0.0, 1.0, 0.0), (0.0, -1.0, 0.0))
     pole_covered = [any(all(dot(normal, pole) >= -1e-8 for normal in face) for face in face_normals) for pole in poles]
     require(all(pole_covered), 'polar_coverage_unproved')
-    return {'geometryClosed': True, 'delivered': bool(delivered), 'northPoleCovered': pole_covered[0],
-            'southPoleCovered': pole_covered[1], 'steradians': total_area, 'nodes': len(nodes), 'frames': len(frames),
-            'shells': len(shells), 'snapshotId': first['snapshotId'], 'capturedAtGameTick': first['capturedAtGameTick'],
-            'designStateHash': first['designStateHash'], 'scope': 'supplied complete same-capture geodesic layer pages'}
+    return {'geometryClosed': True, 'northPoleCovered': pole_covered[0], 'southPoleCovered': pole_covered[1],
+            'steradians': total_area}
 
 
 def main():
@@ -241,11 +271,13 @@ def main():
     parser.add_argument('pages', nargs='+', type=Path)
     args = parser.parse_args()
     try:
-        result = verify([json.loads(path.read_text(encoding='utf-8-sig')) for path in args.pages])
+        result = verify([json.loads(path.read_text(encoding='utf-8-sig')) for path in args.pages], report_open_geometry=True)
     except (ValueError, TypeError, KeyError, OSError, json.JSONDecodeError) as error:
         print(json.dumps({'geometryClosed': False, 'reason': str(error)}, ensure_ascii=False))
         raise SystemExit(1)
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    if not result['geometryClosed']:
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':

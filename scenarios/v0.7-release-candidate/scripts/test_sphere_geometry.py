@@ -107,6 +107,26 @@ class SphereGeometryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'insufficient_closed_mesh|open_or_inconsistent_edge'):
             verify(pages)
 
+    def test_open_mesh_retains_delivery_of_deduplicated_objects(self):
+        pages = tetrahedron_pages()
+        pages[2]['shells'].pop()
+        for page in pages:
+            page['totalShells'] = 3
+        pages[0]['nodes'][0]['structurePoints'] = 9
+        pages[1]['nodes'].append(copy.deepcopy(pages[0]['nodes'][0]))
+        pages[1]['frames'][1]['structurePointsB'] = 4
+        pages[2]['shells'][2]['cellPoints'] = 17
+
+        result = verify(pages, report_open_geometry=True)
+
+        self.assertFalse(result['geometryClosed'])
+        self.assertFalse(result['delivered'])
+        self.assertEqual(result['delivery'], {
+            'structurePoints': {'delivered': 97, 'required': 100, 'pendingNodeIds': [1], 'pendingFrameIds': [2]},
+            'cellPoints': {'delivered': 57, 'required': 60, 'pendingShellIds': [3]},
+            'allCapturedObjectsDelivered': False,
+        })
+
     def test_mixed_ticks_and_missing_pages_fail(self):
         pages = tetrahedron_pages()
         pages[1]['capturedAtGameTick'] += 1
