@@ -1,10 +1,10 @@
 {
   "sourceSha": "59f0749bcec0a3824f9689d610a943dd4ae196c8",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 139937770,
-  "originalCaptureSha256": "6C879301B83A671A7A6296438D09E913A8909ADD91E7D1DEFF79B0BDFACF1B87",
+  "capturedAtGameTick": 139976476,
+  "originalCaptureSha256": "BDB7F7110D50B8E73D00EE0CC810A8A57602766B5FB9FE4174F1E13EA82C9605",
   "completeNativeTechnologyCount": 315,
-  "scope": "Same mature Native world after the first automatic green-matrix deliveries into the original photon research queue.",
+  "scope": "Same mature Native world after automatic iron feed restarted blue production and the original red-matrix lane delivered into the photon research stack.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 29261,
+      "hashUploaded": 32760,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
