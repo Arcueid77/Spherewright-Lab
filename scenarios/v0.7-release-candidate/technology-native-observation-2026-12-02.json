@@ -1,10 +1,10 @@
 {
-  "sourceSha": "2b8cea5741d3c08c650eb9b1cbd90e28d5089852",
+  "sourceSha": "b8068dbe037f3c42fb3a8d511a30f50da1dd197b",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 138866169,
-  "originalCaptureSha256": "0C09BB59BD1FB73C7795A51C526079E555882D55224327A9C4644A54D15C2317",
+  "capturedAtGameTick": 138874060,
+  "originalCaptureSha256": "BAE909E4C54732639F1C504A2F5D38B17E9D92CCB0D8087DFBBA3B55E6CDB2F2",
   "completeNativeTechnologyCount": 315,
-  "scope": "Current mature world with a working independent coal outlet and Native energy-circuit research at its remaining wood requirement.",
+  "scope": "Current mature world after actual Native energy-circuit research completion and original queue recovery.",
   "technologies": [
     {
       "techId": 1,
@@ -7384,14 +7384,14 @@
     {
       "techId": 2501,
       "name": "能量回路",
-      "unlocked": false,
+      "unlocked": true,
       "currentLevel": 1,
       "maximumLevel": 1,
-      "hashUploaded": 5400,
+      "hashUploaded": 7200,
       "hashRequired": 7200,
-      "unlockTick": 0,
+      "unlockTick": 138874046,
       "isLabTech": false,
-      "isQueued": true,
+      "isQueued": false,
       "prerequisiteTechIds": [
         2101
       ],
