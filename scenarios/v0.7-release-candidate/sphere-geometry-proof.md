@@ -87,6 +87,20 @@ At the current **15°** Native latitude, the retained full-layer plan has **14**
 
 上表为分段额定预算，逐线按上游实供和发射瓶颈部署。母星已建的原 150 对象模块包括 **2 玻璃熔炉、2 钛化玻璃机、各 1 卡西米尔、位面过滤器及量子芯片机**，以及 **112 带、28 分拣器、3 仓**。接续导入实物并走图外产出线路，使其服务量子芯片及引力链。最终 150 对象施工以能实际增加短缺产能的布局为验收现场。/ The existing native module has seven useful production machines and connects into the gravity and quantum-chip chain. Scale the actual constrained producers and launchers using measured feed and power. The final-package 150-object build adds needed factory capacity.
 
+### 本次场地与阶段供料 / Current siting and production boundaries
+
+准确实装 `dcf88c71` 在 **140324194–140324206** 按当前已解锁设备读取分段 Foundry 预算。机台功率与真实输送和发射分别采样，原件 SHA-256 `EFEDF6B32967FF4B7358BFEE43183DC516E3448D56C975D98376F0E2B66D0C48`。/ The current Native recipe and machine limits size the following segments. Field measurements determine the actual supply and delivery rates.
+
+| 分段 / Segment | 每游戏分钟 / Per game minute | 设备与制造功率 / Machines and work power | 外供约束每分钟 / Supplied inputs per game minute |
+| --- | ---: | --- | --- |
+| 量子芯片新增段 / Additional quantum chips | 7.5 | 10，2.79 MW | 氢 180、石墨烯 30、处理器 15 / 180 hydrogen, 30 graphene, 15 processors |
+| 火箭装配 / Rocket assembly | 30 | 4，1.08 MW | 组件 60、氘棒 120、量子芯片 60 / 60 components, 120 rods, 60 chips |
+| 氘棒装配 / Rod assembly | 120 | 16，4.32 MW | 重氢 1200、钛合金与超磁环各 60 / 1200 deuterium, 60 alloy, 60 rings |
+| 太阳帆装配 / Sail assembly | 480 | 22，5.94 MW | 石墨烯、合并器各 240 / 240 graphene and 240 combiners |
+| 光子合并器 / Photon combiners | 240 | 27，7.29 MW | 玻璃 720、电路板 240 / 720 glass and 240 boards |
+
+新 150 工区优先看经度 **−84°**，该次实读 **150** 原生译位均 `Ok`，零占位、**10/10** 建筑点干地，距母星跨星站 **168.6 m**。之后依据当前角色、全库存、原生电网及场地择定。候选粗测 **275** 点，其中 **153** 点读到干地；按点连得一条候选接近路线，其末点至该图最远对象 **67.19 m**。游戏前进按每段 Native 新鲜几何、实际位姿和能量核对。/ The western candidate has an unoccupied translated footprint. The read-derived approach reaches a dry point with every projected object within the recorded distance. Actual motion and full site assessment will provide the construction evidence.
+
 ## English
 
 This is an acceptance helper, not evidence that the sphere exists. It checks retained pages from one Native capture, deduplicates matching object IDs, and separately reports geometric closure and actual delivery. Its proof is limited to short non-Euler geodesic frames and strictly convex hemispherical faces. It rejects incomplete, ambiguous or unsupported inputs. Eight offline tests use synthetic meshes, including a 386-object sphere split across four pages; real game evidence, a second check after a cold load, and sustained receiver power remain outstanding.
