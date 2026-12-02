@@ -110,15 +110,28 @@ def validate_clean_promotion(provenance):
 
     git("merge-base", "--is-ancestor", before, after)
     version_path = "src/Spherewright.Contracts/Versioning/SpherewrightProduct.cs"
-    paths = git("diff", "--name-only", "--no-renames", before, after).decode("utf-8").splitlines()
-    need(paths == [version_path], "promotion source differs beyond the product version file")
+    build_props_path = "Directory.Build.props"
+    changelog_path = f'packaging/thunderstore/changelog/{candidate["productVersion"]}.md'
+    changes = {tuple(line.split("\t")) for line in
+               git("diff", "--name-status", "--no-renames", before, after).decode("utf-8").splitlines()}
+    required_change = ("M", version_path)
+    allowed_changes = {required_change, ("M", build_props_path), ("A", changelog_path)}
+    need(required_change in changes and changes <= allowed_changes,
+         "promotion source differs beyond the product version file and its allowed packaging metadata")
     original = git("show", f"{before}:{version_path}")
     promoted = git("show", f"{after}:{version_path}")
     old_line = f'public const string CurrentVersion = "{baseline["productVersion"]}";'.encode()
     new_line = f'public const string CurrentVersion = "{candidate["productVersion"]}";'.encode()
     need(original.count(old_line) == 1 and original.replace(old_line, new_line, 1) == promoted,
          "promotion changes more than the exact product version constant")
-    return "version-constant-only"
+    if ("M", build_props_path) in changes:
+        original_props = git("show", f"{before}:{build_props_path}")
+        promoted_props = git("show", f"{after}:{build_props_path}")
+        old_prefix = f'<VersionPrefix>{baseline["productVersion"]}</VersionPrefix>'.encode()
+        new_prefix = f'<VersionPrefix>{candidate["productVersion"]}</VersionPrefix>'.encode()
+        need(original_props.count(old_prefix) == 1 and original_props.replace(old_prefix, new_prefix, 1) == promoted_props,
+             "promotion changes more than the exact build version prefix")
+    return "version-constant-only" if changes == {required_change} else "version-and-packaging-metadata-only"
 
 
 def verify(args):
@@ -178,5 +191,5 @@ if __name__ == "__main__":
     for flag in ("baseline-sha256", "candidate-sha256"):
         parser.add_argument("--" + flag, required=True)
     parser.add_argument("--require-clean-promotion", action="store_true",
-                        help="Require clean exact commits with only the product version constant changed.")
+                        help="Require clean exact commits with the product version and its allowed packaging metadata.")
     verify(parser.parse_args())

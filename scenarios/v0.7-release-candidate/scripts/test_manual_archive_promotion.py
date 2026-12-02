@@ -1,4 +1,4 @@
-"""The release gate checks the version-only source change before either MCP starts."""
+"""Check the allowed promotion source changes before either MCP starts."""
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -31,13 +31,35 @@ class ManualArchivePromotionTests(unittest.TestCase):
             "baseline": dict(productVersion="0.7.0", sourceSha="a" * 40, sourceDirty=False),
             "candidate": dict(productVersion="1.0.0", sourceSha="b" * 40, sourceDirty=False),
         }
-        path = b"src/Spherewright.Contracts/Versioning/SpherewrightProduct.cs\n"
+        path = b"M\tsrc/Spherewright.Contracts/Versioning/SpherewrightProduct.cs\n"
         before = b'public const string CurrentVersion = "0.7.0";\n'
         after = b'public const string CurrentVersion = "1.0.0";\n'
         with patch.object(promotion.subprocess, "check_output", side_effect=[b"", path, before, after]):
             self.assertEqual("version-constant-only", promotion.validate_clean_promotion(cohorts))
         with patch.object(promotion.subprocess, "check_output", side_effect=[b"", path, before, after + b"// changed\n"]):
             with self.assertRaisesRegex(RuntimeError, "more than the exact product version constant"):
+                promotion.validate_clean_promotion(cohorts)
+
+    def test_clean_promotion_accepts_the_new_versioned_changelog_and_exact_build_prefix(self):
+        cohorts = {
+            "baseline": dict(productVersion="0.7.0", sourceSha="a" * 40, sourceDirty=False),
+            "candidate": dict(productVersion="1.0.0", sourceSha="b" * 40, sourceDirty=False),
+        }
+        paths = (b"M\tDirectory.Build.props\nA\tpackaging/thunderstore/changelog/1.0.0.md\n"
+                 b"M\tsrc/Spherewright.Contracts/Versioning/SpherewrightProduct.cs\n")
+        constants = [b'public const string CurrentVersion = "0.7.0";\n',
+                     b'public const string CurrentVersion = "1.0.0";\n']
+        props = [b"<Project><VersionPrefix>0.7.0</VersionPrefix></Project>\n",
+                 b"<Project><VersionPrefix>1.0.0</VersionPrefix></Project>\n"]
+        with patch.object(promotion.subprocess, "check_output", side_effect=[b"", paths, *constants, *props]):
+            self.assertEqual("version-and-packaging-metadata-only", promotion.validate_clean_promotion(cohorts))
+        with patch.object(promotion.subprocess, "check_output",
+                          side_effect=[b"", paths, *constants, props[0], props[1] + b"<!-- extra -->"]):
+            with self.assertRaisesRegex(RuntimeError, "more than the exact build version prefix"):
+                promotion.validate_clean_promotion(cohorts)
+        with patch.object(promotion.subprocess, "check_output",
+                          side_effect=[b"", paths.replace(b"changelog/1.0.0.md", b"changelog/0.7.0.md")]):
+            with self.assertRaisesRegex(RuntimeError, "beyond the product version file"):
                 promotion.validate_clean_promotion(cohorts)
 
 
