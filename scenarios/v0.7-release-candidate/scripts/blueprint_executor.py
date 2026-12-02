@@ -17,6 +17,65 @@ from driver import NativePreacceptanceRefusal, ToolRefused
 from evidence import need, read, read_published, sha
 
 
+def operating_power_budget(inspection, summary, context):
+    """Compare a fresh Native operating load with the whole proposed addition.
+
+    This is a snapshot of the running factory, not a full-base-load proof.
+    Only a single, already covered network per component is admitted; network
+    joins, newly covered loads and prospective generation retain the ordinary
+    full-base-load gate.
+    """
+    site = inspection.get('site') or {}; power = site.get('power') or {}
+    if (power.get('allPlannedConsumersCovered') is not True
+            or power.get('geometryBoundaryUncertain') is not False
+            or set(power.get('blockers') or []) != {'full_base_load_generation_deficit'}
+            or summary.get('sessionId') != context.get('sessionId')
+            or summary.get('planetId') != context.get('planetId')):
+        return None
+    site_tick = power.get('capturedAtGameTick'); sample_tick = summary.get('capturedAtGameTick')
+    if (type(site_tick) is not int or type(sample_tick) is not int
+            or not 0 <= sample_tick - site_tick <= 600):
+        return None
+    networks = summary.get('networks'); components = power.get('components')
+    if not isinstance(networks, list) or not isinstance(components, list) or not components:
+        return None
+    by_id = {}
+    for network in networks:
+        if not isinstance(network, dict) or type(network.get('networkId')) is not int or network['networkId'] in by_id:
+            return None
+        by_id[network['networkId']] = network
+    proof = []
+    seen = set()
+    for component in components:
+        if not isinstance(component, dict):
+            return None
+        ids = component.get('existingNetworkIds')
+        if (not isinstance(ids, list) or len(ids) != 1 or type(ids[0]) is not int or ids[0] in seen
+                or component.get('plannedNodeIndices') != []
+                or component.get('newlyCoveredExistingConsumerIds') != []
+                or component.get('addedWindGenerationPerTick') != 0
+                or component.get('newlyCoveredExistingDemandPerTick') != 0):
+            return None
+        seen.add(ids[0]); network = by_id.get(ids[0])
+        capacity_at_site = component.get('existingGenerationCapacityPerTick')
+        added = component.get('addedBaseDemandPerTick')
+        if (not isinstance(network, dict) or type(capacity_at_site) is not int or capacity_at_site < 0
+                or type(added) is not int or added < 0 or network.get('consumerRatio') != 1):
+            return None
+        fields = ('energyCapacity', 'energyRequired', 'energyServed', 'energyExported')
+        if any(type(network.get(key)) is not int or network[key] < 0 for key in fields):
+            return None
+        capacity = min(capacity_at_site, network['energyCapacity'])
+        current = max(network['energyRequired'], network['energyServed']) + network['energyExported']
+        remaining = capacity - current - added
+        if remaining < 0:
+            return None
+        proof.append(dict(networkId=ids[0], capacityPerTick=capacity, currentDemandPerTick=current,
+                          addedBaseDemandPerTick=added, remainingPerTick=remaining))
+    return dict(policy='observed_operating_headroom', siteGameTick=site_tick, sampleGameTick=sample_tick,
+                networks=proof, fullBaseLoadBudgetSatisfied=False, futureLoadNotGuaranteed=True)
+
+
 def _exact_progress(factory, build_id):
     value = factory.call('spherewright_get_blueprint_builds', dict(factory.ctx, buildId=build_id))
     builds = value.get('builds') or []
@@ -97,13 +156,20 @@ def execute(factory, step):
                             expectedPlayerStateHash=player['stateHash'], stateHashVersion=1)
         inspection = factory.call('spherewright_inspect_blueprint', dict(factory.ctx, blueprintCode=code, site=site_request))
         site = inspection.get('site') or {}; power = site.get('power') or {}
+        power_ok = power.get('fullBaseLoadBudgetSatisfied') is True and power.get('blockers') == []
+        if not power_ok and step.get('powerPolicy') == 'observed_operating_headroom':
+            summary = factory.call('spherewright_get_power_summary', factory.ctx)
+            proof = operating_power_budget(inspection, summary, factory.ctx)
+            if proof is not None:
+                factory.runtime.put(role + '-operating-power-proof.private.json', dict(proof=proof, summary=summary))
+                power_ok = True
         need(inspection.get('executable') is False and inspection.get('nativeSignatureVerified') is True
              and len(inspection.get('objects') or []) == expected_count
              and site.get('nativeCheckPerformed') is True and site.get('nativeCheckPassed') is True
              and site.get('inventorySufficient') is True and site.get('technologySatisfied') is True
              and site.get('blockers') == [] and power.get('allPlannedConsumersCovered') is True
-             and power.get('fullBaseLoadBudgetSatisfied') is True and power.get('geometryBoundaryUncertain') is False
-             and power.get('blockers') == [], 'blueprint_site_or_external_power_unproved_no_commit')
+             and power.get('geometryBoundaryUncertain') is False and power_ok,
+             'blueprint_site_or_external_power_unproved_no_commit')
         factory.runtime.put(role + '-inspection.private.json', inspection)
         blueprint_hash = inspection['blueprintHash']
         args = dict(factory.ctx, blueprintCode=code, site=site_request, expectedStateHash=site['assessmentHash'],

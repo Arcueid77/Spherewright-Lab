@@ -1271,6 +1271,10 @@ def validate_steps(steps):
             import math
             mode=step['mode'];count=step['expectedObjectCount'];seconds=step['maximumSeconds']
             poll=step.get('pollSeconds',2);settle=step.get('settleSeconds',600);batch=step.get('maximumObjectsToSubmit',count)
+            if step.get('powerPolicy', 'full_base_load') not in ('full_base_load', 'observed_operating_headroom'):
+                raise ValueError('invalid_blueprint_power_policy')
+            if mode == 'resume' and 'powerPolicy' in step:
+                raise ValueError('blueprint_resume_has_no_new_site_power_policy')
             if (mode not in ('new','resume') or type(count)is not int or not 1<=count<=256
                     or type(seconds)not in(int,float) or not 0<seconds<=7200
                     or type(poll)not in(int,float) or not .5<=poll<=30

@@ -9,7 +9,7 @@ import unittest
 
 root = Path(__file__).resolve().parents[2] / 'v0.5-voyager' / 'scripts'
 sys.path.insert(0, str(root)); sys.path.insert(0, str(root / 'live'))
-from blueprint_executor import execute
+from blueprint_executor import execute, operating_power_budget
 from contracts import validate_steps
 
 BUILD = '11111111-1111-4111-8111-111111111111'
@@ -117,6 +117,59 @@ class BlueprintExecutorTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'external_power_unproved_no_commit'): execute(f, self.step())
             self.assertEqual({}, f.material_holds)
             self.assertFalse(any(e[0] == 'spherewright_commit_blueprint_build' for e in f.events))
+
+    def test_observed_operating_budget_is_explicit_and_does_not_claim_full_load(self):
+        with tempfile.TemporaryDirectory() as folder:
+            f = FakeFactory(folder); original_call = f.call
+            def call(tool, args):
+                if tool == 'spherewright_get_power_summary':
+                    f.events.append((tool, args))
+                    return dict(sessionId='owned', planetId=104, capturedAtGameTick=101,
+                        networks=[dict(networkId=5, energyCapacity=1000, energyRequired=500,
+                                       energyServed=500, energyExported=0, consumerRatio=1)])
+                result = original_call(tool, args)
+                if tool == 'spherewright_inspect_blueprint':
+                    result['site']['power'].update(fullBaseLoadBudgetSatisfied=False,
+                        blockers=['full_base_load_generation_deficit'], capturedAtGameTick=100,
+                        components=[dict(existingNetworkIds=[5], plannedNodeIndices=[],
+                            newlyCoveredExistingConsumerIds=[], addedWindGenerationPerTick=0,
+                            newlyCoveredExistingDemandPerTick=0, existingGenerationCapacityPerTick=900,
+                            addedBaseDemandPerTick=100)])
+                return result
+            f.call = call
+            with self.assertRaisesRegex(RuntimeError, 'external_power_unproved_no_commit'):
+                execute(f, self.step())
+            step = self.step(); step['powerPolicy'] = 'observed_operating_headroom'
+            validate_steps([step]); execute(f, step)
+            proof = f.records['bp-operating-power-proof.private.json']['proof']
+            self.assertFalse(proof['fullBaseLoadBudgetSatisfied'])
+            self.assertTrue(proof['futureLoadNotGuaranteed'])
+            self.assertEqual(300, proof['networks'][0]['remainingPerTick'])
+            self.assertEqual(1, sum(e[0] == 'spherewright_commit_blueprint_build' for e in f.events))
+
+    def test_operating_budget_rejects_stale_brownout_oversubscription_and_network_joins(self):
+        component = dict(existingNetworkIds=[5], plannedNodeIndices=[], newlyCoveredExistingConsumerIds=[],
+            addedWindGenerationPerTick=0, newlyCoveredExistingDemandPerTick=0,
+            existingGenerationCapacityPerTick=900, addedBaseDemandPerTick=100)
+        inspection = dict(site=dict(power=dict(allPlannedConsumersCovered=True, geometryBoundaryUncertain=False,
+            blockers=['full_base_load_generation_deficit'], capturedAtGameTick=100, components=[component])))
+        network = dict(networkId=5, energyCapacity=1000, energyRequired=500, energyServed=500,
+                       energyExported=0, consumerRatio=1)
+        summary = dict(sessionId='owned', planetId=104, capturedAtGameTick=101, networks=[network])
+        context = dict(sessionId='owned', planetId=104)
+        self.assertIsNotNone(operating_power_budget(inspection, summary, context))
+        for edit in ('stale', 'brownout', 'oversubscribed', 'join', 'wrong_session'):
+            candidate = copy.deepcopy(inspection); sample = copy.deepcopy(summary)
+            if edit == 'stale': sample['capturedAtGameTick'] = 701
+            if edit == 'brownout': sample['networks'][0]['consumerRatio'] = 0.9
+            if edit == 'oversubscribed': sample['networks'][0]['energyRequired'] = 850
+            if edit == 'join': candidate['site']['power']['components'][0]['existingNetworkIds'] = [5, 6]
+            if edit == 'wrong_session': sample['sessionId'] = 'different'
+            with self.subTest(edit=edit): self.assertIsNone(operating_power_budget(candidate, sample, context))
+
+    def test_power_policy_requires_a_known_explicit_value(self):
+        step = self.step(); step['powerPolicy'] = 'ignore_power'
+        with self.assertRaisesRegex(ValueError, 'invalid_blueprint_power_policy'): validate_steps([step])
 
     def test_failed_pause_keeps_original_action_and_material_reservation(self):
         with tempfile.TemporaryDirectory() as folder:
