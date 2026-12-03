@@ -154,7 +154,9 @@ class Runtime:
                 need(primary['nativeWorldIdentitySha256'] == last_exit['nativeWorldIdentitySha256']
                      and all(value['sha256'] == proofs[key]['sha256'] for key, value in (('primary', primary), ('lastExit', last_exit))),
                      'same_paused_home_world_identity_unproved')
-            need((role=='primary' and c['recoveryMode'] in ('default','reauthorize_expired_primary')) or quarantined_exit or paused_home_exit or (role=='lastExit' and c['recoveryMode']=='verified_newer_lastexit'
+            home_discard = (role == 'primary' and c['recoveryMode'] == 'resume_home_primary_after_discard'
+                and bool(c.get('homePrimaryDiscardHandoff')))
+            need((role=='primary' and c['recoveryMode'] in ('default','reauthorize_expired_primary')) or home_discard or quarantined_exit or paused_home_exit or (role=='lastExit' and c['recoveryMode']=='verified_newer_lastexit'
                  and proofs['primary']['gameTick']<c['sourceTick']),'ordinary_home_source_mode_mismatch')
         return m
 

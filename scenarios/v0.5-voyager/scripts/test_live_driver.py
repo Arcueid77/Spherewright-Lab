@@ -11,6 +11,19 @@ from factory import Factory,resolve_refs,move_arguments_for_observed_mode,remain
 from runtime import freeze,Runtime
 
 class LiveDriverTests(unittest.TestCase):
+ def test_explicit_home_discard_requires_the_exact_durable_tick_and_observed_loss(self):
+  mode='resume_home_primary_after_discard'
+  config=dict(recoveryMode=mode,homePrimaryDiscardHandoff={'bound':True},sourceRole='primary',
+    planetId=104,sourceTick=120,discardObservedGameTick=150,expectedNativeVersion='same')
+  plan=dict(prepared=True,recoveryMode=mode,expectedPlanetId=104,sourceGameVersion='same',targetGameVersion='same',
+    exactEmbeddedIdentityVerified=True,recoveryEvidenceVersion=1,candidateGameTick=120,minimumGameTick=120,
+    discardedUnstoredProgressGameTicks=30,userConfirmationRequired=True,commitAllowedNow=False,
+    commitBlockers=[dict(code='USER_CONFIRMATION_REQUIRED')],opensSavedWorldOnly=False,newChargingProhibited=True,
+    remotePrimaryRecoveryAuthorizationUsed=False,confirmationDigest='synthetic-plan')
+  self.assertTrue(ordinary_owned_resume_echo(config,plan))
+  for mismatch in (dict(candidateGameTick=119),dict(discardedUnstoredProgressGameTicks=31),dict(opensSavedWorldOnly=True)):
+   self.assertFalse(ordinary_owned_resume_echo(config,dict(plan,**mismatch)))
+
  def test_home_quarantine_can_use_paired_current_saves_only_after_exact_native_pause(self):
   old=dict(recoveryProfile='ordinary-owned-home',recoveryMode='default',sourceRole='primary',planetId=104,
     expectedNativeVersion='test-native',sourceTick=100,spentGameTicks=400,originalActionsReconciled=False,

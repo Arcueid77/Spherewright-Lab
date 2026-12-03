@@ -342,6 +342,19 @@ def ordinary_owned_resume_echo(config,plan):
     """Ordinary home resume has different nullable/confirmation fields from remote recovery."""
     mode=config.get('recoveryMode');verified=mode=='verified_newer_lastexit'
     reauthorizing=mode=='reauthorize_expired_primary'
+    if mode=='resume_home_primary_after_discard':
+        return (bool(config.get('homePrimaryDiscardHandoff')) and config.get('sourceRole')=='primary'
+            and plan.get('prepared') is True and plan.get('recoveryMode')==mode
+            and plan.get('expectedPlanetId')==config['planetId']
+            and plan.get('sourceGameVersion')==plan.get('targetGameVersion')==config['expectedNativeVersion']
+            and plan.get('exactEmbeddedIdentityVerified') is True and plan.get('recoveryEvidenceVersion')==1
+            and plan.get('candidateGameTick')==plan.get('minimumGameTick')==config['sourceTick']
+            and plan.get('discardedUnstoredProgressGameTicks')==config['discardObservedGameTick']-config['sourceTick']
+            and plan.get('userConfirmationRequired') is True and plan.get('commitAllowedNow') is False
+            and [row.get('code') for row in plan.get('commitBlockers',[])]==['USER_CONFIRMATION_REQUIRED']
+            and plan.get('opensSavedWorldOnly') is False and plan.get('newChargingProhibited') is True
+            and plan.get('remotePrimaryRecoveryAuthorizationUsed') is False
+            and bool(plan.get('confirmationDigest')))
     if mode not in ('default','verified_newer_lastexit','reauthorize_expired_primary'):return False
     common=(plan.get('recoveryMode')==mode and plan.get('expectedPlanetId')==config['planetId']
         and plan.get('sourceGameVersion')==plan.get('targetGameVersion')==config['expectedNativeVersion']
@@ -564,7 +577,9 @@ def home_saved_after_isolated_home(config, previous, loaded, menu_save, caller_c
     times=(before,loaded.get('gameTick'),menu_save.get('startedAtGameTick'),saved,
            menu_save.get('completedAtGameTick'),tick)
     return (config.get('recoveryProfile')==previous.get('recoveryProfile')=='ordinary-owned-home'
-        and config.get('recoveryMode')==previous.get('recoveryMode')=='default'
+        and config.get('recoveryMode')=='default'
+        and (previous.get('recoveryMode')=='default' or previous.get('recoveryMode')=='resume_home_primary_after_discard'
+             and previous.get('homePrimaryDiscardHandoff'))
         and config.get('sourceRole')=='primary'
         and (previous.get('sourceRole')=='primary' or previous.get('sourceRole')=='lastExit'
              and previous.get('pausedHomeQuarantineHandoff'))

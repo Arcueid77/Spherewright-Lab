@@ -4,7 +4,7 @@ from collections.abc import Mapping
 import datetime as dt,json,math,re,subprocess,time,uuid
 import startup_to_action as G
 from geometry_request import complete_geometry_arrays
-from evidence import need,read,sha,json_value,verified_additional_readonly_rpc_count
+from evidence import actual_prior_rpc_count,need,read,sha,json_value,verified_additional_readonly_rpc_count
 from mcp_client import Client
 from saved_space import exact_last_exit_echo,paused_space_source,exact_ui_supply,saved_identity_token
 from contracts import quarantined_navigation_original_accounted,fully_observed_dry_surface,observed_short_crossing_dry_landing
@@ -273,6 +273,9 @@ class Live:
    if previous.get('pausedHomeQuarantineHandoff'):
     self.assert_home_quarantine_preserved(previous,older)
     return
+   if previous.get('homePrimaryDiscardHandoff'):
+    self.assert_home_primary_discard_source(previous,older)
+    return
    need(previous.get('homeAfterRemoteIsolation'),'previous_home_isolation_missing')
    self.assert_home_after_remote_isolated(previous,older)
    return
@@ -309,6 +312,51 @@ class Live:
        and c['priorRpcCount']>=closed['priorRpcCount']+closed['requestCount'],'paused_home_rpc_carry_unproved')
   need(home_quarantine_saved_after_recovery(c,previous,loaded,unknown,frozen('pausedCut'),
        frozen('menuSave'),frozen('normalClose'),backup),'paused_home_quarantine_preservation_unproved')
+
+ def assert_home_primary_discard_source(self,c,backup):
+  proof=c['homePrimaryDiscardHandoff']
+  def frozen(key):
+   ref=proof[key]
+   need(sha(ref['path'])==ref['sha256'],'authorized_discard_evidence_changed:'+key)
+   return read(ref['path'])
+  previous=frozen('previousConfig')
+  need(all(Path(previous['savePaths'][role]).resolve()==Path(c['savePaths'][role]).resolve()
+           for role in ('primary','lastExit')),'discard_save_identity_changed')
+  need(sha(previous['backupManifest'])==previous['backupManifestSha256'],'discard_prior_backup_changed')
+  older=read(previous['backupManifest'])
+  need(older.get('complete') is True and older.get('verified') is True,'discard_prior_backup_unproved')
+  self.assert_home_after_home_isolated(previous,older)
+  loaded, state, unknown = (frozen(key) for key in ('loadedSession','discardObservation','originalUnknown'))
+  intent, stopped, boundary = (frozen(key) for key in ('discardIntent','processStop','stoppedBoundary'))
+  action, tick, observed = unknown['actionId'], c['sourceTick'], c['discardObservedGameTick']
+  old_unknowns=set(previous['originalUnknownActionsNeverReplayed'])
+  need(c.get('recoveryProfile')=='ordinary-owned-home' and c.get('recoveryMode')=='resume_home_primary_after_discard'
+       and c.get('sourceRole')=='primary' and c.get('originalActionsReconciled') is False
+       and action not in old_unknowns and set(c['originalUnknownActionsNeverReplayed'])==old_unknowns|{action}
+       and loaded['saveName']==Path(c['savePaths']['primary']).stem
+       and loaded['sessionId']==state['sessionId']==unknown['sessionId']
+       and loaded['ownedBySpherewright'] is True and loaded['writesAllowed'] is True
+       and state['ownedBySpherewright'] is True and state['gameLoaded'] is True and state['writesAllowed'] is False
+       and state['writeQuarantineActionId']==action and state['localPlanetId']==c['planetId']==previous['planetId']
+       and unknown['terminal'] is True and unknown['state']=='outcome_unknown'
+       and previous['sourceTick']<=tick<=loaded['gameTick']<unknown['completedAtGameTick']<=observed
+       and loaded['lastOwnedSaveGameTick']==state['lastOwnedSaveGameTick']==tick and state['gameTick']==observed,
+       'exact_authorized_live_interval_unproved')
+  need(intent.get('userAuthorizedDisposalOfCurrentLiveSegment') is True
+       and intent.get('latestHealthyPrimary')==tick and intent.get('lastObservedLiveTick')==observed
+       and stopped.get('passed') is True and stopped.get('processStopped') is True and stopped.get('noNewSaveRequested') is True
+       and boundary.get('passed') is True and boundary.get('ordinarySavePerformed') is False
+       and boundary.get('latestHealthyPrimary')==tick and boundary.get('observedDiscardedTicks')==observed-tick
+       and all(backup['latest'][role]['sha256']==intent['protectedDiskSaves'][role]['sha256']
+               for role in ('primary','lastExit'))
+       and c['spentGameTicks']==previous['spentGameTicks']+observed-previous['sourceTick']
+       and all(c[key]==previous[key] for key in ('returnReserveGameTicks','cleanupReserveGameTicks',
+                                                'expectedNativeVersion','nativeAssemblySha256')),
+       'discard_save_preservation_or_conserved_accounting_unproved')
+  from preserve_quarantined import closed_caller_for_preservation
+  origin=Path(proof['originalUnknown']['path']).parent
+  caller=closed_caller_for_preservation(origin,action)
+  need(c['priorRpcCount']>=actual_prior_rpc_count(origin,caller),'discard_original_rpc_carry_unproved')
 
  def assert_surface_previous_remote_isolated(self,c):
   link=c.get('surfacePreviousRemoteIsolation') or {}
@@ -647,6 +695,8 @@ class Live:
    self.assert_home_after_home_isolated(c,m);home_isolated=True
   if c.get('pausedHomeQuarantineHandoff'):
    self.assert_home_quarantine_preserved(c,m);home_isolated=True
+  if c.get('homePrimaryDiscardHandoff'):
+   self.assert_home_primary_discard_source(c,m);home_isolated=True
   if c.get('remoteSavedUnknownIsolation'):
    self.assert_remote_unknowns_isolated(c,m);home_isolated=True
   if c.get('remoteRoundtripPausedIsolation'):
@@ -806,6 +856,9 @@ class Live:
   if c.get('recoveryProfile')=='ordinary-owned-home':
    args=dict(resumeToken=ready['session']['restartResumeToken'],recoveryMode=c['recoveryMode'])
    if c['recoveryMode']=='verified_newer_lastexit':args.update(minimumRecoveryGameTick=c['sourceTick'],expectedRecoveryGameTick=c['sourceTick'],userConfirmedInConversation=c.get('newerLastExitConfirmed') is True)
+   if c['recoveryMode']=='resume_home_primary_after_discard':
+    args.update(acceptUnstoredProgressLoss=True,minimumRecoveryGameTick=c['discardObservedGameTick'],
+                expectedRecoveryGameTick=c['sourceTick'])
    p=G.retry_read_only(lambda:self.call('spherewright_prepare_resume_owned_game',args),deadline,
      lambda e:any(k in str(e) for k in ('BRIDGE_NOT_READY','BRIDGE_UNAVAILABLE','REQUEST_TIMEOUT')))
    need(p.get('prepared') and ordinary_owned_resume_echo(c,p),'ordinary_home_source_or_nullable_echo_changed')
