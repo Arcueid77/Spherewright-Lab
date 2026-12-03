@@ -5,7 +5,7 @@
   "spherewright": {
     "repository": "Arcueid77/Spherewright",
     "submodulePath": "deps/Spherewright",
-    "sourceSha": "8d63ba2836dce273461743bb3f21d9d83d37f683",
+    "sourceSha": "d3fb2d12f8ce2c8ee513a21da3fbbc8d6f88659d",
     "releaseTag": null,
     "productVersion": "0.7.0"
   },
@@ -18,7 +18,7 @@
     "thunderstore": null
   },
   "installed": {
-    "sourceSha": "083d9e2b22f382dd716c45610d87f17ca701a91d",
+    "sourceSha": "8d63ba2836dce273461743bb3f21d9d83d37f683",
     "productVersion": "0.7.0",
     "releaseTag": null,
     "native": {
@@ -31,7 +31,7 @@
     },
     "developmentArtifact": {
       "kind": "plugin_mcp_directory",
-      "manifestSha256": "72A7AEABD3E07781BB9FD3174040B8770583B5973ECAF9084A31CE2B51D6461E",
+      "manifestSha256": "08205FE267C77B6787D09D577A7FB7B69693317B977C4572484C64FE118F54F2",
       "pluginFiles": 5,
       "mcpFiles": 224
     },
