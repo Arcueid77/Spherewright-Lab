@@ -2,6 +2,14 @@
 
 ## 从这里续跑 / Resume here
 
+- **铜模块已接自动入料，煤场准备连主网。** `r7-live44` 在 **141124159** 保存两配送器、六机和出货材料。外置仓准备撞原对象 **2975**，拒绝发生在受理前，零扣料。唯一 `r7-live45` **141124821** 同进程接回，结转 **317900** 请求含本轮 **145** 个只读。**9448** 付料装到新仓 **9441**，筛 **1002** 本地需求，六机实装，正常保存 **141125765**。独立窗口观察出货源 **9428→9448**、双炉及仓 **9441** 的实际铜板。**6 号网**复核仅发 **5000 J/tick**、需 **80349 J/tick**，火电 **8294** 空燃料。已准备两处干地无线塔，跨水 **29.569 m**，分别预期连原 **9430** 和 **2984**。两塔正常制造，接续批次将按实际铜到料、共网与消费者满足率推进。 [工时、供料与供电](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
+
+  **The copper input depot is installed, commissioned and saved.** The planned separate outlet had a preacceptance occupancy refusal, so the module's original depot is being observed for its initial output. The same-process caller handoff retained all measured requests. Measured coal-network demand exceeds current generation. Two dry wireless-tower positions form a Native-sized route to the main grid, with the actual merge still to be checked.
+
+- **标准铜模块 7/7 实建保存，正在接独立供需。** `r7-live44` 从 **15** 个经过 **450** 地面读点筛得的干地候选选出原生可建工位。选址帧 **5.966 ms**，网 **5** 实际可余 **247581 J/tick**（已计新增 **13800 J/tick**）。七件均有唯一 ID **9441–9447**、逐件扣料以及双向连接原件，全机归位后普通保存 **141121299**。首件提交到末件建成 **442.236 s**，后续布置应把机甲施工站位与供电、线路同算。当前在同一批制造两台配送器、六机和独立出料仓，次批将加筛铜出货口。**4103** 的自然科研和油田、氢的 Governor 采样并行。目标是看到新铜矿实际进仓、两个炉工作并向独立仓输出。 [现场模块及输送](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
+
+  **The first compact copper module is paid, connected and saved.** Existing power had measured operating headroom. The next batch commissions both material boundaries, while Native oil diagnostics and rare-resource survey research continue.
+
 - **新煤与氢均已实到，正在验证标准铜模块。** 从 **141112789** 的套件正常保存后，同进程交接唯一写者至 `r7-live44` **141112885**，结转 **316841** 次实际调用，其中新核 **162** 个只读请求。**9439/9440** 和六架本地机实装，普通保存 **141113827**。新煤仓 **9437** 从 **118→0**，旧链接收仓 **8276 0→63→130**，主厂站中间样本实有 **9 煤**。氢站 **7579、8877** 实收 **125／207 氢**；**8633** 出带和 **6913** 分拣实有氢。最近窗新增 **1** 卡西米尔、**1** 位面过滤器、**2** 引力矩阵。**4103** 实际上传 **8304/300000**，保留 **1505** 原进度、同时准备扩大绿产。铜配套正在正常制造，新鲜工位候选用实测原生投影集中评估。Caph 原层复读仍 **154/930**、**245/1016**。 [实际工时与供给](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
   **New coal physically arrived on the shared freight route, and hydrogen reached both destinations.** The exact same game process continued under a replacement caller. The copper module is preparing its inputs and current Native siting. The local research chain is producing again, while the Caph sphere still needs further geometry and delivery.
