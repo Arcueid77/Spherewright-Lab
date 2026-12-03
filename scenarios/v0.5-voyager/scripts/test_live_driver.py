@@ -779,6 +779,14 @@ class LiveDriverTests(unittest.TestCase):
   self.assertTrue(quarantined_paid_original_accounted(c,reference,receipt,saved))
   successor=dict(c,sourceTick=950)
   self.assertTrue(quarantined_paid_original_accounted(successor,reference,receipt,saved))
+  discarded=dict(recoveryMode='resume_home_primary_after_discard',recoveryProfile='ordinary-owned-home',
+   sourceRole='primary',sourceTick=950,planetId=104,originalActionsReconciled=False,
+   homePrimaryDiscardHandoff=dict(originalUnknown='new-quarantined-action'),
+   closedJourneyHome=dict(phase='completed',homePlanetId=104,completedSaveGameTick=920))
+  self.assertTrue(quarantined_paid_original_accounted(discarded,reference,receipt,saved))
+  for wrong in (dict(sourceRole='lastExit'),dict(homePrimaryDiscardHandoff={}),
+    dict(originalActionsReconciled=True),dict(sourceTick=899),dict(planetId=105)):
+   self.assertFalse(quarantined_paid_original_accounted(dict(discarded,**wrong),reference,receipt,saved))
   self.assertFalse(quarantined_paid_original_accounted(c,reference,receipt,dict(saved,currentLastExit=901)))
   for target,key,value in [('config','sourceRole','primary'),('saved','currentLastExit',899),('receipt','itemDeltas',[]),
     ('control','dispatchDisabled',False)]:

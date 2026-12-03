@@ -18,8 +18,14 @@ def owned_saved_recovery_context(config):
         return bool(config.get('surfacePreviousRemoteIsolation')) and config.get('originalActionsReconciled') is False
     home=config.get('closedJourneyHome') or {}
     return (config.get('recoveryProfile')=='ordinary-owned-home'
-        and config.get('recoveryMode') in ('default','verified_newer_lastexit','reauthorize_expired_primary')
-        and (config.get('recoveryMode')!='reauthorize_expired_primary' or config.get('sourceRole')=='primary')
+        and (config.get('recoveryMode') in ('default','verified_newer_lastexit')
+            or config.get('sourceRole')=='primary' and (
+                config.get('recoveryMode')=='reauthorize_expired_primary'
+                # The driver separately binds the exact owner-authorized
+                # discard, called outcome, and protected Home timeline.
+                or config.get('recoveryMode')=='resume_home_primary_after_discard'
+                and bool(config.get('homePrimaryDiscardHandoff'))
+                and config.get('originalActionsReconciled') is False))
         and config.get('sourceRole') in ('primary','lastExit') and home.get('phase')=='completed'
         and home.get('homePlanetId')==config.get('planetId') and type(home.get('completedSaveGameTick'))is int
         and type(config.get('sourceTick'))is int and 0<home['completedSaveGameTick']<=config['sourceTick'])
