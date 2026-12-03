@@ -1,10 +1,10 @@
 {
-  "sourceSha": "57b7f5ed46a32096c88107b81fec7a59fb6b094b",
+  "sourceSha": "083d9e2b22f382dd716c45610d87f17ca701a91d",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 141100477,
-  "originalCaptureSha256": "E1561D5CF1611F5A03CD1B500C92B892D45D812FD7B19DAA4AE66B84712E2F90",
+  "capturedAtGameTick": 141109663,
+  "originalCaptureSha256": "E08826D2AE26F1C96833632E717812F2301423545E2FD78AD195B76525D30B19",
   "completeNativeTechnologyCount": 315,
-  "scope": "Same mature Native world after protected cold load. Gas-planet exploitation 1606 is complete and planetary ionosphere utilisation 1505 is at the front of the retained queue.",
+  "scope": "Same mature Native world after the protected Home primary recovery. Mecha cabin capacity 2302 completed normally, and the original photon research resumed.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 69480,
+      "hashUploaded": 70147,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
@@ -6645,14 +6645,14 @@
     {
       "techId": 2302,
       "name": "机舱容量",
-      "unlocked": false,
+      "unlocked": true,
       "currentLevel": 2,
       "maximumLevel": 2,
-      "hashUploaded": 18468,
+      "hashUploaded": 36000,
       "hashRequired": 36000,
-      "unlockTick": 0,
+      "unlockTick": 141109148,
       "isLabTech": true,
-      "isQueued": true,
+      "isQueued": false,
       "prerequisiteTechIds": [
         2101,
         2301
@@ -13480,7 +13480,7 @@
       "hashRequired": 300000,
       "unlockTick": 0,
       "isLabTech": true,
-      "isQueued": false,
+      "isQueued": true,
       "prerequisiteTechIds": [
         2902,
         4102

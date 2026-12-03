@@ -30,6 +30,16 @@ The recorded Native budget was **19,219** rockets and **344,848** shell sails. S
 
 首个可复制样板是自有现场原生导出的 **30 对象**帆模块，含棱镜、光子合并器、帆装配机、**17 带、8 分拣器、2 仓**。原生明确拒绝导出附着配送器的玻璃仓 **7731**。独立导出的选区把玻璃和投入仓入料留作图外连接，模块还需电路板及石墨烯。零部件已正常制备。先让一份副本通过 Native 选址、供电、扣料与连接并收到真实成品，再根据能供料和发射的速率复制。私有蓝图文本 SHA-256 为 `388C3AAF29D233554EA82ACDF09438627790A3B935DEB04E64CB5C12C5E9C002`。 [现场证据](recovery-2026-12-01.md)
 
+## 批次工时与实际吞吐 / Batch timing and physical throughput
+
+**083d9e2b** 主档恢复首笔到保存独立煤仓 **141106435**，耗时 **803.086 s**。唯一写者 **486** 次有回复工具调用，实际往返 **120.011 s**，其中 **173** 次会话与 **89** 次玩家读取共 **64.678 s**。**11** 次移动原动作合计 **66.748 s**，**5** 次建造原动作 **66.271 s**，**6** 次普通保存 **4.559 s**，均以受理请求发出到终态首次读回计。往返与原动作历时存在重叠。预检明确拒绝 **5** 次，均是同一石矿带阻挡，零施工扣料。
+
+批次投递到各自终态的时段合计 **272.615 s**，其余 **530.471 s** 内同一游戏继续推进。进一步把已证移动、用料和分段检验封成可续接批次，在游戏生产时规划下一项工作。审计 JSON SHA-256 `2FFCF6CC9D378C329AB56E2268DDA52D3AF1389611CD37FE7D7A9BE9199AD8F8`，截至该 Save 的原 RPC 前缀 **694** 行，SHA-256 `926965E638F306E8BCE5350290533BEAFC767668F17FC8928F24F27AB1A3ECDF`。
+
+The 13-minute recovery-to-warehouse window contained about two minutes of MCP round trips and roughly nine minutes between staged batches. Accepted movement, build and save durations overlap the round-trip total. Queue validated repeatable work ahead of the caller while using fresh Native checks at execution.
+
+煤仓 **9437** 的三个独立样本含 **76、84、93** 煤。煤场投用前最后 **600 tick** 窗 **47 产／57 耗**，投用后 **141109460–141110059** 为 **62／38**。目前新煤到达专仓，整网仍须测与原站共同工作后的实际到货。氢供应 **918** 实库 **518→358**，接收端 **7579、8877** 实派 **2／3** 台，继续追踪在途、到站和正常消耗。该期间母星的三个统计窗均未见新产引力矩阵、太阳帆或火箭。 **2302** 已在 **141109148** 原生满级，**1505** 上传恢复到 **70202/360000**。 [接续原件](recovery-2026-12-01.md) [最新科技记录](technology-native-observation-2026-12-03.json)
+
 The first reusable module is a **30-object** Native export from the working factory, with prism, combiner and sail assemblers, **17 belts, 8 sorters and 2 warehouses**. Native export refused the glass warehouse because it had an attachment. The smaller explicitly selected export exposes the actual glass and feed boundaries. Wire those for glass, boards and graphene. Construction parts are ready. Measure first output and feed rate from a paid copy before issuing multiple copies. [Live evidence](recovery-2026-12-01.md)
 
 执行耗时以原 RPC 发出与回执时间对齐。`r7-live39` 共 **1774** 请求、墙钟 **4549.8 秒**，RPC 等回执累计约 **95.2 秒**。24 个已观测的移动原动作等待 **703 秒**，10 个制造 **279 秒**，3 个普通建造 **107 秒**。调用耗时和原动作等待部分重叠，不能相加成总耗时。优先一次选址覆盖多机、合并同可及范围的备料、按原生批次施工，通过同一动作 ID 观察终态。保留必要读取、存档和回执，减少重复提交不改变物料、科技或游戏时间。 [现场证据](recovery-2026-12-01.md)

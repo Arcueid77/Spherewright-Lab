@@ -2,6 +2,10 @@
 
 ## 从这里续跑 / Resume here
 
+- **煤净产耗转正，氢站已实派，机舱科技已满级。** `r7-live43` 已把 **7579** 改为本地氢需求、**918** 改为本地供应，保留原各自出带，普通保存 **141109125**。**918** 库存 **518→358**，**7579** 实派 2 机，**8877** 实派 3 机。卡西米尔旁站三个采样点库存仍为 0，继续核实到站与机台氢吸入。新煤仓 **9437 76→93**，不重叠的最后 **600 tick** 窗实测 **62 产／38 耗**，投用前曾 **47／57**。**2302** 正常完工，范围内有限已证 **97/221**，**1505** 实读进一步到 **70202**。唯一写者在一批内领已核库存、制造煤配送套件并保存。随后用真实到货和供料窗口决定科研先后，以及接入煤炭两端配送。 [工时与产能](../scenarios/v0.7-release-candidate/industrial-critical-path.md) [科技台账](../scenarios/v0.7-release-candidate/technology-ledger.md)
+
+  **Coal production is net positive in the observed post-start window and laboratory capacity research completed.** Hydrogen freight is dispatched with the original outlets retained. The observation still needs station arrival and machine intake. The next stage commissions freight using the assembled kit, with science priority driven by actual green production and lab feed.
+
 - **新煤已实入独立仓，蓝红科研同步推进。** 用一个 **6 带／1 仓／1 高速分拣**批次，把 **9429** 独立出料接到 **9437**，**9438** 筛 **1006**。最新普通保存 **141106435**，独立实读 **141106731** 仓有 **9 煤**。已找到现有 **8276** 空仓和保留的出站连接用于自动回到煤货运。制造两端配送套件需要从已有生产仓合批领磁线圈与动力引擎，附近受查库存缺这两项。**2302** 已达 **28636/36000**，**4103** 已入队。氢仓 **918** 有 **518** 且仍有自己原生出带，近卡西米尔 **7579** 为空。正在核实守恒调整两站的本地物流供需，保留两条原出带。 [原生托管现场](../scenarios/v0.7-release-candidate/recovery-2026-12-01.md#2026-12-03-煤场扩产与科研并行--coal-expansion-and-parallel-research)
 
   **The separate coal warehouse holds physical output.** One six-belt route, a dedicated depot and its filtered MkII sorter were paid and saved at **141106435**. The independent sample saw nine coal in depot **9437**. The next commissioning work connects that production to existing freight while science runs. Station **918** holds hydrogen with a configured original outlet; the separate near-Casimir station has none. Verify both roles and conserve the outlets before reallocating the finite stock.
