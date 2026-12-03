@@ -50,6 +50,16 @@ class ReadOnlyRpcAccountingTests(unittest.TestCase):
             ref = self.fixture(temp, tool='spherewright_commit_build')
             with self.assertRaisesRegex(RuntimeError, 'not_read_only'):
                 verified_additional_readonly_rpc_count([ref])
+
+        with tempfile.TemporaryDirectory() as temp:
+            ref = self.fixture(temp)
+            path = Path(ref['complete']['path'])
+            data = json.loads(path.read_text(encoding='utf-8'))
+            data['saves'] = 1
+            path.write_text(json.dumps(data), encoding='utf-8')
+            ref['complete']['sha256'] = sha(path)
+            with self.assertRaisesRegex(RuntimeError, 'not_closed_read_only'):
+                verified_additional_readonly_rpc_count([ref])
         with tempfile.TemporaryDirectory() as temp:
             ref = self.fixture(temp, count=3)
             with self.assertRaisesRegex(RuntimeError, 'dispatch_count_mismatch'):
@@ -60,6 +70,24 @@ class ReadOnlyRpcAccountingTests(unittest.TestCase):
             ref = self.fixture(temp)
             Path(ref['close']['path']).write_text('{}', encoding='utf-8')
             with self.assertRaisesRegex(RuntimeError, 'evidence_changed'):
+                verified_additional_readonly_rpc_count([ref])
+
+    def test_legacy_read_only_receipt_without_save_counters_still_requires_read_only_rpc(self):
+        with tempfile.TemporaryDirectory() as temp:
+            ref = self.fixture(temp)
+            path = Path(ref['complete']['path'])
+            data = json.loads(path.read_text(encoding='utf-8'))
+            del data['saves'], data['loads']
+            path.write_text(json.dumps(data), encoding='utf-8')
+            ref['complete']['sha256'] = sha(path)
+            self.assertEqual(2, verified_additional_readonly_rpc_count([ref]))
+
+            rpc = Path(ref['rpc']['path'])
+            rows = [json.loads(line) for line in rpc.read_text(encoding='utf-8').splitlines()]
+            rows[1]['request']['params']['name'] = 'spherewright_commit_save'
+            rpc.write_text('\n'.join(json.dumps(row) for row in rows) + '\n', encoding='utf-8')
+            ref['rpc']['sha256'] = sha(rpc)
+            with self.assertRaisesRegex(RuntimeError, 'not_read_only'):
                 verified_additional_readonly_rpc_count([ref])
 
     def test_failed_but_closed_read_only_observer_is_counted_without_claiming_success(self):

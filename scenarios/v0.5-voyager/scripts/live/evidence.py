@@ -57,10 +57,14 @@ def verified_additional_readonly_rpc_count(references, already_counted_paths=())
         seen.add(key)
         closed, completed = read(files['close']), read(files[outcome])
         count = closed.get('requestCount')
+        # Some older observer receipts omit save/load counters. Their absence
+        # is acceptable only because every dispatched RPC is independently
+        # counted and checked against the read-only allowlist below.
         need(type(count) is int and count > 0 and closed.get('normalEof') is True
              and closed.get('processExitCode') == 0 and closed.get('readerThreadsStopped') is True
              and closed.get('phaseClosed') is True
-             and (completed.get('passed') is True and all(completed.get(key) == 0 for key in ('gameCommits', 'prepares', 'saves', 'loads'))
+             and (completed.get('passed') is True and all(completed.get(key) == 0 for key in ('gameCommits', 'prepares'))
+                  and all(completed.get(key, 0) == 0 for key in ('saves', 'loads'))
                   if outcome == 'complete' else isinstance(completed.get('error'), str) and bool(completed['error'])
                        and completed.get('gameCommits') == 0 and completed.get('prepares') == 0)
              and completed.get('noGameWriterCreated') is True, 'additional_observer_not_closed_read_only')

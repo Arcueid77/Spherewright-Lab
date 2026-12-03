@@ -3,8 +3,8 @@ from pathlib import Path
 import subprocess
 import time
 
-from contracts import home_saved_after_isolated_remote, validate_native_calls, validate_steps
-from evidence import need, native_file_proof, read, sha
+from contracts import home_saved_after_isolated_home, home_saved_after_isolated_remote, validate_native_calls, validate_steps
+from evidence import need, native_file_proof, read, sha, verified_additional_readonly_rpc_count
 from factory import Factory
 from driver import ToolRefused
 from mcp_client import Client
@@ -34,6 +34,80 @@ def verify_completed_actions(directory, reconciled):
     need(used_reconciliation and reconciled_action.get('succeeded') is True
          and reconciled_action.get('state') == 'completed', 'faulted_caller_outcome_not_proved')
     return len(accepted)
+
+
+def verify_known_terminal_actions(directory, isolated):
+    """Every accepted action of a normally closed successor keeps its own terminal."""
+    directory = Path(directory).resolve()
+    accepted = set()
+    for path in directory.glob('*-accepted.private.json'):
+        receipt = read(path)
+        action_id = receipt.get('actionId')
+        need(isinstance(action_id, str) and action_id and action_id not in accepted
+             and action_id not in isolated, 'successor_accepted_action_identity_invalid')
+        accepted.add(action_id)
+        terminal_path = (directory / ('terminal-' + action_id + '.private.json')).resolve()
+        need(terminal_path.parent == directory, 'successor_terminal_path_outside_writer')
+        terminal = read(terminal_path)
+        need(terminal.get('actionId') == action_id and terminal.get('terminal') is True
+             and terminal.get('state') not in (None, 'outcome_unknown'),
+             'successor_original_action_unresolved')
+    need(bool(accepted), 'successor_original_actions_missing')
+    return len(accepted)
+
+
+def verify_saved_home_successor(config, backup):
+    """Carry a later healthy Home session without weakening its older isolation."""
+    total = 0
+    seen = set()
+    while config.get('savedHomeSuccessor') is not None:
+        link = config['savedHomeSuccessor']
+        need(isinstance(link, dict), 'successor_evidence_invalid')
+
+        def frozen(name):
+            ref = link[name]
+            need(sha(ref['path']) == ref['sha256'], 'successor_evidence_changed:' + name)
+            return read(ref['path'])
+
+        previous_path = Path(link['previousConfig']['path']).resolve()
+        need(previous_path not in seen, 'successor_config_cycle')
+        seen.add(previous_path)
+        previous = frozen('previousConfig')
+        loaded = frozen('loadedSession')
+        menu = frozen('menuSave')
+        caller = frozen('callerClose')
+        closed = frozen('normalClose')
+        directory = Path(link['writerDirectory']).resolve()
+        config_ref = read(directory / 'run-config-reference.private.json')
+        need(Path(config_ref['path']).resolve() == previous_path
+             and config_ref['sha256'] == link['previousConfig']['sha256'], 'successor_writer_config_changed')
+        need(Path(link['loadedSession']['path']).resolve() == directory / 'loaded-session.private.json'
+             and Path(link['menuSave']['path']).resolve() == directory / ('terminal-' + menu.get('actionId', '') + '.private.json')
+             and Path(link['callerClose']['path']).resolve() == directory / 'client-close.private.json'
+             and Path(link['normalClose']['path']).resolve() == directory / 'normal-close-result.private.json',
+             'successor_evidence_mixed_between_callers')
+        need(all(Path(previous['savePaths'][role]).resolve() == Path(config['savePaths'][role]).resolve()
+                 for role in ('primary', 'lastExit'))
+             and loaded.get('saveName') == Path(config['savePaths']['primary']).stem,
+             'successor_save_identity_changed')
+        need(sha(previous['backupManifest']) == previous['backupManifestSha256'], 'successor_previous_backup_changed')
+        older = read(previous['backupManifest'])
+        need(older.get('complete') is True and older.get('verified') is True, 'successor_previous_backup_unproved')
+        for role in ('primary', 'lastExit'):
+            source = Path(previous['savePaths'][role]).resolve()
+            rows = [row for row in older['rows'] if Path(row['originalPath']).resolve() == source]
+            need(len(rows) == 1 and rows[0]['sha256'] == older['latest'][role]['sha256']
+                 and sha(rows[0]['backupPath']) == rows[0]['sha256'], 'successor_previous_backup_copy_changed')
+        need(home_saved_after_isolated_home(config, previous, loaded, menu, caller, closed, backup),
+             'successor_normal_save_chain_unproved')
+        already = list(previous.get('alreadyCountedRpcEventPaths', ()))
+        already += [ref['events']['path'] for ref in previous.get('additionalReadOnlyObservers', ())]
+        extra = verified_additional_readonly_rpc_count(link.get('additionalReadOnlyObservers', ()), already)
+        need(config['priorRpcCount'] >= caller['priorRpcCount'] + caller['requestCount'] + extra,
+             'successor_observer_rpc_not_carried')
+        total += verify_known_terminal_actions(directory, set(config['originalUnknownActionsNeverReplayed']))
+        config, backup = previous, older
+    return total
 
 
 def completed_handcraft(result, recipe_id, executions, item_id):
@@ -103,6 +177,7 @@ class OwnerSavedHomeFactory(Factory):
         need(closed['normalEof'] and closed['readerThreadsStopped'] and closed['processExitCode'] == 0,
              'preservation_caller_not_closed')
         count = verify_completed_actions(links['originalWriter']['path'], links['reconciledAction'])
+        successor_count = verify_saved_home_successor(c, current)
         need(c['priorRpcCount'] >= closed['priorRpcCount'] + closed['requestCount']
              and c['maximumCumulativeGameTicks'] > c['spentGameTicks']
                  + c['returnReserveGameTicks'] + c['cleanupReserveGameTicks'], 'actual_budget_not_carried')
@@ -137,7 +212,7 @@ class OwnerSavedHomeFactory(Factory):
         proof.update(original_actions_reconciled=False, original_unknowns_isolated=True,
                      sourceSha=c['sourceSha'], completeBackupFiles=len(current['rows']),
                      knownFloor=c['sourceTick'], startup_limit_seconds=c['startupLimitSeconds'],
-                     reconciledCurrentActions=count)
+                     reconciledCurrentActions=count, successorTerminalActions=successor_count)
         r.put('offline-ready.private.json', proof)
         return proof
 
