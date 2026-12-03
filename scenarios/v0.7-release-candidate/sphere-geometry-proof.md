@@ -1,5 +1,9 @@
 # 整球几何与交付核对 / Whole-sphere geometry and delivery
 
+**2026-12-04 冷恢复复核。** 保存至 **141220346** 并冷读同一成熟档后，**141222204** 的同快照原生分页完整覆盖 **7 节点、8 框架、2 壳面**。自动核对结构实际 **154/930**，壳格 **377/1016**。原有拓扑开放，待完成全部结构与壳格。该切面中有 **14** 张帆在轨。 [同档工业与运输记录](industrial-critical-path.md)
+
+After the protected cold load, one complete same-snapshot page at **141222204** contains 7 nodes, 8 frames and 2 shells. The independent geometry and delivery check records **154/930** structure points and **377/1016** shell cells. The topology remains open.
+
 `dcf88c71` 的准确运行时再次分页实读 Caph 原层。**140357700** 使用每页 4 项取得 **5 页**，核对同一快照、设计哈希、完整页码及去重后 **7 节点、8 框架、2 壳面**。原生实交结构 **154/930**、壳格 **245/1016**，几何未闭合。原 RPC SHA-256 `01056C5C234EF32EE2B5EBED342BF5517814CC7287442A4214F0BC90F85ABF5F`。 / The exact candidate returned five immutable pages for the same live topology, with delivery separately audited. [现役物流与施工 / Live factory and freight](recovery-2026-12-01.md)
 
 该核对器分开报告实机拓扑、几何闭合与交付。`7e70b58c` 冷读后以五个同快照页核对 Caph 原层，实有 **5 节点、6 框架、2 壳**。新的局部壳面已有交付，整球闭合及全量交付仍待完成。 [首轮延伸与分页证据](caph-first-extension-2026-12-02.md) [冷读证据](recovery-2026-12-01.md)

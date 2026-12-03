@@ -1,5 +1,83 @@
 # Active handoff / 活动交接
 
+## 当前：接通新增氢物流并核实性能瓶颈 / Current: connect the additional hydrogen supply and verify performance
+
+- **第二炼厂两种产物已实出且保存。** 冷续唯一写者 `r7-live50` 先正常回收空置、未连接且选址过近的仓，再于不同已测干地点付料重建，筛精炼油分拣 **9499** 从 **9484→9498**。**141306422–430** 原生读回炼厂满供工作、氢仓 **9496** 实有 **22 氢**、油仓 **9498** 实有 **5 精炼油**，分拣实载 **1 精炼油**；网 4 实需 **27530／容量 60000 J/tick**、满足率 **1**。普通保存已成功。成功信号：新增氢经有电配送实到共享源仓及红矩阵链，并测实际净产量；精炼油另需继续消纳。
+- **六次后续采样与配送套件制成。** **141308576–141310140**，约 **210.6** 现实秒，氢仓 **31→37**、油仓 **32→52**、炼厂自身油缓冲 **29→22**，抽样时炼厂均在工作；两处缓冲变化不等于精确总净产量。前往材料仓的一段已走路线被火电 **3063** 阻挡，原移动以 `action_failed` 终态停止，零保留、原行动不重放。离障短步和 Native 预览的三个绕行点均已成功；实际领取 **40 铁、30 线圈、42 玻璃、12 处理器、4 引擎**，正常制出 **2 配送器、4 配送机、1 仓、2 无线塔**，普通保存，**141317513** 实物和零保留均已回读。相对开工实耗 **28 铁、4 石材、56 线圈、42 玻璃、12 处理器、4 引擎及 2 原有电塔**；氢实送仍待施工核验。
+- **新油田已并主网，第二批氢实派。** 付料建无线塔 **9500、9501** 并保存；原油田风机 **9468**、新炼厂 **9484** 和原主网研究站 **6739** 均实读网 **5**、满足率 **1**。新接收仓 **9502** 初次筛拣因 `TooFar` 在受理前拒绝、零扣料，空仓正常回收；更近干地点被旧带占用，正常铺 **1 地基、耗 152 沙土**后重建。**9503** 实为 **9502→9458** 且筛氢，需求器 **9504** 与分拣经新塔 **9505** 满供。发货器 **9506** 已在 **9496** 付料实装供应模式和 **4** 架机并保存；**141329776** 四机各实载 **12 氢**出发，新老配送器与分拣所在网 **5** 满供。独立观察进行中，接收仓实到和进入科研链仍待核实。
+- **同源开发版冷读与物流迁移已实证。** 当前安装和运行 **8d63ba28**，冷读受保护主档并实付首批两仓。旧版物流观察文件保持原 SHA-256 `BD2B4213E645DEA7017D67D968FC905EED1CAD69C2051909B47F1ABE5B2DA7A5`，新版在 **141302976** 建立 **12** 个新窗口；没有继承旧停滞统计。该开发版不是最终拟晋升 1.0 包。
+- **当前科研和有效球壳交付。** 三次只读切面 **141314684–141315604** 中，队首研究速度 **3901** 上传 **528905→530745／600000**，后续依次为 **4103、1505、1523**；三次母星 600 tick 窗中绿矩阵、火箭、太阳帆及涡轮均无新产，铁块在这些窗口分别产 **8／7／7**、耗 **12／12／12**。同层球壳 **557→560／1016**、结构仍 **154／930**，没有在途火箭；窗口相互重叠，不相加。绿矩阵和火箭链尚未恢复，新增氢需要实送，铜铁及标准模块仍须扩大。
+- **现实时间瓶颈仍待控制实验。** 六次只读样本为 **3.61–3.83 FPS、7.39–7.66 UPS**；原生目标 **60 FPS**、当前垂直同步开。观察到原生更新间隔随低帧适配，但根因及改善效果未证实。仅修改当前进程标志并保留玩家持久设置的可逆垂直同步对照已在产品 **fc4e37e1e01fb0593dd1f6b9205fb8fd4e30802f** 提交推送，本地全套 **7332** 通过、后加 MCP 专项 **6** 通过、Plugin 构建零警告和双语校验通过；[准确 CI 47201381270](https://github.com/Arcueid77/Spherewright/actions/runs/47201381270) 已通过。后续 **d3fb2d12f8ce2c8ee513a21da3fbbc8d6f88659d** 澄清切换持续至恢复或游戏进程重启、切档前需恢复；其[准确 CI 47202174348](https://github.com/Arcueid77/Spherewright/actions/runs/47202174348) 和 Lab 锁定提交 **e982c06** 的 [CI 47203821472](https://github.com/Arcueid77/Spherewright-Lab/actions/runs/47203821472) 均通过。同源开发组件已离线校验 **76 工具／1 资源**、准确版本及完整文件，清单 SHA-256 `42521B0EFB0D13360E4F1C6945D0EC66548A805B0CEB917CDE937CF29AADFB6C`；尚未安装、尚未更改运行设置。以实际 FPS、UPS、产量及球壳实交速度判断收益。
+- **下一步**：完成新增氢到货的独立观察并核原科研链；以正常保存、退出和最新同源完整备份保护成熟档，安装已通过准确 CI 的同源开发组件，冷读后正常制备一仓并开展一次可逆性能对照。将源码、实装、游戏内证据和最终候选分别记录；另行扩铁铜、绿矩阵及火箭／帆的标准化产线。
+
+  **Both refinery outputs are physically connected and saved.** Across six later samples the hydrogen depot increased 31→37 and the oil depot 32→52 while the refinery's oil buffer declined 29→22. After a retained failed move and successful distinct bypass, the paid freight kit was made. Two new wireless towers now put the oil wind turbine, refinery and existing main-grid lab on the same fully served network; actual hydrogen delivery still needs commissioning. The exact installed development source also cold-loaded and migrated 12 observation windows without modifying the original. Stable native samples show 3.61–3.83 FPS and 7.39–7.66 UPS; the reversible performance experiment is qualified offline, not yet installed or performed.
+
+## 先前阶段记录：油田供电与冷启动 / Earlier: oil-field power and cold continuation
+
+- **同源安装完成，正在冷启动。** **8d63ba28** 已完成一次官方事务安装，停机保护的 **4636** 项复核保留；已装目录及单文件 SDK 的 **51** 项参数形状通过。第一次冷启动在游戏进程创建前因只读配置映射误判退出，未发出读档或游戏动作，原失败保留。Lab **bfd2666** 修正并以真实冻结配置完成完整离线预检，其 [准确 CI 47194728158](https://github.com/Arcueid77/Spherewright-Lab/actions/runs/47194728158) 已通过；下一唯一写者已启动同一主档恢复；原生加载、首笔两仓制造、实际出口和新 FPS／UPS 指标仍待结果。
+
+  **The exact development cohort is installed and the protected cold continuation has been dispatched.** The first attempt failed in offline validation before any game process or gameplay action; the immutable-mapping fix passed the actual frozen preflight. Native load, paid output construction and the new performance observations remain pending.
+
+- **正在受保护安装并立即冷续。** 正常返回菜单、正常关闭后，主档与 LastExit 同世界同为 **141300069**，完整 **4636** 项存档及持久记录备份复核通过；本轮 **176** 笔原动作均有确定终态，另计 **970** 笔独立只读请求，历史未知动作继续隔离。准确 **8d63ba28** 的同源开发组件已离线合格，官方事务安装进行中。下一步核磁盘及 SDK，以正常手搓 **2** 仓为首笔真实工作冷读同一主档，立即接第二炼厂氢／精炼油两独立出口，并读取原生 FPS／UPS；尚无新版本实机结果。
+
+  **The latest mature save is normally closed and fully protected.** Both native save roles match at the recorded boundary, all 176 accepted current actions have known terminals, and independent read-only calls were carried forward. The same-source development installation is in progress; the prepared first work builds two paid output depots after the cold load.
+
+- **第二富油炼化已实际生产。** **9483** 付料出口 **10 带 9485–9494**，筛原油分拣 **9495→9484**，普通保存 **141297497**。**141297505** 炼厂满供且实有 **4 原油、1 氢、2 精炼油**，已非仅配置；网 4 需求 **46987／容量 60000 J/tick**、满足率 1。新产物仓与经原共享氢物流的输出尚待施工；上限缓存会导致停机，下一步立即准备出料。用户要求的实际净产量、两端到货仍需完整采样。
+
+  **The second refinery actually received crude and produced hydrogen and refined oil.** Its paid ten-belt input and filtered sorter are saved, and the shared grid was fully served. Dedicated outputs and sustained freight are still needed before claiming an expanded delivery rate.
+
+- **第二富油井已满供实产，炼厂已实建。** **141290307** 保存跨水电网、四台新增风机及原生井 **548／萃取站 9483**；**141290325** 萃取站满供且实存 **26 原油**，同切网 4 容量 **60000 J/tick**、需求 **40944**。第二炼厂 **9484** 已付料、共网并设等离子精炼；**141294051** 油井缓冲 **50 原油**，炼厂尚无输入。执行器正接原生出带及筛原油分拣；氢、精炼油出料和新井向既有物流送达仍需另建和实证。
+
+  **The second oil well is powered, producing and saved; its paid refinery is configured.** The extractor holds 50 crude and the network is fully served. The actual belt, filtered input, byproduct outlets and freight remain the next evidence.
+
+- **新富井跨水电网已实接原网。** 已付料建 **9475–9478**（两电塔、两无线塔）及风机 **9479、9480**，其中 **9479、9480 与原风机 9469 均实读网 4**；后续风机和原生井 **548** 萃取站由同一执行器继续。候选路线预览先后因单次超 16 m 与有界搜索无路而未受理／不执行，改以不同干地短步正常到达，当前距富井 **74.6 m**。新井产油及炼油连接尚未证明。
+- 产品 **8d63ba2836dce273461743bb3f21d9d83d37f683** 的 [准确 CI 47187072372](https://github.com/Arcueid77/Spherewright/actions/runs/47187072372) 已通过；Lab 已选锁该源码并以 **178d9a5** 单独提交。新版本保留上一诊断迁移修复，并增加自有会话只读 FPS／UPS 观察；当前运行游戏仍旧版，现场尚无新指标或新组件实测。
+
+  **The new wireless bridge actually joins the original oil network.** Two paid wind turbines on opposite sides read the same network; remaining capacity and the extractor are in the sole executor's batch. Exact CI for the read-only performance observation passed, while the Lab selection and installed runtime remain separate pending steps.
+
+- **性能诊断源码待准确 CI。** 已确认当前运行的 30 次独立球层采样约 **7.42 tick／现实秒**；系统 GPU 记录工具因本机性能策略不可用，原因仍未证实。为区分渲染与游戏更新，在产品 **8d63ba2836dce273461743bb3f21d9d83d37f683** 给现有自有会话只读返回增加受支持原生 FPS／UPS、配置目标与垂直同步设置；不改变时间或画面设置。对应原生 Plugin 编译 **0 警告／0 错误**，完整本地测试 **7311** 通过，末次调整后的性能专项 **6** 与双语检查通过。准确 [CI 47187072372](https://github.com/Arcueid77/Spherewright/actions/runs/47187072372) 已通过，Lab 已选锁 **8d63ba28**，游戏仍装 **083d9e2b**；新观测尚未安装或实测，不能据此声称根因已修。
+
+  **Native FPS/UPS observation is awaiting exact-source CI.** It only reports current game counters and settings for a supported owned session; it does not change game speed or graphics. The running installation is unchanged, and the slowdown's cause remains unproved.
+
+- **富油井和供电套件推进中。** 取 **12 钢、30 铁、12 玻璃**后，正常制出 **1 萃取站与 6 电塔**，与原有 **1 炼厂**一起保存 **141274521**。原计划直接从 **727→814** 增筛线圈，原生准备明确报接口角度不符，未受理、未扣料；保留拒绝，不重放原端点。按实测新井到网约 **79.7 m**、中间有水，正正常制造 **4 风机**与 **2 无线塔**；后者另需 **18 玻璃、24 线圈及 2 已制电塔**。先核干岸、实际并网和原油，再接入可复制炼油模块。
+- **开发组件已同源离线合格。** **0e652fa6** 的自包含 MCP 目录、独立 MCP 和 Plugin 共 **224／5** 文件、**76 工具／1 资源**通过源码／准确 CI／版本及主机核验；清单 SHA-256 `E0BD6E8B184B6FC81B3F80959ACAE3BE85965CDE6D82EF9ABAC12FAF07F2268B`，未生成最终发行包。当前游戏仍为 **083d9e2b**，需保护当前最新进度并冷安装后，才能宣称诊断迁移实机修复。
+
+  **The next oil extractor and poles were paid and saved; a direct turbine-feed attempt was refused before acceptance.** Four wind turbines and two wireless towers are being funded for an observed water gap. The exact CI-qualified development cohort passed offline checks, but has not been installed or tested against the live protected migration.
+
+- **按整版吞吐优先恢复共享上游。** **141275219** 原共享仓 **727** 实存 **2642 磁线圈、660 电机**，涡轮机 **814** 有电机却缺线圈；原输入矿机 **1213／6476** 已无可采节点。已让唯一执行器领取 **12 钢、30 铁、12 玻璃**并正常制造新富油井套件，完成后排队尝试从 **727→814** 付料新筛线圈分拣；该连接尚未受理，需看准确原生结果及 **827** 实产。两段氢中继在独立窗口中让红站再次接氢并间歇运行，红矩阵仍远低于总需求。
+- **Caph 实交与规模缺口。** 同层独立首末 **141239329–141252527** 的 **1778.8 现实秒**壳格 **391→428**，约 **74.9 格／现实小时**，游戏约 **7.42 tick／现实秒**。十五个不重叠的 600 tick 窗内，Caph 太阳帆／火箭新产均为零；仅按该旧速率不能满足整版交付。Foundry 按每游戏分钟 **60 火箭**拆成 **8 火箭机、22 组件机、32 氘棒机、16 量子机**，外供分别需 **120 组件、240 氘棒、120 芯片**；组件另需 **360 帆**。这是额定规划，原料、电力、物流、施工及实产均未证明。准确产品修复已通过 CI，Lab 锁 **85c7251** 的 [CI 47179842863](https://github.com/Arcueid77/Spherewright-Lab/actions/runs/47179842863) 通过；同源开发组件正离线准备，现装及后续冷验未改变。
+
+  **The next bottlenecks are shared inputs and actual sphere delivery.** The existing depot holds abundant coils and motors, so one filtered connection is queued after the funded new oil extractor. Caph's measured shell growth is only 74.9 cells per wall hour, with no new sails or rockets in 15 disjoint windows. Foundry's 60-rockets/game-minute decomposition is a capacity plan, not evidence of production. Both exact product and Lab-lock CI passed; the running installation remains unchanged.
+
+- **中继两段已接通并有第二段实载。** 出口仓 **9472** 与供应器 **9473** 已实付建成，**4** 架机实装；分拣 **9474** 在建造时即筛 **1120**，原生回读 **9470→9472**，普通保存 **141263825**。**141263831–841** 入仓实存 **93 氢**，出口两架配送机各实载 **1 氢**飞行，原油田四机各载 **12**，两个相关电网均满供。独立采样已启动，需分别证明红仓实际到货、研究站接料及红矩阵净产量；小机队和分拣节拍的实测吞吐决定是否扩容。
+
+  **The two-leg relay is built, filtered, paid and saved.** Two outbound couriers already carry hydrogen, while the first leg continues to deliver. Independent sampling must prove receipt and matrix production and measure actual throughput.
+
+- **物流观察版本迁移修复待 CI 与安装实证。** 旧受保护物流观察文件标记旧版 **0.10.34.28529**，当前运行 **0.10.35.29151**，原实现因此拒绝装载时间窗口；新鲜公开 Journal 显示五段连续、已持久的版本转换。产品提交 **0e652fa60926d99f504e2997cf7d0345de9362dd** 已推送：先校验旧记录和完整 Journal，旧文件原样保留，当前版本另开空窗口，不继承旧停滞时间；损坏、不完整或未知来源仍拒绝。本地完整套件 **7304** 通过、插件 Release 编译 **0 警告／0 错误**，新增损坏文件回归及迁移专项 **26** 通过，中英文文档检查通过。准确 [CI 47177946917](https://github.com/Arcueid77/Spherewright/actions/runs/47177946917) 已通过；Lab 已选锁该源码并以 **85c7251** 单独提交。现装仍是 **083d9e2b**，产品修复尚未实机冷读，待具备完整保护、同源组件与首笔实动包后安装验证。
+
+  **The protected logistics-window migration fix passed exact-source CI and is selected in Lab.** The old document is preserved and a new native-version observation starts empty only after complete owned-Journal provenance. The running game remains on the previously installed source; no live fix or cold-load result is claimed yet.
+
+- **中继首段已实收。** 独立读取 **141261585** 新仓 **9470** 实有 **48 氢**，与先前四机各载 **12** 的派货相符。第二仓首批两个工位均因旧风机 **5155** 的碰撞体被原生准备拒绝，未受理、未扣料；随后根据新鲜地形选不同位置，唯一写者已受理新仓施工。其仓间筛氢、配送与红矩阵产出仍待真实读回。
+
+  **The midpoint physically received 48 hydrogen.** Earlier output-site candidates overlapped an existing wind turbine and were refused before acceptance without debit; a distinct dry site is now under native construction. The outgoing leg and research output still require actual observation.
+
+- **2026-12-04：中继首段已实际派货。** 按拥有库存实付 **12 处理器、24 玻璃、4 动力引擎、32 铁、8 石材、32 磁线圈**，正常制造两仓、两配送器及四机，保存 **141255387**。已知步行动作在距目标 4.73 m 处遇对象 **141** 并终态停下；原动作及零预留保留，现场三个材料仓仍在可及范围，后续直接新鲜领料，没有重放该移动。新仓 **9470／9471** 已在主网 **5** 正常付料建成、设氢需求并保存 **141258487**。**141258499** 油田源配送器 **9464** 四机各实际载 **12 氢**飞向近端，源网及中继网此切满供；尚未证明抵达或红线产出。唯一写者正在建设第二仓、独立供应配送器及筛氢分拣，目标是同一批氢从中继实到红线。
+
+  **The first relay leg dispatched four couriers carrying 12 hydrogen each.** The paid, powered receiving depot is saved. A known failed walk was retained and the actual nearby material stocks were reachable without replay. The second depot and hydrogen-filtered transfer are now being commissioned; arrival and red-matrix output remain unproved.
+
+- **2026-12-04：四台风电已实建、保存并联入网 4。** **9466–9469** 各有原生施工与逐件扣料记录，普通保存 **141246947**。**141246965** 网 4 发电容量 **40000 J/tick**、实际需求 **20021 J/tick**、满足率 **1**；火电 **9465** 燃料耗尽后仍满供。四台风机正常实耗 **28 铁块、12 磁线圈**，供电持续性及后续新负载仍需观察。**141246531** 源仓已达 **75 氢**，配送器满电、四机空闲，目标仍空；原因尚未证实。下一步优先在现有行星物流网络与新增物流节点之间选择可扩展路径，核对原油供给和实际净产耗。
+- **热电点火及原先施工记录。** **9465** 付料建成并以 **4 高能石墨**正常点火，普通保存 **141240885**。直连精炼油仓的分拣准备因原生接口角度不匹配拒绝，未受理、未扣料，保留原回执；未证明自动补燃。随后用 **28 铁块、12 磁线圈**正常制出 **4 风机**，普通保存 **141244901**，唯一写者 **r7-live48** 已在已勘干地依次付料建设。**141244909** 网 4 为 **20000/20537 J/tick**、满足率约 **97.4%**，燃料火电已无发电容量；四机联入及持续满供仍待实读。
+- 独立十次窗口 **141240151–141243273**，氢仓 **9458** 的实物 **52→62**，配送器 **9464** 四机始终闲置，需求仓 **781/9243** 未见入货，需求端与源端球面夹角约 **107.6°**；尚不能证明原因是配送距离。**141243421** 同球层已填 **397/1016** 壳格，结构和球面几何仍未完成。下一步完成风电批次，复查网 4、源端实际派单、红矩阵产出，并对配送距离和物流替代做原生验证。
+
+  **Four wind turbines were crafted and saved, and the sole caller is building them on observed dry ground.** The temporary generator's manual fuel expired; the direct oil sorter was refused before acceptance. Ten samples show hydrogen rising from 52 to 62 with all four source couriers idle and no confirmed delivery to the red-matrix depot. The endpoints are 107.6 degrees apart, but the cause is not yet established. The same sphere layer has 397 of 1,016 cells delivered. Confirm the grid, actual dispatch and red-matrix output before counting this as a working automated route.
+
+## 已恢复，炼化套件制造中 / Resumed and making the refinery kit
+
+- **2026-12-04，富油炼厂氢配送设备已付料安装。** 富井 **9457** 的原油入口及氢、精炼油独立出口已正常施工并实产，工位保存 **141228619**。源配送器 **9464** 已配置氢供应，**4** 架配送机实装，红矩阵原仓 **781／9243** 保留氢需求，普通保存 **141240103**。首切源仓 **51 氢**、四机空闲，源配送器所在网 **4** 的设备服务率约 **42%**。执行器已在附近受理热电施工，计划以现货高能石墨点火、由精炼油仓持续供燃。成功信号是电网服务恢复、运输机实际载氢、**781** 入货及红矩阵产出。
+- 上次原调用端达到 stderr 读量上限后，已通过原动作回执核实 **141185129** 实制 **12 个电浆激发器**并包含在主档。新调用端按配置捕获 stderr；实际请求和旧原动作一并结转。 [实物与工业进度](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
+
+  **The refinery's hydrogen supplier and four couriers were installed and saved.** The source depot held 51 hydrogen in the first cut. The supplier's network service was about 42%, and a paid thermal generator is under construction. Actual dispatch, delivery to the existing red-matrix plant and power recovery remain the next evidence.
+
 ## 从这里续跑 / Resume here
 
 - **Caph 实收 3 根自动运达的氘棒，母星正做富井炼化套件。** **141180099** Caph **2** 实物 **3／远程单 0**，母星同一船空载返航。供铁 **28→723** 已有实到，原富井出口分拣 **7234** 升为高速并保货。沿已实走干路守恒取 **32 石材／20 钢／72 石矿**，普通保存 **141179769**。现成玻璃的直接线路未通过干地复核，唯一 **r7-live47** 已开始正常用该批石矿制玻璃，再做两台炼厂、一台热电和独立出料仓。富井地形已实读 **169** 点，**105** 干地；套件普通保存后沿已实走路线返回。成功信号是富井附近的原生付料、实际供电与原油进厂、氢和精炼油各有实物输出。 [实物与工业进度](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
@@ -8,7 +86,7 @@
 
   **扩产更换为紧凑独立布局。** 补铁后三窗实产 **11 电机／1 涡轮**，旧涡轮支路线圈仍不足。签名 **39 对象** 原布局在 **24** 个原生候选和朝向均报告相同的 **3** 个 `ErrorInserterData` 与内部碰撞。保留原件，后续用更紧凑的实际生产布局和独立输入、输出，复用已经有效的铁和线圈配送。 [模板及原生工时](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
-  **扩产改按当地可燃冰和实交付排序。** 续行后同一层观测 **11 张在轨，壳格仍 245**。Caph 主网用电满足率约 **90%**，原聚变站 **20** 空燃料。两页同快照读齐 **127** 个可燃冰矿脉、约 **996 万**常规储量。近原帆仓的 **29** 组有 **22** 条，原 **18** 矿已覆盖 **5** 条并实存 **50 可燃冰**。原化工 **21** 卡在氢输出，成品仓 **23** 实有 **1115 石墨烯／280 氢**。优先用当地资源建立标准化联产和独立出料，同时打通氘棒、发射侧供电与结构交付。 [原料和原生 Foundry 对账](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
+  **整球仍待结构和覆盖。** 最新冷读同一层 **154/930 结构、377/1016 壳格**，另 **14 张帆在轨**，几何仍开放。Caph 主网此前满足率约 **90%**，原聚变站 **20** 空燃料。两页同快照读齐 **127** 个可燃冰矿脉、约 **996 万**常规储量。近原帆仓的 **29** 组有 **22** 条，原 **18** 矿已覆盖 **5** 条并实存 **50 可燃冰**。原化工 **21** 卡在氢输出，成品仓 **23** 曾实有 **1115 石墨烯／280 氢**。优先用当地资源建立标准化联产和独立出料，同时打通氘棒、发射侧供电与结构交付。 [原料和原生 Foundry 对账](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
   **同档物品用途复核到 106/138。** 正常造船实耗加力推进器已有原记录和当前持久日志相互核对。分流器原生承托的小仓用于实际铁块存取，分析基站的普通仓储功能也已有实物守恒回执。 [逐 ID 台账](../scenarios/v0.7-release-candidate/item-ledger.md)
 
