@@ -34,6 +34,7 @@
 - [ ] 读图、选址、供电评估、产线规划和施工记录均支持 150 对象，并以存档批量建造科技约束整图；默认整图单批，第 32 件验证后继续第 33 件。支持指定较小批量、暂停、取消后续施工、逐件扣料和按原记录续建。
 - [x] 用 `5aa7ab95` 手动候选归档在成熟档实测含设备、带、分拣器的 150 对象生产蓝图；记录选址帧耗，中途普通保存和冷恢复，按原记录续至 **150/150**；证明每件仅建一次、扣料和连接正确，并接通图外供电、物料及输出，观察首批成品抵达输出端。此前 150 段传送带离线记账不满足此项。 [准确手动包实机证据](recovery-2026-12-01.md#150-对象手动包验收完工及出料)。
 - [x] 准确候选手动归档 `dcf88c71` 在同档完成 **150/150** 实机、原记录冷续、**155** 双向内部连接、逐件扣料与图外石矿和首批玻璃出料。正常保存 **140383283**。 [准确归档实机验收](recovery-2026-12-01.md#准确候选整图完工--exact-candidate-factory-completion)
+- [ ] 在拟晋升的最终 1.0.0 工件下，结合成熟档实际扩产，完成同样的 150 对象生产蓝图验收，并记录准确工件、选址帧耗、中途冷续及首批图外出料。 / Run the full 150-object production acceptance on the final proposed 1.0.0 artifact as part of useful expansion in the mature save.
 - [ ] 在该第二独立档形成一条一致证据链，验证安装、升级、保存恢复、多次正常退出、一次可控异常退出、长期离线恢复、多日运行和性能回归；保护成熟档最新进度。
 
 ## 发行工程 / Release engineering
@@ -50,7 +51,7 @@ Exact clean development archives were built and rehashed. The archive comparison
 
 归档接口核对器直接校验两份 ZIP 的 SHA-256、提取并核对清单中的 MCP 文件、启动隔离 MCP 后读取完整接口，并输出带来源戳和文件哈希的比较报告。`ef782dd5` 的 0.7.0 原归档与其本地 1.0.0 版本试片实读 **76 工具、1 资源、360 个公共契约类型**，比较零差异。错哈希输入在启动 MCP 前拒绝。报告为本地试片保留 `sourceDirty=true`，最终验收仍用实际合格归档，另行核对存档和行为。 [归档核对器](scripts/verify_manual_archive_interface.py)
 
-执行同批合格工件的晋升核对时，使用 `--require-clean-promotion`。两个归档必须来自 clean 源码。若提交不同，核对器在启动两端 MCP 前要求候选是基线的后代，且只修改 `SpherewrightProduct.CurrentVersion` 常量。后续仍实读两套归档的 MCP、协议握手和公共契约比较。/ For a version-only promotion of a qualified cohort, use `--require-clean-promotion`. Both archives must bind clean source. If their commits differ, the check requires a descendant commit with only the exact `SpherewrightProduct.CurrentVersion` constant changed before either MCP starts. The live archived MCP, handshake and public Contracts comparison still runs. [归档核对器 / Archive comparator](scripts/verify_manual_archive_interface.py)
+执行同批合格工件的晋升核对时，使用 `--require-clean-promotion`。两个归档必须来自 clean 源码。若提交不同，核对器在启动两端 MCP 前核实候选是基线的后代，并逐字核对 `SpherewrightProduct.CurrentVersion` 的版本替换。允许同步替换 `Directory.Build.props` 的准确版本前缀以及新增该版本的 Thunderstore 更新日志。随后实读两份归档的 MCP、协议握手和公共契约并比较。 / Use `--require-clean-promotion` for the clean qualified archives. When the commits differ, the comparator verifies ancestry and the exact product-version constant change before starting either MCP. The permitted packaging metadata are the matching `Directory.Build.props` version prefix and the new Thunderstore changelog for that version. It then compares the archived MCP surface, handshake and public Contracts. [归档核对器 / Archive comparator](scripts/verify_manual_archive_interface.py)
 
 两份 clean 0.7.0 开发归档 `e75fe1d1` 和 `62e720f9` 的隔离实读仍各有 **76 工具、1 资源**。比较器抓到仓间配送及补机带来的 **9** 项差异，其中公共契约类型数 **364→366**，涉及配置、转运、代理操作手册及配送器契约。比较报告 SHA-256 `C81D0F8D00BF3FF23C46D1914782F328C83BFF9E27DD6465A02D0617644A5D03`。严格晋升命令对两份 0.7.0 归档保留版本拒绝。/ The two clean 0.7.0 development archives expose 76 tools and one resource each. The projection reports nine courier-related differences, including an increase from 364 to 366 public contract types. The strict promotion command rejects a pair of 0.7.0 archives on its version check.
 
