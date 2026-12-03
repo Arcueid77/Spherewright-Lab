@@ -85,3 +85,17 @@ The exact Native silo/ejector path received 900 sails and resumed firing. The la
 主档和 LastExit 同为 **141150786**，完整保护集 **4516** 项，清单 SHA-256 `EB069EBF74BAC869B37CE3F3E5A43F1A2C5F42F3449D85014B50D95E454775FE`。新鲜方案严格绑定该主档、原 **79200** tick 上限及同一 Caph 目的地，追加 **0** tick，续行截止 **2026-12-03 18:55:16 UTC+08**。同一进程确实读回 **402**，**141150836** 实读健康可写，首个续行样本 **141150838** 实有 **0.697 GJ**。保留此前写者及 **262** 次独立只读调用，继续随实读电量和原生报价执行，实到母星与科研到账待观察。准确方案及原读档成功回执 SHA-256 分别为 `4F09967985CF2C83E5313CCAB4432C4DDD8A9155F11CA6CE5524B54BE72D1308`、`F5B9D4D7C46B941EAD09A6322208C8AA2699FE281972E7E9B1CCD40DAC437E2B`。
 
 Both save roles and the 4,516-file protection manifest cover **141150786**. The fresh same-process resume admitted Caph with the original **79200** tick cap and zero additional ticks. Its first post-load charge sample showed **0.697 GJ**. A funded return quote, Home arrival and a measured research upload are still pending.
+
+### 可燃冰与发射侧的下一块产能 / Fire ice and launch-side capacity
+
+- **141151745–141151765**，Caph 星际站 **2** 无动力接入、无飞船及翘曲燃料。其五槽为分形硅石、处理器、氘棒、光子合并器和量子芯片。母星 **1657、7536** 两站五槽也均已分配，后者有 **1 艘空闲船、48 翘曲器**，仅有零星氘棒与合并器，保留原矿物和货运。帆仓 **45** 实存 **866 帆**，同层实读 **11 张在轨、0 在途**，壳格仍 **245**。Caph 网 **2** 容量 **77000 J/t**、实需 **85773 J/t**，满足率约 **0.898**。随后原聚变机 **20** 实读零燃料和零余热，额度 **250000 J/t**。条件合适时用正常氘棒起发电并观察实际服务率，扩建留出持续发射和化工余量。现有接收站的发电输出留给该网络；光子模式需先解锁并布置替代供电或第二接收站。
+- **141152877** 的两页同快照核对 **127** 条真实可燃冰矿脉、**9956239** 件储量，属于 **6** 组。近帆仓的 **29** 组有 **22** 条、**1714385** 件，最近约 **19.43 m**。原矿机 **18** 已覆盖其中 **5** 条并实存 **50** 件可燃冰；原化工 **21** 原生配方 **32** 的样本实有输入 **4**、氢输出 **20**、石墨烯输出 **2**，机器未运行。原仓 **23** 同段实读 **1115 石墨烯／280 氢**。氢离开化工机的分拣器 **303** 持实物，并未观察到持续流出。先用现有库存，并用标准复制模块规划两种成品的独立出口，避免产能再次受副产物回堵。
+- 原生 Foundry 对 **180 石墨烯／游戏分** 给出 **3 化工厂、2.16 MW、180 可燃冰／分**，额定副产 **90 氢／分**。该规模可与母星近两窗的 **84 氢／游戏分净缺口**比较，船站、产能和实际到料须分别验证。Caph 每游戏分 **15 火箭**的两装配机额定需要 **30 芯片、30 组件、60 氘棒**和 **0.54 MW**，本地 **47** 已有芯片及组件但仍缺氘棒。优先建设真正补给和结构交付，再把已验证布局复制放大。后续新跨星报价以实际两段飞行、充电、施工及原返航储备核定明确墙钟安排。
+
+The current sail parcel is feeding the existing ejector. The layer still had 245 physical cells in the post-resume cut despite 11 sails in orbit. Caph has a nearby, already mined fire-ice field, an idle chemical plant with a backed-up hydrogen by-product, and a dry fusion generator. Local co-production offers an expansion that supplies both graphene and hydrogen. The rated three-plant module, protected shipping slots, launch power and useful structure delivery will be measured separately.
+
+可燃冰分页原件 SHA-256 为 `7B311B13F5A33B8421EFEF179ACF29AA5D111691F9A22573216F3B4674C78252` 和 `F7D4EB9BD5880785F21806074ED2BF07EBA549D039F1721587965DD2AC8DE257`。联产及火箭额定计划原件分别为 `D0E146089BAE8CD89C1549448CD842CCB73E3B1DA47B062FE898277D44A1EE7A` 和 `D42F2FD116C85A224F91880FA0AC600E67F23C6A6D25978C46B3C709CF065163`。
+
+[原生统计脚本](scripts/summarize_native_production.py)接受已保存的公开统计切面，可按行星和物品筛选。以同一会话内互不重叠的原生 tick 窗计算净产耗，恢复前后各有独立统计。实测游戏推进速度可换算为对应条件下的每现实小时净产耗。将轨道、结构及壳格各自的实交付与该净产耗对照。
+
+在 Caph 补能期间，取母星 **141151838–141152437、141152678–141153277、141153518–141154117** 三个互不重叠的原生窗。累计煤 **187 产／178 耗**、铜 **45／15**、氢 **16／25**，涡轮、量子芯片、帆、火箭及绿矩阵产量均为 **0**。这个切面时科研队列保持暂挂。引力矩阵和氘棒需要持续产业供给，单次共享仓补料的实作没有覆盖这一段。Caph 层至 **141154533** 仍 **154** 结构点、**245** 壳格、**11** 在轨，排在更多帆供料前的工作是让制造与发射能力持续有效。
