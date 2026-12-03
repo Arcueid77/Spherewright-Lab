@@ -2,11 +2,13 @@
 
 ## 从这里续跑 / Resume here
 
-- **Caph 已从最新普通主档无损续行，并自然补能。** 同一原层在 **141149349** 实读 **7 张已入轨、2 张在途**。**900 张帆** 已实际投入原 **45→132→73→64** 帆路。原生时间储备触发暂停于 **141150786**，经过公开保全回菜单，主档和 LastExit 同 tick 切面与 **4516 项**完整保护集已核实。唯一 **r7-live47** 同进程从主档读回，**141150836** 实读可写。原生获准续行至 **2026-12-03 18:55:16 UTC+08**，保留同一旅途、原 **79200** tick 上限与 **54000** 返航 tick 储备。实储自回菜单前 **0.690 GJ** 恢复增长，达到 **1.28 GJ** 后新鲜返航报价。成功信号为原生抵达 **104** 并普通保存、复开队首 **4103** 并见实际上传。 [实物交付与保全证据](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
+- **Caph 同一原旅途返航已进入曲速。** **900 张帆** 已实交，续行后同层读到 **11 张在轨**。主档与 LastExit **141150786** 同 tick，**4516 项**保护集已核。唯一 **r7-live47** 同进程无损读回后自然充电至 **1.285 GJ**。**141155745** 原生返航报价无阻塞，原总余 **60334** tick，需 **2** 翘曲器而实有 **15**，储能 **55.50 GJ**、需 **5.30 GJ**。**141158771** 实读原动作曲速巡航、本段耗 **1** 个翘曲器。抵达 **104** 后执行器会普通保存、复开 **4103** 并观测真实上传。独立只读继续看原层交付。 [实物交付与保全证据](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
-  **The 900-sail parcel reached the Caph feeder, and seven sails reached orbit.** Both save files cover the exact pause tick **141150786**, protected by a verified 4,516-file backup. The same process opened that primary and admitted the exact Caph world under a fresh finite continuation of the original journey. The next milestones are a fresh funded return, an ordinary Home save and a measured upload from the restored research queue.
+  **The original return leg is in Native warp cruise.** Both save files cover **141150786** under the verified 4,516-file protection set. The same process resumed from that primary and recharged normally. The next proof is a normal Home save and a measured upload from the preserved research queue.
 
   **扩产改按当地可燃冰和实交付排序。** 续行后同一层观测 **11 张在轨，壳格仍 245**。Caph 主网用电满足率约 **90%**，原聚变站 **20** 空燃料。两页同快照读齐 **127** 个可燃冰矿脉、约 **996 万**常规储量。近原帆仓的 **29** 组有 **22** 条，原 **18** 矿已覆盖 **5** 条并实存 **50 可燃冰**。原化工 **21** 卡在氢输出，成品仓 **23** 实有 **1115 石墨烯／280 氢**。优先用当地资源建立标准化联产和独立出料，同时打通氘棒、发射侧供电与结构交付。 [原料和原生 Foundry 对账](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
+
+  **同档物品用途复核到 105/138。** 正常造船实耗加力推进器已有原记录和当前持久日志相互核对。分流器原生承托的小仓在普通取料、归还中实际使用。 [逐 ID 台账](../scenarios/v0.7-release-candidate/item-ledger.md)
 
 - **煤场并网恢复满功率，自动铜厂已产板，转向电机和涡轮。** 唯一 `r7-live45` 实建无线塔 **9449、9450**，两侧原发电源、矿机 **9429/8269**、站 **8283** 和配送器 **9439/9440** 共网 **5**、服务率 **1**，普通保存 **141128677**。铜 **9448** 的六机 **12 矿／机**实载后，主仓 **9441** 样本 **46 矿→58 矿／4 板→46 矿／10 板**，两台铜炉 **9442/9443** 同切实际工作并各有 **5 板**。范围内实际物品证据 **103/138**。现有电机 **724** 缺磁线圈，涡轮 **814** 有线圈但缺电机，原 **727→814** 筛电机实物通道保留。唯一写者在一批领料与制配套，计划让 **727** 共享收线圈并给两台设备筛入。成功信号是两者实际工作、**827** 实收涡轮，并跟踪煤网新负载与现有铜输出的连续趋势。 [实物和功率原件](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
