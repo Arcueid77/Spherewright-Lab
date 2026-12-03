@@ -2,9 +2,9 @@
 
 ## 从这里续跑 / Resume here
 
-- **Caph 原生航程已启，电机自动入料在母星继续。** 唯一 `r7-live46` 同一进程接回，**727** 实收 **70 线圈**。原电机正常工作，最新窗口有 **3 电机、1 涡轮**，涡轮出货去向继续核对。**900 帆** 守恒从母星仓 **8947** 转至背包，主档普通保存 **141136089**。原生预算实核 **16** 可用翘曲器、需 **3**，原生储能 **57.07 GJ**、所需约 **8.99 GJ**。预检要求机甲研究静止。正常暂挂但保留队列 **[4103,1505,1523]**、**4103 69006**、**1505 70560**，机甲缓冲保留。出航原动作当前离地净空，目的 **402**。接续脚本等真正到达后只读 **45、132、73、64、103、128**，在可接近且火箭货路为空时按原生帆路供料。以实到 Caph、实际出仓弹射、轨道和后续壳格作为分别的信号。按原旅途返回母星后恢复保留的科研队列。 [实物与航程](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
+- **Caph 已从最新普通主档无损续行，并自然补能。** 同一原层在 **141149349** 实读 **7 张已入轨、2 张在途**。**900 张帆** 已实际投入原 **45→132→73→64** 帆路。原生时间储备触发暂停于 **141150786**，经过公开保全回菜单，主档和 LastExit 同 tick 切面与 **4516 项**完整保护集已核实。唯一 **r7-live47** 同进程从主档读回，**141150836** 实读可写。原生获准续行至 **2026-12-03 18:55:16 UTC+08**，保留同一旅途、原 **79200** tick 上限与 **54000** 返航 tick 储备。实储自回菜单前 **0.690 GJ** 恢复增长，达到 **1.28 GJ** 后新鲜返航报价。成功信号为原生抵达 **104** 并普通保存、复开队首 **4103** 并见实际上传。 [实物交付与保全证据](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
-  **Native Caph departure is active with a conserved sail parcel.** Factory production remains in service at Home. The exact research queue and buffers are held during the authorized flight. The next field cut will bind the existing Caph launch line and distinguish arrival, firing, orbit insertion and layer delivery.
+  **The 900-sail parcel reached the Caph feeder, and seven sails reached orbit.** Both save files cover the exact pause tick **141150786**, protected by a verified 4,516-file backup. The same process opened that primary and admitted the exact Caph world under a fresh finite continuation of the original journey. The next milestones are a fresh funded return, an ordinary Home save and a measured upload from the restored research queue.
 
 - **煤场并网恢复满功率，自动铜厂已产板，转向电机和涡轮。** 唯一 `r7-live45` 实建无线塔 **9449、9450**，两侧原发电源、矿机 **9429/8269**、站 **8283** 和配送器 **9439/9440** 共网 **5**、服务率 **1**，普通保存 **141128677**。铜 **9448** 的六机 **12 矿／机**实载后，主仓 **9441** 样本 **46 矿→58 矿／4 板→46 矿／10 板**，两台铜炉 **9442/9443** 同切实际工作并各有 **5 板**。范围内实际物品证据 **103/138**。现有电机 **724** 缺磁线圈，涡轮 **814** 有线圈但缺电机，原 **727→814** 筛电机实物通道保留。唯一写者在一批领料与制配套，计划让 **727** 共享收线圈并给两台设备筛入。成功信号是两者实际工作、**827** 实收涡轮，并跟踪煤网新负载与现有铜输出的连续趋势。 [实物和功率原件](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 

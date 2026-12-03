@@ -71,3 +71,17 @@ Request dispatch and response timestamps for `r7-live39` show **1774** requests 
 同进程接续的电机输入 **9451** 实建并筛 **1202**。原 **727→814** 直筛线圈的准备在 Native 角度检查拒绝。现有 **725→818→826→814** 线圈路径保留，加 **10 磁铁** 供这条线试产。**141134527** 自动线圈已给 **727** 实供 **70**，**724** 正常工作，末窗 **3 电机、1 涡轮**。旧布局的 Native 导出明确拒绝已装配送器的仓 **727**，错误字段 **storage_stacking**。继续用新的独立布局复用电机／涡轮配方及明确的图外接口。
 
 Caph 单次启动料已在 **141136089** 正常保存。原生守恒取 **900 帆**，母星 **8947 1650→750**、机甲 **1→901**。同请求连续取机甲、目录和航线后原生预算通过，留 **54000** 返航 tick，当前可用翘曲器 **16**、需求 **3**。机甲科研缓冲含 **98 蓝、458 黄、167 紫** 的完整等价点数，背包无这批科研用品。原生飞行准入的暂挂方式已保留 **[4103,1505,1523]** 和已上传量。原出航进入实机离地净空。后续按实物到仓、发射、入轨及壳格回读记录推进。
+
+## Caph 批量帆首次到货与返航保全 / Bulk sail delivery and saved return boundary
+
+同一旅途正常落地 **402** 后，实查原火箭取料路径为空，仓 **45** 的分拣器 **132** 由 **1503** 改筛 **1501**；原线 **45→132→73→64** 正常接收 **900 张帆**，普通保存 **141146997**。续走到无线塔 **312** 补能点并保存 **141147791**。随后原弹射器启动，在 **141149349** 观察到 **7 张已入轨、2 张在途**，同一层 **245** 壳格。当时机甲实储 **0.515 GJ**。
+
+原始返航窗口保留至 **2026-12-03 18:35:58 UTC+08**。原生空闲保护要求至少保留 **54000/60 秒**，实机在 **141150786** 因即将不足而 Native Pause，机甲实储 **0.690 GJ**。原出航仍有成功回执。通过公开保全操作在同一游戏进程完成 **141150786** 的普通保存和回菜单，保留上次保存后 **2995** tick。该时窗以实测充能约 **0.88 MJ／现实秒**、原生返航最低 **1.28 GJ** 和此前实际往返耗时核定续行 **1800 秒**、追加 **0** 游戏 tick，沿用原截止、储备和累计实耗原件。先保护当前双份档案，再按公开准备返回的准确来源、预算和摘要执行。
+
+The exact Native silo/ejector path received 900 sails and resumed firing. The layer read at **141149349** showed seven sails in orbit and two in flight; physical shell delivery remained at 245 cells in that sample. The original wall reserve stopped the game in Native Pause at **141150786** with **0.690 GJ** core energy. The public preservation action completed one ordinary Save and returned to the idle menu in the same process. The proposed 1,800-second continuation retains the original journey and its reserves with zero additional game ticks.
+
+原层观测、机甲充燃、同进程普通保存回菜单的 SHA-256 依次为 `8F38930D6B64F3B4D250C9DA0212AC6A630BB3B26013620AD590467603E90AB2`、`0C9961E28A75B20BDD592A04401E3C9AA722586802B91826EFADF2E5EE101A8A`、`96D4C67B7FB7BABE2F063D4921D0D4CBDD2A940837A838EFF739DEE26155D900`。
+
+主档和 LastExit 同为 **141150786**，完整保护集 **4516** 项，清单 SHA-256 `EB069EBF74BAC869B37CE3F3E5A43F1A2C5F42F3449D85014B50D95E454775FE`。新鲜方案严格绑定该主档、原 **79200** tick 上限及同一 Caph 目的地，追加 **0** tick，续行截止 **2026-12-03 18:55:16 UTC+08**。同一进程确实读回 **402**，**141150836** 实读健康可写，首个续行样本 **141150838** 实有 **0.697 GJ**。保留此前写者及 **262** 次独立只读调用，继续随实读电量和原生报价执行，实到母星与科研到账待观察。准确方案及原读档成功回执 SHA-256 分别为 `4F09967985CF2C83E5313CCAB4432C4DDD8A9155F11CA6CE5524B54BE72D1308`、`F5B9D4D7C46B941EAD09A6322208C8AA2699FE281972E7E9B1CCD40DAC437E2B`。
+
+Both save roles and the 4,516-file protection manifest cover **141150786**. The fresh same-process resume admitted Caph with the original **79200** tick cap and zero additional ticks. Its first post-load charge sample showed **0.697 GJ**. A funded return quote, Home arrival and a measured research upload are still pending.
