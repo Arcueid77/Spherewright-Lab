@@ -8,6 +8,7 @@ from evidence import need,read,sha,json_value,verified_additional_readonly_rpc_c
 from mcp_client import Client
 from saved_space import exact_last_exit_echo,paused_space_source,exact_ui_supply,saved_identity_token
 from contracts import quarantined_navigation_original_accounted,fully_observed_dry_surface,observed_short_crossing_dry_landing
+from contracts import home_quarantine_saved_after_recovery
 from contracts import native_movement_order_released,remote_paused_saved_after_isolated_home,remote_roundtrip_paused_after_isolation,remote_unknown_menu_saved_after_isolated_home,surface_unknown_after_isolated_remote,surface_failed_resume_saved_after_isolation,home_saved_after_isolated_remote,home_saved_after_isolated_home
 from contracts import ordinary_owned_resume_echo,resume_admission_echo,validate_steps,validate_native_calls,strict_native_player_idle,native_warper_auto_supply_enabled,quarantined_paid_original_accounted,quarantined_harvest_no_effect_accounted,isolated_paid_belt_build_accounted,quarantined_local_move_saved_source,completed_saved_surface_move,isolated_surface_unknown_after_saved_home,isolated_saved_menu_unknown,remote_saved_after_isolated_home,remote_paid_saved_after_isolated_remote,remote_failed_resume_saved_after_paid,remote_healthy_saved_after_isolation,remote_paused_harvest_saved_after_isolation,remote_failed_same_tick_saved_after_isolation,remote_live_exit_after_isolation
 
@@ -269,9 +270,45 @@ class Live:
    if previous.get('homeAfterHomeIsolation'):
     c,backup=previous,older
     continue
+   if previous.get('pausedHomeQuarantineHandoff'):
+    self.assert_home_quarantine_preserved(previous,older)
+    return
    need(previous.get('homeAfterRemoteIsolation'),'previous_home_isolation_missing')
    self.assert_home_after_remote_isolated(previous,older)
    return
+
+ def assert_home_quarantine_preserved(self,c,backup):
+  """Keep the original unknown and adopt only the latest paired stopped saves."""
+  proof=c['pausedHomeQuarantineHandoff']
+  def frozen(key):
+   ref=proof[key]
+   need(sha(ref['path'])==ref['sha256'],'paused_home_quarantine_evidence_changed:'+key)
+   return read(ref['path'])
+  previous=frozen('previousConfig')
+  need(all(Path(previous['savePaths'][role]).resolve()==Path(c['savePaths'][role]).resolve()
+           for role in ('primary','lastExit')),'paused_home_save_identity_changed')
+  need(sha(previous['backupManifest'])==previous['backupManifestSha256'],'prior_home_manifest_changed')
+  older=read(previous['backupManifest'])
+  need(older.get('complete') is True and older.get('verified') is True,'prior_home_manifest_unproved')
+  if previous.get('homeAfterHomeIsolation'):
+   self.assert_home_after_home_isolated(previous,older)
+  elif previous.get('pausedHomeQuarantineHandoff'):
+   self.assert_home_quarantine_preserved(previous,older)
+  else:
+   need(previous.get('homeAfterRemoteIsolation'),'prior_home_isolation_missing')
+   self.assert_home_after_remote_isolated(previous,older)
+  loaded,unknown=frozen('loadedSession'),frozen('originalUnknown')
+  need(loaded.get('saveName')==Path(c['savePaths']['primary']).stem,'paused_home_loaded_identity_changed')
+  from preserve_quarantined import closed_caller_for_preservation
+  origin=Path(proof['originalUnknown']['path']).parent
+  old=closed_caller_for_preservation(origin,unknown['actionId'])
+  closed=frozen('preservationCallerClose')
+  need(closed.get('normalEof') is True and closed.get('processExitCode')==0 and closed.get('readerThreadsStopped') is True
+       and closed.get('priorRpcCount')==actual_prior_rpc_count(origin,old)
+       and type(closed.get('requestCount')) is int and closed['requestCount']>0
+       and c['priorRpcCount']>=closed['priorRpcCount']+closed['requestCount'],'paused_home_rpc_carry_unproved')
+  need(home_quarantine_saved_after_recovery(c,previous,loaded,unknown,frozen('pausedCut'),
+       frozen('menuSave'),frozen('normalClose'),backup),'paused_home_quarantine_preservation_unproved')
 
  def assert_surface_previous_remote_isolated(self,c):
   link=c.get('surfacePreviousRemoteIsolation') or {}
@@ -608,6 +645,8 @@ class Live:
    self.assert_home_after_remote_isolated(c,m);home_isolated=True
   if c.get('homeAfterHomeIsolation'):
    self.assert_home_after_home_isolated(c,m);home_isolated=True
+  if c.get('pausedHomeQuarantineHandoff'):
+   self.assert_home_quarantine_preserved(c,m);home_isolated=True
   if c.get('remoteSavedUnknownIsolation'):
    self.assert_remote_unknowns_isolated(c,m);home_isolated=True
   if c.get('remoteRoundtripPausedIsolation'):

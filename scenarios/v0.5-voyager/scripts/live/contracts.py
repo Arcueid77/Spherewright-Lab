@@ -362,6 +362,11 @@ def ordinary_owned_resume_echo(config,plan):
             and plan.get('exactEmbeddedIdentityVerified') is True and plan.get('recoveryEvidenceVersion')==1)
     if config.get('quarantinedDefaultLastExit') is True:
         minimum=plan.get('minimumGameTick')
+        if config.get('pausedHomeQuarantineHandoff'):
+            return (config.get('sourceRole') == 'lastExit'
+                and type(minimum) is int and config['originalQuarantineMinimumTick'] <= minimum <= config['sourceTick']
+                and plan.get('candidateGameTick') is None and plan.get('exactEmbeddedIdentityVerified') is False
+                and plan.get('recoveryEvidenceVersion') == 0)
         return (config.get('sourceRole')=='lastExit'
             and bool(config.get('isolatedPaidBeltBuilds') or config.get('quarantinedNavigationOriginals'))
             and type(minimum)is int and config['sourcePrimaryGameTick']<config['originalQuarantineMinimumTick']<=minimum<=config['sourceTick']
@@ -560,7 +565,9 @@ def home_saved_after_isolated_home(config, previous, loaded, menu_save, caller_c
            menu_save.get('completedAtGameTick'),tick)
     return (config.get('recoveryProfile')==previous.get('recoveryProfile')=='ordinary-owned-home'
         and config.get('recoveryMode')==previous.get('recoveryMode')=='default'
-        and config.get('sourceRole')==previous.get('sourceRole')=='primary'
+        and config.get('sourceRole')=='primary'
+        and (previous.get('sourceRole')=='primary' or previous.get('sourceRole')=='lastExit'
+             and previous.get('pausedHomeQuarantineHandoff'))
         and config.get('planetId')==previous.get('planetId')==loaded.get('localPlanetId')==menu_save.get('planetId')
         and config.get('originalActionsReconciled') is previous.get('originalActionsReconciled') is False
         and isinstance(old,(list,tuple)) and isinstance(current,(list,tuple)) and bool(old)
@@ -590,6 +597,49 @@ def home_saved_after_isolated_home(config, previous, loaded, menu_save, caller_c
         and closed.get('passed') is True and closed.get('gameStopped') is True
         and backup.get('complete') is True and backup.get('verified') is True
         and saved_home_source_covers(config,backup,saved))
+
+
+def home_quarantine_saved_after_recovery(config, previous, loaded, unknown, cut, menu_save, closed, backup):
+    """Bind a newly quarantined Home action to an exact Native-paused save."""
+    session = cut.get('session') or {}
+    player = cut.get('player') or {}
+    native = menu_save.get('mainMenuReturnReadback') or {}
+    action, session_id = unknown.get('actionId'), loaded.get('sessionId')
+    old = previous.get('originalUnknownActionsNeverReplayed') or ()
+    retained = config.get('originalUnknownActionsNeverReplayed') or ()
+    source, tick = previous.get('sourceTick'), config.get('sourceTick')
+    action_tick = unknown.get('completedAtGameTick')
+    native_files = backup.get('latest') or {}
+    old_flags = session.get('writeBlockers') or ()
+    times = (source, loaded.get('gameTick'), action_tick, tick)
+    return (config.get('recoveryProfile') == previous.get('recoveryProfile') == 'ordinary-owned-home'
+        and config.get('recoveryMode') == previous.get('recoveryMode') == 'default'
+        and config.get('sourceRole') == 'lastExit' and config.get('quarantinedDefaultLastExit') is True
+        and config.get('originalActionsReconciled') is previous.get('originalActionsReconciled') is False
+        and all(isinstance(value, str) and value for value in (*old, *retained, action, session_id))
+        and action not in old and len(set(retained)) == len(retained) == len(old) + 1
+        and set(retained) == {*old, action}
+        and all(type(value) is int for value in times) and 0 <= times[0] <= times[1] <= times[2] <= times[3]
+        and action_tick == config.get('originalQuarantineMinimumTick')
+        and config['planetId'] == previous['planetId'] == loaded.get('localPlanetId') == session.get('localPlanetId')
+        and config['expectedNativeVersion'] == previous['expectedNativeVersion'] == session.get('gameVersion')
+        and loaded.get('gameLoaded') is True and loaded.get('ownedBySpherewright') is True and loaded.get('writesAllowed') is True
+        and session.get('gameLoaded') is True and session.get('ownedBySpherewright') is True and session.get('writesAllowed') is False
+        and session.get('writeQuarantineActionId') == action and [entry.get('code') for entry in old_flags] == ['WRITE_SUBSYSTEM_QUARANTINED']
+        and all(value.get('sessionId') == session_id for value in (unknown, session, player, menu_save))
+        and unknown.get('terminal') is True and unknown.get('state') == 'outcome_unknown' and unknown.get('succeeded') is False
+        and session.get('gameTick') == player.get('capturedAtGameTick') == tick
+        and 'native_paused_not_execution_ready' in (player.get('nativeLocalControlEnergy') or {}).get('blockers', ())
+        and menu_save.get('actionId') not in retained and bool(menu_save.get('actionId'))
+        and menu_save.get('actionKind') == 'return-to-main-menu' and menu_save.get('terminal') is True
+        and menu_save.get('state') == 'completed' and menu_save.get('succeeded') is True
+        and all(native.get(k) is True for k in ('normalSaveConfirmed', 'completeSaveVerified', 'nativeEndRequested', 'mainMenuVerified'))
+        and native.get('savedGameTick') == menu_save.get('completedAtGameTick') == tick
+        and closed.get('passed') is True and closed.get('gameStopped') is True
+        and backup.get('complete') is True and backup.get('verified') is True
+        and all(native_files.get(key, {}).get('gameTick') == tick for key in ('primary', 'lastExit'))
+        and previous['spentGameTicks'] + tick - source == config['spentGameTicks']
+        and all(config[k] == previous[k] for k in ('returnReserveGameTicks', 'cleanupReserveGameTicks', 'nativeAssemblySha256')))
 
 
 def isolated_surface_unknown_after_saved_home(config, old_config, original, receipt, session, preservation,

@@ -5,11 +5,38 @@ import sys,unittest,tempfile,json,subprocess
 from types import SimpleNamespace
 sys.path.insert(0,str(Path(__file__).resolve().parent/'live'))
 from contracts import ordinary_owned_resume_echo,powered_consumers_share_network,paused_failed_cut,validate_steps,resume_admission_echo,validate_native_calls,strict_native_player_idle,fully_observed_dry_surface,observed_short_crossing_dry_landing,native_warper_auto_supply_enabled,observed_item_count
+from contracts import home_quarantine_saved_after_recovery
 from driver import Live,ToolRefused,AcceptedActionFailure,NativePreacceptanceRefusal
 from factory import Factory,resolve_refs,move_arguments_for_observed_mode,remaining_material_for_action
 from runtime import freeze,Runtime
 
 class LiveDriverTests(unittest.TestCase):
+ def test_home_quarantine_can_use_paired_current_saves_only_after_exact_native_pause(self):
+  old=dict(recoveryProfile='ordinary-owned-home',recoveryMode='default',sourceRole='primary',planetId=104,
+    expectedNativeVersion='test-native',sourceTick=100,spentGameTicks=400,originalActionsReconciled=False,
+    originalUnknownActionsNeverReplayed=['earlier'],returnReserveGameTicks=10,cleanupReserveGameTicks=5,
+    nativeAssemblySha256='native')
+  new=dict(old,sourceRole='lastExit',quarantinedDefaultLastExit=True,sourceTick=125,spentGameTicks=425,
+    originalQuarantineMinimumTick=110,originalUnknownActionsNeverReplayed=['earlier','quarantined'])
+  loaded=dict(sessionId='same-world',gameLoaded=True,ownedBySpherewright=True,writesAllowed=True,
+    gameTick=101,localPlanetId=104,gameVersion='test-native')
+  action=dict(sessionId='same-world',actionId='quarantined',terminal=True,state='outcome_unknown',
+    succeeded=False,completedAtGameTick=110)
+  cut=dict(session=dict(loaded,writesAllowed=False,gameTick=125,writeQuarantineActionId='quarantined',
+    writeBlockers=[dict(code='WRITE_SUBSYSTEM_QUARANTINED')]),player=dict(sessionId='same-world',
+    capturedAtGameTick=125,nativeLocalControlEnergy=dict(blockers=['native_paused_not_execution_ready'])))
+  menu=dict(sessionId='same-world',actionId='preserved-menu',actionKind='return-to-main-menu',terminal=True,
+    succeeded=True,state='completed',completedAtGameTick=125,mainMenuReturnReadback=dict(normalSaveConfirmed=True,
+    completeSaveVerified=True,nativeEndRequested=True,mainMenuVerified=True,savedGameTick=125))
+  stopped=dict(passed=True,gameStopped=True)
+  backup=dict(complete=True,verified=True,latest=dict(primary=dict(gameTick=125),lastExit=dict(gameTick=125)))
+  self.assertTrue(home_quarantine_saved_after_recovery(new,old,loaded,action,cut,menu,stopped,backup))
+  for no_proof in (dict(cut,player=dict(cut['player'],nativeLocalControlEnergy={})),
+       dict(cut,session=dict(cut['session'],writeQuarantineActionId='different'))):
+   self.assertFalse(home_quarantine_saved_after_recovery(new,old,loaded,action,no_proof,menu,stopped,backup))
+  older_last_exit=dict(backup,latest=dict(primary=dict(gameTick=125),lastExit=dict(gameTick=124)))
+  self.assertFalse(home_quarantine_saved_after_recovery(new,old,loaded,action,cut,menu,stopped,older_last_exit))
+
  def test_native_action_material_policy_retains_unresolved_reservations(self):
   old=dict(materialCeilings={'2107':29})
   self.assertEqual(1,remaining_material_for_action(old,{2107:28},{},2107,2))

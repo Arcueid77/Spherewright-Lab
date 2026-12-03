@@ -145,7 +145,16 @@ class Runtime:
             quarantined_exit=(role=='lastExit' and c['recoveryMode']=='default' and c.get('quarantinedDefaultLastExit') is True
                               and bool(c.get('isolatedPaidBeltBuilds') or c.get('quarantinedNavigationOriginals'))
                               and proofs['primary']['gameTick']<c['originalQuarantineMinimumTick']<=c['sourceTick'])
-            need((role=='primary' and c['recoveryMode'] in ('default','reauthorize_expired_primary')) or quarantined_exit or (role=='lastExit' and c['recoveryMode']=='verified_newer_lastexit'
+            paused_home_exit = (role == 'lastExit' and c['recoveryMode'] == 'default' and c.get('quarantinedDefaultLastExit') is True
+                and bool(c.get('pausedHomeQuarantineHandoff')) and proofs['primary']['gameTick'] == c['sourceTick'])
+            if paused_home_exit:
+                paths = self.native_paths()
+                primary = native_file_proof(paths['primary'], paths['primary'].stem, include_world_identity=True)
+                last_exit = native_file_proof(paths['lastExit'], paths['primary'].stem, include_world_identity=True)
+                need(primary['nativeWorldIdentitySha256'] == last_exit['nativeWorldIdentitySha256']
+                     and all(value['sha256'] == proofs[key]['sha256'] for key, value in (('primary', primary), ('lastExit', last_exit))),
+                     'same_paused_home_world_identity_unproved')
+            need((role=='primary' and c['recoveryMode'] in ('default','reauthorize_expired_primary')) or quarantined_exit or paused_home_exit or (role=='lastExit' and c['recoveryMode']=='verified_newer_lastexit'
                  and proofs['primary']['gameTick']<c['sourceTick']),'ordinary_home_source_mode_mismatch')
         return m
 
