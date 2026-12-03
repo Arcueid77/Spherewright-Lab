@@ -18,7 +18,7 @@
     "thunderstore": null
   },
   "installed": {
-    "sourceSha": "dcf88c71689b5a663a98bf8045201fde68026268",
+    "sourceSha": "57b7f5ed46a32096c88107b81fec7a59fb6b094b",
     "productVersion": "0.7.0",
     "releaseTag": null,
     "native": {
@@ -26,16 +26,14 @@
       "assemblySha256": "EF314425DADE51F529F184F07BE136CD3C2660A6A81515603C7226FBE7AB1D8C"
     },
     "packages": {
-      "manual": {
-        "file": "Spherewright-0.7.0-win-x64.zip",
-        "sha256": "1E8B1BF6149CF69F3FA3E5C6C3B6754D917FB96DF85AC518737B2C6E55061605",
-        "size": 37847085
-      },
-      "thunderstore": {
-        "file": "Spherewright-0.7.0-thunderstore.zip",
-        "sha256": "108E43C1ED408E1EEC3AF39A7522E374AEB3BA77C4C63F69077EF4E0A7CE6F5C",
-        "size": 33552660
-      }
+      "manual": null,
+      "thunderstore": null
+    },
+    "developmentArtifact": {
+      "kind": "plugin_mcp_directory",
+      "manifestSha256": "F25CFDFA36BB9334FD90C6D2188570CD02A405D98AA11C33E1635F3EF61D4C2B",
+      "pluginFiles": 5,
+      "mcpFiles": 224
     },
     "evidence": "scenarios/v0.7-release-candidate/recovery-2026-12-01.md",
     "verification": "disk_verified",
