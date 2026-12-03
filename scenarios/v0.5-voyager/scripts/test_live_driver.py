@@ -6,10 +6,20 @@ from types import SimpleNamespace
 sys.path.insert(0,str(Path(__file__).resolve().parent/'live'))
 from contracts import ordinary_owned_resume_echo,powered_consumers_share_network,paused_failed_cut,validate_steps,resume_admission_echo,validate_native_calls,strict_native_player_idle,fully_observed_dry_surface,observed_short_crossing_dry_landing,native_warper_auto_supply_enabled,observed_item_count
 from driver import Live,ToolRefused,AcceptedActionFailure,NativePreacceptanceRefusal
-from factory import Factory,resolve_refs,move_arguments_for_observed_mode
+from factory import Factory,resolve_refs,move_arguments_for_observed_mode,remaining_material_for_action
 from runtime import freeze,Runtime
 
 class LiveDriverTests(unittest.TestCase):
+ def test_native_action_material_policy_retains_unresolved_reservations(self):
+  old=dict(materialCeilings={'2107':29})
+  self.assertEqual(1,remaining_material_for_action(old,{2107:28},{},2107,2))
+  granted=dict(old,constructionMaterialPolicy='native_action_budget')
+  self.assertEqual(2,remaining_material_for_action(granted,{2107:28},{},2107,2))
+  with self.assertRaisesRegex(RuntimeError,'unsettled_material_reservation'):
+   remaining_material_for_action(granted,{2107:28},{'unknown':dict(itemId=2011,count=1)},2107,2)
+  with self.assertRaisesRegex(RuntimeError,'unknown_material_policy'):
+   remaining_material_for_action(dict(old,constructionMaterialPolicy='other'),{}, {},2107,1)
+
  def test_cleanly_closed_caller_preserves_only_its_exact_quarantined_unknown(self):
   from preserve_quarantined import closed_caller_for_preservation
   with tempfile.TemporaryDirectory() as folder:

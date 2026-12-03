@@ -11,6 +11,21 @@ from dyson_observers import observe_receiver_power
 def distance(a,b): return math.dist([a[k] for k in 'xyz'],[b[k] for k in 'xyz'])
 def count(player,item): return sum(r['count'] for r in player['inventory'] if r['itemId']==item)
 
+def remaining_material_for_action(config, used, holds, item, action_maximum):
+ """Default historical ceilings, or an explicit Native-plan-scoped 0.7 grant.
+
+ The latter does not manufacture inventory or relax the exact per-action
+ Native budget. An unresolved original reservation blocks any new spend.
+ """
+ policy=config.get('constructionMaterialPolicy','cumulative_ceiling')
+ need(policy in ('cumulative_ceiling','native_action_budget'),'unknown_material_policy')
+ need(type(action_maximum)is int and action_maximum>0,'positive_action_material_maximum_required')
+ if policy=='native_action_budget':
+  need(not holds,'unsettled_material_reservation_blocks_new_action')
+  return action_maximum
+ held=sum(x['count'] for x in holds.values() if x['itemId']==item)
+ return config['materialCeilings'].get(str(item),0)-used.get(item,0)-held
+
 def read_only_belt_preview_matches(kind,args,plan,context):
  """Accept a bound tokenless assessment, including a reported Native rejection."""
  if not isinstance(args.get('expectedPlayerStateHash'),str) or not args['expectedPlayerStateHash'] \
@@ -119,8 +134,8 @@ class Factory(Live):
 
  def build(self,role,args,maximum):
   self.material_holds=getattr(self,'material_holds',{})
-  item=args['buildingItemId'];held=sum(x['count'] for x in self.material_holds.values() if x['itemId']==item)
-  remaining=self.runtime.config['materialCeilings'].get(str(item),0)-self.used.get(item,0)-held
+  item=args['buildingItemId']
+  remaining=remaining_material_for_action(self.runtime.config,self.used,self.material_holds,item,maximum)
   need(remaining>0,'material_ceiling_exhausted')
   q,before=self.prepare_build(args);budget=q['itemBudget']
   need(q['prepared'] and q['commitAllowedNow'] and not q['commitBlockers'] and len(budget)==1
@@ -486,8 +501,7 @@ class Factory(Live):
    consumed=[item for item in q.get('itemBudget',[]) if item.get('direction')=='consume']
    need(len(consumed)==1 and consumed[0].get('itemId')==target and consumed[0].get('count')==1,
     'upgrade_target_material_budget_unproved')
-   held=sum(item['count'] for item in self.material_holds.values() if item['itemId']==target)
-   remaining=self.runtime.config['materialCeilings'].get(str(target),0)-self.used.get(target,0)-held
+   remaining=remaining_material_for_action(self.runtime.config,self.used,self.material_holds,target,1)
    need(remaining>=1,'upgrade_material_ceiling_exhausted')
    upgrade_budget=dict(itemId=target,count=1)
   commit=prepare.replace('_prepare_','_commit_',1)

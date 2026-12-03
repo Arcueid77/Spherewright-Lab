@@ -208,7 +208,8 @@ def execute(factory, step):
     if mode == 'resume':
         need(build_id == step['buildId'], 'blueprint_resume_identity_changed_no_commit')
     budget = construction_budget(site_objects, previous_ids, plan.get('itemBudget'),
-                                 factory.runtime.config['materialCeilings'], factory.used, factory.material_holds)
+                                 factory.runtime.config['materialCeilings'], factory.used, factory.material_holds,
+                                 factory.runtime.config.get('constructionMaterialPolicy', 'cumulative_ceiling'))
     factory.runtime.put(role + '-plan.private.json', plan)
     provisional = 'unresolved-blueprint:' + role
     for item, count in budget.items():

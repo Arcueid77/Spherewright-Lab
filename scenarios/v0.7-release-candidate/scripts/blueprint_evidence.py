@@ -29,7 +29,7 @@ def explicit_blueprint(source):
     return code
 
 
-def construction_budget(site_objects, completed, budget, ceilings, used, holds):
+def construction_budget(site_objects, completed, budget, ceilings, used, holds, policy='cumulative_ceiling'):
     if (not isinstance(site_objects, (list, tuple)) or not 1 <= len(site_objects) <= 256
             or any(not isinstance(o, dict) or o.get('index') != i or type(o.get('itemId')) is not int
                    or o['itemId'] <= 0 for i, o in enumerate(site_objects))):
@@ -43,10 +43,18 @@ def construction_budget(site_objects, completed, budget, ceilings, used, holds):
     actual = {row['itemId']: row['count'] for row in budget}
     if len(actual) != len(budget) or actual != dict(expected):
         raise ValueError('blueprint_material_budget_mismatch')
+    if policy not in ('cumulative_ceiling', 'native_action_budget'):
+        raise ValueError('unknown_material_policy')
+    if any(type(used.get(item, 0)) is not int or used.get(item, 0) < 0 for item in actual):
+        raise ValueError('blueprint_material_use_invalid')
+    if policy == 'native_action_budget':
+        if holds:
+            raise ValueError('unsettled_material_reservation_blocks_new_action')
+        return actual
     for item, amount in actual.items():
         held = sum(h['count'] for h in holds.values() if h.get('itemId') == item)
         limit = ceilings.get(str(item), 0)
-        if type(limit) is not int or type(used.get(item, 0)) is not int or used.get(item, 0) + held + amount > limit:
+        if type(limit) is not int or used.get(item, 0) + held + amount > limit:
             raise ValueError('blueprint_material_ceiling_exceeded')
     return actual
 

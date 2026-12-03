@@ -42,6 +42,17 @@ class BlueprintEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'budget_mismatch'):
             construction_budget(self.site, {0}, budget + [budget[0]], {'2001': 20, '2011': 3}, {}, {})
 
+    def test_native_action_budget_keeps_exact_blueprint_cost_and_unknown_quarantine(self):
+        budget = [dict(itemId=2001, count=1, direction='consume'), dict(itemId=2011, count=1, direction='consume')]
+        self.assertEqual({2001: 1, 2011: 1}, construction_budget(
+            self.site, {0}, budget, {}, {2001: 100}, {}, 'native_action_budget'))
+        with self.assertRaisesRegex(ValueError, 'reservation'):
+            construction_budget(self.site, {0}, budget, {}, {}, {'unknown': dict(itemId=2303, count=1)}, 'native_action_budget')
+        with self.assertRaisesRegex(ValueError, 'budget_mismatch'):
+            construction_budget(self.site, {0}, budget[:1], {}, {}, {}, 'native_action_budget')
+        with self.assertRaisesRegex(ValueError, 'unknown_material_policy'):
+            construction_budget(self.site, {0}, budget, {}, {}, {}, 'other')
+
     def test_cold_resume_requires_the_same_paid_objects_and_unique_debits(self):
         first = audit_progress(self.progress, 'exact-build', 'exact-code')
         self.assertEqual({2001: 1}, first['paidByItem']); self.assertEqual(2, first['remaining'])
