@@ -13,6 +13,7 @@ import time
 import uuid
 
 from blueprint_evidence import audit_progress, construction_budget, explicit_blueprint
+from contracts import blueprint_site_candidates
 from driver import NativePreacceptanceRefusal, ToolRefused
 from evidence import need, read, read_published, sha
 
@@ -147,15 +148,25 @@ def _stop_exact_action(factory, role, build_id, original, pause):
     raise RuntimeError('fresh_blueprint_stop_not_accepted_original_still_active')
 
 
-def execute(factory, step):
-    role = step['role']; mode = step['mode']; expected_count = step['expectedObjectCount']
-    prior = {}; previous_ids = set(); player = factory.player()
-    if mode == 'new':
-        code = explicit_blueprint(step['source'])
-        site_request = dict(position=step['site']['position'], quarterTurns=step['site']['quarterTurns'],
-                            expectedPlayerStateHash=player['stateHash'], stateHashVersion=1)
+def _choose_site(factory, step, code):
+    role = step['role']
+    for index, candidate in enumerate(blueprint_site_candidates(step)):
+        player = factory.player()
+        site_request = dict(candidate, expectedPlayerStateHash=player['stateHash'], stateHashVersion=1)
         inspection = factory.call('spherewright_inspect_blueprint', dict(factory.ctx, blueprintCode=code, site=site_request))
         site = inspection.get('site') or {}; power = site.get('power') or {}
+        if 'candidateSites' in step:
+            factory.runtime.put(f'{role}-candidate-{index:03d}.private.json', inspection)
+        need(inspection.get('executable') is False and inspection.get('nativeSignatureVerified') is True
+             and len(inspection.get('objects') or []) == step['expectedObjectCount'],
+             'blueprint_site_or_external_power_unproved_no_commit')
+        # Inventory and technology apply to every site for the same code.
+        need(site.get('inventorySufficient') is True and site.get('technologySatisfied') is True,
+             'blueprint_site_or_external_power_unproved_no_commit')
+        if (site.get('nativeCheckPerformed') is not True or site.get('nativeCheckPassed') is not True
+                or site.get('blockers') != [] or power.get('allPlannedConsumersCovered') is not True
+                or power.get('geometryBoundaryUncertain') is not False):
+            continue
         power_ok = power.get('fullBaseLoadBudgetSatisfied') is True and power.get('blockers') == []
         if not power_ok and step.get('powerPolicy') == 'observed_operating_headroom':
             summary = factory.call('spherewright_get_power_summary', factory.ctx)
@@ -163,18 +174,24 @@ def execute(factory, step):
             if proof is not None:
                 factory.runtime.put(role + '-operating-power-proof.private.json', dict(proof=proof, summary=summary))
                 power_ok = True
-        need(inspection.get('executable') is False and inspection.get('nativeSignatureVerified') is True
-             and len(inspection.get('objects') or []) == expected_count
-             and site.get('nativeCheckPerformed') is True and site.get('nativeCheckPassed') is True
-             and site.get('inventorySufficient') is True and site.get('technologySatisfied') is True
-             and site.get('blockers') == [] and power.get('allPlannedConsumersCovered') is True
-             and power.get('geometryBoundaryUncertain') is False and power_ok,
-             'blueprint_site_or_external_power_unproved_no_commit')
-        factory.runtime.put(role + '-inspection.private.json', inspection)
+        if power_ok:
+            factory.runtime.put(role + '-inspection.private.json', inspection)
+            return site_request, inspection
+    raise RuntimeError('blueprint_site_or_external_power_unproved_no_commit')
+
+
+def execute(factory, step):
+    role = step['role']; mode = step['mode']; expected_count = step['expectedObjectCount']
+    prior = {}; previous_ids = set()
+    if mode == 'new':
+        code = explicit_blueprint(step['source'])
+        site_request, inspection = _choose_site(factory, step, code)
         blueprint_hash = inspection['blueprintHash']
-        args = dict(factory.ctx, blueprintCode=code, site=site_request, expectedStateHash=site['assessmentHash'],
-                    expectedPlayerStateHash=player['stateHash'])
+        args = dict(factory.ctx, blueprintCode=code, site=site_request,
+                    expectedStateHash=inspection['site']['assessmentHash'],
+                    expectedPlayerStateHash=site_request['expectedPlayerStateHash'])
     else:
+        player = factory.player()
         ref = step['previousEvidence']; path = Path(ref['path'])
         need(sha(path) == ref['sha256'].upper(), 'previous_blueprint_evidence_changed')
         old = read(path); old_progress = old['progress']

@@ -1245,6 +1245,34 @@ def paused_failed_cut(first_session, second_session, first_player, second_player
         and 'native_paused_not_execution_ready' in (second_player.get('nativeLocalControlEnergy') or {}).get('blockers',[]))
 
 
+def blueprint_site_candidates(step):
+    """Accept a single explicit site or an ordered list of candidate sites."""
+    import math
+
+    if 'site' in step and 'candidateSites' not in step:
+        sites = [step['site']]
+    elif 'site' not in step and isinstance(step.get('candidateSites'), (list, tuple)):
+        sites = step['candidateSites']
+    else:
+        raise ValueError('explicit_blueprint_site_invalid')
+
+    seen = set()
+    for site in sites:
+        position = site.get('position') if isinstance(site, Mapping) else None
+        if (not isinstance(position, Mapping) or set(site) != {'position', 'quarterTurns'}
+                or type(site['quarterTurns']) is not int or not 0 <= site['quarterTurns'] <= 3
+                or set(position) != {'x', 'y', 'z'}
+                or any(type(position[k]) not in (int, float) or not math.isfinite(position[k]) for k in 'xyz')):
+            raise ValueError('explicit_blueprint_site_invalid')
+        identity = (*[position[k] for k in 'xyz'], site['quarterTurns'])
+        if identity in seen:
+            raise ValueError('duplicate_blueprint_site_candidate')
+        seen.add(identity)
+    if not seen:
+        raise ValueError('explicit_blueprint_site_invalid')
+    return sites
+
+
 def validate_steps(steps):
     required={
         'operation':{'prepareTool','arguments'},'prepare-only':{'prepareTool','arguments'},'adopt-paid-build':{'buildId','expectedObjects','itemId'},
@@ -1268,7 +1296,6 @@ def validate_steps(steps):
                     type(anchor) is int and anchor > 0 or isinstance(anchor, str) and bool(anchor)):
                 raise ValueError('immutable_stack_identity_invalid')
         if kind=='blueprint-work':
-            import math
             mode=step['mode'];count=step['expectedObjectCount'];seconds=step['maximumSeconds']
             poll=step.get('pollSeconds',2);settle=step.get('settleSeconds',600);batch=step.get('maximumObjectsToSubmit',count)
             if step.get('powerPolicy', 'full_base_load') not in ('full_base_load', 'observed_operating_headroom'):
@@ -1285,20 +1312,18 @@ def validate_steps(steps):
             if pause is not None and (type(pause)is not int or not 1<=pause<count):
                 raise ValueError('blueprint_pause_threshold_invalid')
             if mode=='new':
-                source=step.get('source');site=step.get('site') or {};position=site.get('position') or {}
+                source=step.get('source')
                 if (not isinstance(source,Mapping) or set(source) not in ({'code'},{'filePath','sha256'})
                         or not all(isinstance(v,str) and v for v in source.values())
-                        or set(site)!={'position','quarterTurns'} or type(site.get('quarterTurns'))is not int
-                        or not 0<=site['quarterTurns']<=3 or set(position)!={'x','y','z'}
-                        or any(type(position[k])not in(int,float) or not math.isfinite(position[k]) for k in 'xyz')
                         or 'buildId' in step or 'previousEvidence' in step):
                     raise ValueError('explicit_blueprint_site_invalid')
+                blueprint_site_candidates(step)
             else:
                 evidence=step.get('previousEvidence') or {}
                 if (not isinstance(step.get('buildId'),str) or not step['buildId']
                         or not isinstance(evidence,Mapping) or set(evidence)!={'path','sha256'}
                         or not all(isinstance(v,str) and v for v in evidence.values())
-                        or 'source' in step or 'site' in step):
+                        or any(key in step for key in ('source', 'site', 'candidateSites'))):
                     raise ValueError('exact_blueprint_resume_evidence_required')
         if kind=='build-resource' and any(type(step[key])is not int or step[key]<=0 for key in ('itemId','nodeId')):
             raise ValueError('immutable_resource_build_identity_invalid')
@@ -1407,8 +1432,9 @@ def validate_native_calls(steps,schemas):
             call('spherewright_get_player_state',{})
             call('spherewright_get_blueprint_builds',dict(buildId='00000000-0000-4000-8000-000000000001'))
             if step['mode']=='new':
+                site = blueprint_site_candidates(step)[0]
                 call('spherewright_inspect_blueprint',dict(blueprintCode='BLUEPRINT:placeholder',
-                    site=dict(position=step['site']['position'],quarterTurns=step['site']['quarterTurns'],expectedPlayerStateHash=placeholder)))
+                    site=dict(position=site['position'],quarterTurns=site['quarterTurns'],expectedPlayerStateHash=placeholder)))
                 call('spherewright_prepare_blueprint_build',dict(blueprintCode='BLUEPRINT:placeholder',site={},
                     expectedStateHash=placeholder,expectedPlayerStateHash=placeholder,**batch))
             else:

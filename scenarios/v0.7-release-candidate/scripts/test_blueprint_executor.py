@@ -118,6 +118,32 @@ class BlueprintExecutorTests(unittest.TestCase):
             self.assertEqual({}, f.material_holds)
             self.assertFalse(any(e[0] == 'spherewright_commit_blueprint_build' for e in f.events))
 
+    def test_ranked_site_plan_skips_blocked_candidate_and_binds_only_the_admitted_site(self):
+        with tempfile.TemporaryDirectory() as folder:
+            f = FakeFactory(folder); original_call = f.call
+
+            def call(tool, args):
+                result = original_call(tool, args)
+                if tool == 'spherewright_inspect_blueprint':
+                    if args['site']['quarterTurns'] == 0:
+                        result['site']['nativeCheckPassed'] = False
+                        result['site']['blockers'] = ['occupied']
+                    else:
+                        result['site']['assessmentHash'] = 'second-site-hash'
+                return result
+
+            f.call = call
+            step = self.step(); first = step.pop('site'); second = dict(first, quarterTurns=1)
+            step['candidateSites'] = [first, second]
+            validate_steps([step]); execute(f, step)
+            self.assertIn('bp-candidate-000.private.json', f.records)
+            self.assertIn('bp-candidate-001.private.json', f.records)
+            prepare = [args for tool, args in f.events if tool == 'spherewright_prepare_blueprint_build']
+            self.assertEqual(1, len(prepare))
+            self.assertEqual((1, 'second-site-hash'), (prepare[0]['site']['quarterTurns'], prepare[0]['expectedStateHash']))
+            with self.assertRaisesRegex(ValueError, 'duplicate_blueprint_site_candidate'):
+                validate_steps([dict(step, candidateSites=[first, first])])
+
     def test_observed_operating_budget_is_explicit_and_does_not_claim_full_load(self):
         with tempfile.TemporaryDirectory() as folder:
             f = FakeFactory(folder); original_call = f.call
