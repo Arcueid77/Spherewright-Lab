@@ -2,9 +2,9 @@
 
 ## 从这里续跑 / Resume here
 
-- **母星氘棒自动进入跨星船，富油出货已原生升级。** 原 **3404→3403** 完成正常环料和氘棒加工，实见原分拣 **7546** 夹 **1802**。原 **7536** 的船实载 **3 根** 去 Caph **2**，已进入翘曲，Caph 站确认远程订单 **3**，实物到港尚待。供铁 **28→723** 已实到 **45 铁**，两配送器普通保存。科研 **3901** 已实上传，保留原三项队列。母星三口旧油井衰减，富井 **542／7075** 实存 **49 原油**，现有出链接原炼厂 **707**。接近后原生对 **7234** 实施 **2011→2012**，同 ID、原油货物和两端连接保全。接续以原油产出与进料、氢净产耗以及 Caph 到港为证，安排附近独立炼化与持续供电。 [实物与工业进度](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
+- **Caph 实收 3 根自动运达的氘棒，母星正做富井炼化套件。** **141180099** Caph **2** 实物 **3／远程单 0**，母星同一船空载返航。供铁 **28→723** 已有实到，原富井出口分拣 **7234** 升为高速并保货。沿已实走干路守恒取 **32 石材／20 钢／72 石矿**，普通保存 **141179769**。现成玻璃的直接线路未通过干地复核，唯一 **r7-live47** 已开始正常用该批石矿制玻璃，再做两台炼厂、一台热电和独立出料仓。富井地形已实读 **169** 点，**105** 干地；套件普通保存后沿已实走路线返回。成功信号是富井附近的原生付料、实际供电与原油进厂、氢和精炼油各有实物输出。 [实物与工业进度](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
-  **The original export line loaded three deuteron rods and sent a real vessel toward Caph.** The same Home save has working iron freight and active purple-matrix research. At the rich oil well, the original sorter was upgraded with both connections and its held crude conserved. The next checks are physical rod arrival and usable crude and hydrogen throughput.
+  **Three deuteron rods physically arrived at Caph, and the same vessel turned home empty.** The Home caller has saved the real steel and stone inputs and started making the two-refinery kit. After fabrication and the return along the observed land route, the next proof is crude entering the new machines and physical hydrogen and refined-oil outputs.
 
   **扩产更换为紧凑独立布局。** 补铁后三窗实产 **11 电机／1 涡轮**，旧涡轮支路线圈仍不足。签名 **39 对象** 原布局在 **24** 个原生候选和朝向均报告相同的 **3** 个 `ErrorInserterData` 与内部碰撞。保留原件，后续用更紧凑的实际生产布局和独立输入、输出，复用已经有效的铁和线圈配送。 [模板及原生工时](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
