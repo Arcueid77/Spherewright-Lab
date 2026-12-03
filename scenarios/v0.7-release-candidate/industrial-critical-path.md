@@ -67,3 +67,7 @@ The first reusable module is a **30-object** Native export from the working fact
 Request dispatch and response timestamps for `r7-live39` show **1774** requests over **4549.8 wall seconds**, with about **95.2 seconds** of RPC time. Action waits were **703 seconds** for 24 moves, **279 seconds** for 10 crafts and **107 seconds** for 3 builds. RPC time overlaps some action waits. Prioritize site layouts covering many machines, collect supplies within one reachable area and let the local executor submit Native batches and follow their original IDs. [Live evidence](recovery-2026-12-01.md)
 
 并网后 **141129054–141129653** 和 **141129768–141130367** 两个不重叠 **600 tick** 窗口均观察到网 **5** 服务率 **1**。煤分别 **63 产／34 耗、62／49**。母星铜板两窗各实产 **25**，早期同长度窗口为 **5**，新模块仓从 **34** 增至 **46 板**。氢仍是 **10 产／28 耗、8／18**，因而继续优先保障氢和原料净供给。稀有矿调查 **4103** 在末窗实读 **52926/300000**。
+
+同进程接续的电机输入 **9451** 实建并筛 **1202**。原 **727→814** 直筛线圈的准备在 Native 角度检查拒绝。现有 **725→818→826→814** 线圈路径保留，加 **10 磁铁** 供这条线试产。**141134527** 自动线圈已给 **727** 实供 **70**，**724** 正常工作，末窗 **3 电机、1 涡轮**。旧布局的 Native 导出明确拒绝已装配送器的仓 **727**，错误字段 **storage_stacking**。继续用新的独立布局复用电机／涡轮配方及明确的图外接口。
+
+Caph 单次启动料已在 **141136089** 正常保存。原生守恒取 **900 帆**，母星 **8947 1650→750**、机甲 **1→901**。同请求连续取机甲、目录和航线后原生预算通过，留 **54000** 返航 tick，当前可用翘曲器 **16**、需求 **3**。机甲科研缓冲含 **98 蓝、458 黄、167 紫** 的完整等价点数，背包无这批科研用品。原生飞行准入的暂挂方式已保留 **[4103,1505,1523]** 和已上传量。原出航进入实机离地净空。后续按实物到仓、发射、入轨及壳格回读记录推进。
