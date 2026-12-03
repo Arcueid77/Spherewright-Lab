@@ -9,6 +9,7 @@ sys.path[:0] = [str(support / 'live'), str(support)]
 from owner_saved_home_factory import (completed_handcraft, verify_completed_actions,
                                       verify_known_terminal_actions, verify_saved_home_successor)
 from evidence import sha
+from runtime import freeze
 
 
 class SavedHomeReconciliationTests(unittest.TestCase):
@@ -108,6 +109,7 @@ class SavedHomeReconciliationTests(unittest.TestCase):
             backup = dict(complete=True, verified=True, latest=dict(primary=dict(gameTick=1300),
                                                                      lastExit=dict(gameTick=1300)))
             self.assertEqual(1, verify_saved_home_successor(current, backup))
+            self.assertEqual(1, verify_saved_home_successor(freeze(current), backup))
             current['priorRpcCount'] = 899
             with self.assertRaisesRegex(RuntimeError, 'normal_save_chain_unproved'):
                 verify_saved_home_successor(current, backup)

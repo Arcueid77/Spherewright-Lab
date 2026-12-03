@@ -1,5 +1,6 @@
 """Cold-continue a normally closed owned Home without replaying prior actions."""
 from pathlib import Path
+from collections.abc import Mapping
 import subprocess
 import time
 
@@ -62,7 +63,7 @@ def verify_saved_home_successor(config, backup):
     seen = set()
     while config.get('savedHomeSuccessor') is not None:
         link = config['savedHomeSuccessor']
-        need(isinstance(link, dict), 'successor_evidence_invalid')
+        need(isinstance(link, Mapping), 'successor_evidence_invalid')
 
         def frozen(name):
             ref = link[name]
