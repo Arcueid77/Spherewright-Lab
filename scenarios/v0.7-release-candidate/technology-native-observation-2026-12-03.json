@@ -1,10 +1,10 @@
 {
-  "sourceSha": "dcf88c71689b5a663a98bf8045201fde68026268",
+  "sourceSha": "57b7f5ed46a32096c88107b81fec7a59fb6b094b",
   "nativeVersion": "0.10.35.29151",
-  "capturedAtGameTick": 140803622,
-  "originalCaptureSha256": "5C0BCFF79BF57F3754907A2CE7C0B3F78424111CEE235079AFAF97125BC97466",
+  "capturedAtGameTick": 141100477,
+  "originalCaptureSha256": "E1561D5CF1611F5A03CD1B500C92B892D45D812FD7B19DAA4AE66B84712E2F90",
   "completeNativeTechnologyCount": 315,
-  "scope": "Same mature Native world after actual completion of 1512 and priority selection and observed progress of gas mining 1606.",
+  "scope": "Same mature Native world after protected cold load. Gas-planet exploitation 1606 is complete and planetary ionosphere utilisation 1505 is at the front of the retained queue.",
   "technologies": [
     {
       "techId": 1,
@@ -2715,7 +2715,7 @@
       "unlocked": false,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 58311,
+      "hashUploaded": 69480,
       "hashRequired": 360000,
       "unlockTick": 0,
       "isLabTech": true,
@@ -3676,14 +3676,14 @@
     {
       "techId": 1606,
       "name": "气态行星开采",
-      "unlocked": false,
+      "unlocked": true,
       "currentLevel": 0,
       "maximumLevel": 0,
-      "hashUploaded": 2130,
+      "hashUploaded": 432000,
       "hashRequired": 432000,
-      "unlockTick": 0,
+      "unlockTick": 141030234,
       "isLabTech": true,
-      "isQueued": true,
+      "isQueued": false,
       "prerequisiteTechIds": [
         1512,
         1605
