@@ -39,6 +39,8 @@
 
 ## 发行工程 / Release engineering
 
+产品中英文 0.7 变更记录已加入 `879273ddd3cb910a0a5b036d7acc426d74c2de66`。本地文档核对 **338** 份 Markdown、**36** 对完整双语文档、**1067** 个相对链接及锚点通过，准确 [CI 47097487882](https://github.com/Arcueid77/Spherewright/actions/runs/47097487882) 通过。当前工场和运输证据绑定实装 `083d9e2b`。 / The proposed 0.7 changelog is recorded in both languages and verified on its exact commit. Current gameplay evidence identifies the installed `083d9e2b` cohort.
+
 同源开发归档 **083d9e2b22f382dd716c45610d87f17ca701a91d** 已按干净源码生成并重算 SHA-256。手动包 `7850173AE70132C4D8C2268FD49CEBEF4459776E8652FA6ACB38DD7E23A703E2`，Thunderstore 包 `C43F0317F3279E2B3002EB3990E35D976869A8C2FEE7FD6B51AD5E22BAE6A848`。分别 **244** 和 **14** 个文件。运行中的成熟档触发安装器互斥，包级安装与回滚的隔离演练留待停机。准确 [CI 47064276010](https://github.com/Arcueid77/Spherewright/actions/runs/47064276010) 通过。与此前 **dcf88c71** 的干净开发手动包实读各 **76** 工具、**1** 资源和 **366** 个契约类型。新增恢复模式影响一个工具说明、指南资源和模式常量三处，比较报告 SHA-256 `A0E01ED52862B5F72508C2EC80DEB93EA8935B1CF991E8812A7F5C3DC83788B8`。最终晋升仍需准确合格归档的零差异结果。
 
 Exact clean development archives were built and rehashed. The archive comparison detected three public changes associated with the owner-authorized Home restore. The final qualifying pair still needs its zero-difference promotion comparison and the packaged transaction exercise during a game-off window.
