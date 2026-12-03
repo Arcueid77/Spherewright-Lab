@@ -16,6 +16,8 @@
 
 2026-12-02 所有者要求以整个版本的实际完成时间调整顺序。按当前原生余量、实际产量和有效交付速度识别限制，优先补齐持续供电、产线与自动物流。利用相同产线同时服务科研、火箭和太阳帆所需的共用中间品，让各处原生设备在允许的运行阶段持续加工与发运。自动化优先使用现有设施和接口，随后按实测速率扩建真正限制交付的环节。将最终候选版的 150 对象实测放到实际需要扩产的产线，并把已有 150 对象模块投入常规生产。现行目标、权限和验收口径沿用。/ Sequence work by actual time to completion. Use measured factory output and effective deliveries to size the next supply, logistics and power expansion. Keep independent native work running where feasible. Commission the existing module and use the final 150-object run to add needed production capacity.
 
+2026-12-03 所有者明确要求比较旧线修补与标准模块扩建的总成本，优先复制已实证的生产模块。沿用 Foundry 的配方与供电预算、Governor 的实测对照、蓝图施工和原生生产诊断。将选址、批量施工、原动作核销和独立采样交给本地执行器，按墙钟科研、净产出及实际交付排序后续工作。物料从当次 Native 方案和现场库存核算，保留累计实耗和恢复储备。见[产能与交付计划](industrial-critical-path.md)。 / Compare time to usable output for repairing old lines and replicating factory modules. Reuse Foundry, Governor, native diagnostics and durable construction. Let the local executor run repetitive inspection, construction and observation, and rank expansion by wall-clock research, net output and physical delivery. Use the current Native cost and actual inventory, keeping cumulative consumption and recovery reserves. See the [production and delivery plan](industrial-critical-path.md).
+
 ## 两档基线 / Two-save baseline
 
 | 档案 | 当前事实 | 验收目标 |
