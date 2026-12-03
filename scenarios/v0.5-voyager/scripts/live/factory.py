@@ -480,12 +480,35 @@ class Factory(Live):
   # alone must not prevent an ordinary move toward reachable land.
   if not commit_requested:
    self.runtime.put(s['role']+'-prepare-only.private.json',dict(noCommit=True,noGameActionAccepted=True,notAcceptanceEvidence=True));return q
+  upgrade_budget=None
+  if prepare=='spherewright_prepare_upgrade':
+   target=args['targetItemId']
+   consumed=[item for item in q.get('itemBudget',[]) if item.get('direction')=='consume']
+   need(len(consumed)==1 and consumed[0].get('itemId')==target and consumed[0].get('count')==1,
+    'upgrade_target_material_budget_unproved')
+   held=sum(item['count'] for item in self.material_holds.values() if item['itemId']==target)
+   remaining=self.runtime.config['materialCeilings'].get(str(target),0)-self.used.get(target,0)-held
+   need(remaining>=1,'upgrade_material_ceiling_exhausted')
+   upgrade_budget=dict(itemId=target,count=1)
   commit=prepare.replace('_prepare_','_commit_',1)
   commit_args=dict(planToken=q['planToken'],idempotencyKey=str(uuid.uuid4()))
   for key,value in self.ctx.items():
    if key in self.schemas[commit]['properties']:commit_args[key]=value
   commit_args.update(resolve(s.get('commitArguments',{})));check(commit,commit_args)
-  r=self.successful_original(self.commit(s['role'],commit,commit_args))
+  handle=self.commit(s['role'],commit,commit_args)
+  if upgrade_budget is not None:
+   self.material_holds[handle]=upgrade_budget
+   self.runtime.put(s['role']+'-original-upgrade-material-hold.private.json',
+    dict(originalActionId=handle,heldBudget=upgrade_budget,actualConsumptionNotYetProved=True))
+  r=self.successful_original(handle)
+  if upgrade_budget is not None:
+   item=upgrade_budget['itemId'];self.used[item]=self.used.get(item,0)+upgrade_budget['count']
+   self.material_holds.pop(handle)
+   self.runtime.put(s['role']+'-native-success-material-account.private.json',
+    dict(originalActionId=handle,actualConsumedBudget=upgrade_budget,materialUsed=self.used,
+     materialReservations=self.material_holds))
+   need(sum(delta.get('delta',0) for delta in r.get('itemDeltas',[]) if delta.get('itemId')==item)==-1,
+    'upgrade_target_material_delta_unproved_no_replay')
   if prepare=='spherewright_prepare_blueprint_build':
    need(r.get('blueprintBuildId')==args['resumeBuildId']
     and not any(x.get('delta',0)<0 and x.get('itemId') in (2001,2011,2101,2201,2312) for x in r.get('itemDeltas',[]))

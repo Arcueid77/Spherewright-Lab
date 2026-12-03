@@ -1592,6 +1592,24 @@ class LiveDriverTests(unittest.TestCase):
   with self.assertRaises(AcceptedActionFailure):a.build('original',dict(buildingItemId=2001),1)
   self.assertEqual({},a.used);self.assertEqual(dict(itemId=2001,count=1),a.material_holds['accepted-original'])
   with self.assertRaisesRegex(RuntimeError,'material_ceiling_exhausted'):a.build('not-a-replay',dict(buildingItemId=2001),1)
+ def test_upgrade_consumption_counts_against_ceiling_and_unknown_stays_reserved(self):
+  a=Factory.__new__(Factory);records={};a.ctx=dict(sessionId='same',planetId=7);a.refs={};a.used={};a.material_holds={}
+  a.runtime=type('Evidence',(),dict(config=dict(materialCeilings={'2012':1}),put=lambda _,name,value:records.update({name:value})))()
+  a.schemas={'spherewright_prepare_upgrade':dict(properties=dict(sessionId={},planetId={},targetItemId={}),required=[]),
+   'spherewright_commit_upgrade':dict(properties=dict(sessionId={},planetId={},planToken={},idempotencyKey={}))}
+  a.call=lambda *_:dict(prepared=True,commitAllowedNow=True,commitBlockers=[],planToken='fresh',itemBudget=[
+   dict(itemId=2012,count=1,direction='consume'),dict(itemId=2011,count=1,direction='upgrade-refund')])
+  commits=[];a.commit=lambda *args:commits.append(args) or 'original-upgrade'
+  a.successful_original=lambda _:dict(succeeded=True,itemDeltas=[dict(itemId=2012,delta=-1),dict(itemId=2011,delta=1)])
+  step=dict(role='upgrade',prepareTool='spherewright_prepare_upgrade',arguments=dict(targetItemId=2012))
+  a.native_operation_once(step);self.assertEqual({2012:1},a.used);self.assertEqual({},a.material_holds)
+  self.assertEqual(1,len(commits));self.assertIn('upgrade-native-success-material-account.private.json',records)
+  with self.assertRaisesRegex(RuntimeError,'upgrade_material_ceiling_exhausted'):a.native_operation_once(step)
+  self.assertEqual(1,len(commits))
+  a.used={};a.successful_original=lambda _:(_ for _ in ()).throw(AcceptedActionFailure('unknown',dict(state='outcome_unknown')))
+  with self.assertRaises(AcceptedActionFailure):a.native_operation_once(step)
+  self.assertEqual({},a.used);self.assertEqual({'original-upgrade':dict(itemId=2012,count=1)},a.material_holds)
+  with self.assertRaisesRegex(RuntimeError,'upgrade_material_ceiling_exhausted'):a.native_operation_once(step)
  def test_readonly_preflight_cannot_fall_through_to_a_game_commit_or_bypass_build_material_accounting(self):
   a=Factory.__new__(Factory);a.ctx=dict(sessionId='same',planetId=7);a.runtime=type('Evidence',(),dict(put=lambda *_:None))()
   a.schemas={'spherewright_prepare_build':dict(properties=dict(sessionId={},planetId={},buildingItemId={}),required=[])}
