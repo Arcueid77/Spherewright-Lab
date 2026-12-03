@@ -38,6 +38,10 @@
 
 ## 发行工程 / Release engineering
 
+同源开发归档 **083d9e2b22f382dd716c45610d87f17ca701a91d** 已按干净源码生成并重算 SHA-256。手动包 `7850173AE70132C4D8C2268FD49CEBEF4459776E8652FA6ACB38DD7E23A703E2`，Thunderstore 包 `C43F0317F3279E2B3002EB3990E35D976869A8C2FEE7FD6B51AD5E22BAE6A848`。分别 **244** 和 **14** 个文件。运行中的成熟档触发安装器互斥，包级安装与回滚的隔离演练留待停机。准确 [CI 47064276010](https://github.com/Arcueid77/Spherewright/actions/runs/47064276010) 通过。与此前 **dcf88c71** 的干净开发手动包实读各 **76** 工具、**1** 资源和 **366** 个契约类型。新增恢复模式影响一个工具说明、指南资源和模式常量三处，比较报告 SHA-256 `A0E01ED52862B5F72508C2EC80DEB93EA8935B1CF991E8812A7F5C3DC83788B8`。最终晋升仍需准确合格归档的零差异结果。
+
+Exact clean development archives were built and rehashed. The archive comparison detected three public changes associated with the owner-authorized Home restore. The final qualifying pair still needs its zero-difference promotion comparison and the packaged transaction exercise during a game-off window.
+
 逐 ID 验收账本可用 `verify_catalog_ledgers.py --require-complete` 作最终对账。它报告待证物品 ID，以及有限科技和无限档首级的完成数。交审时同时核对两档的原生回执。 / The optional `--require-complete` gate reports the remaining item IDs and requires the recorded in-scope technology levels and item use at review. Check those recorded entries against the two saves' Native receipts. [账本核对器 / Ledger verifier](scripts/verify_catalog_ledgers.py)
 
 已用 `dbded944` 的真实 0.7.0 手动归档和从同一快照只改两个产品版本定义的本地 1.0.0 提案做自动比较。在核对双方预期版本、源码戳及输入哈希后，初始化、76 工具、1 资源和 358 个公共契约类型及常量的比较为零差异。最终交审仍使用最终合格归档完成比较、行为兼容与迁移验收。 [准确 0.7 源码 CI](https://github.com/Arcueid77/Spherewright/actions/runs/46725468550)
