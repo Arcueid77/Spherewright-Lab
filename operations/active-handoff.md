@@ -2,9 +2,9 @@
 
 ## 从这里续跑 / Resume here
 
-- **Caph 同一原旅途返航已进入曲速。** **900 张帆** 已实交，续行后同层读到 **11 张在轨**。主档与 LastExit **141150786** 同 tick，**4516 项**保护集已核。唯一 **r7-live47** 同进程无损读回后自然充电至 **1.285 GJ**。**141155745** 原生返航报价无阻塞，原总余 **60334** tick，需 **2** 翘曲器而实有 **15**，储能 **55.50 GJ**、需 **5.30 GJ**。**141158771** 实读原动作曲速巡航、本段耗 **1** 个翘曲器。抵达 **104** 后执行器会普通保存、复开 **4103** 并观测真实上传。独立只读继续看原层交付。 [实物交付与保全证据](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
+- **Caph 已实交 11 个新壳格，母星已投料并启动持续供铁套件。** 唯一 **r7-live47** 普通返航并保存，科研 **[4103,1505,1523]** 恢复，**4103 69006→73481**。**141165093** 原层结构 **154**、壳格 **245→256**，原 **11** 在轨回到 **0**。母星原铁仓 **28** 有 **3000** 纯铁，配送已使线圈目的仓 **727** 实收逾 **2600**。**240 线圈** 正常取用于扩产，**100 铁** 入原 **723** 启动电机线，原 **3404** 实入 **6 磁铁**，另留 **4 涡轮** 供首批氘棒。普通主档 **141165723**。唯一执行器已顺次开启正常部件制造，目标是原生付料装成 **28→723** 铁配送、看实际到货和涡轮持续产出，再让氘棒上跨星补给线。 [实物与工业进度](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
-  **The original return leg is in Native warp cruise.** Both save files cover **141150786** under the verified 4,516-file protection set. The same process resumed from that primary and recharged normally. The next proof is a normal Home save and a measured upload from the preserved research queue.
+  **Eleven sails became physical shell cells, and Home is making the hardware for sustained iron delivery.** The original journey closed through a normal Home save and research is uploading. The latest ordinary save also preserves the drive and fuel inputs. The immediate production checks are physical iron freight, continued turbine output and deuteron rods.
 
   **扩产改按当地可燃冰和实交付排序。** 续行后同一层观测 **11 张在轨，壳格仍 245**。Caph 主网用电满足率约 **90%**，原聚变站 **20** 空燃料。两页同快照读齐 **127** 个可燃冰矿脉、约 **996 万**常规储量。近原帆仓的 **29** 组有 **22** 条，原 **18** 矿已覆盖 **5** 条并实存 **50 可燃冰**。原化工 **21** 卡在氢输出，成品仓 **23** 实有 **1115 石墨烯／280 氢**。优先用当地资源建立标准化联产和独立出料，同时打通氘棒、发射侧供电与结构交付。 [原料和原生 Foundry 对账](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
