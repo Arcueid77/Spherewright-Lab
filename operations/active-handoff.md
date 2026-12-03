@@ -2,6 +2,10 @@
 
 ## 从这里续跑 / Resume here
 
+- **新煤与氢均已实到，正在验证标准铜模块。** 从 **141112789** 的套件正常保存后，同进程交接唯一写者至 `r7-live44` **141112885**，结转 **316841** 次实际调用，其中新核 **162** 个只读请求。**9439/9440** 和六架本地机实装，普通保存 **141113827**。新煤仓 **9437** 从 **118→0**，旧链接收仓 **8276 0→63→130**，主厂站中间样本实有 **9 煤**。氢站 **7579、8877** 实收 **125／207 氢**；**8633** 出带和 **6913** 分拣实有氢。最近窗新增 **1** 卡西米尔、**1** 位面过滤器、**2** 引力矩阵。**4103** 实际上传 **8304/300000**，保留 **1505** 原进度、同时准备扩大绿产。铜配套正在正常制造，新鲜工位候选用实测原生投影集中评估。Caph 原层复读仍 **154/930**、**245/1016**。 [实际工时与供给](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
+
+  **New coal physically arrived on the shared freight route, and hydrogen reached both destinations.** The exact same game process continued under a replacement caller. The copper module is preparing its inputs and current Native siting. The local research chain is producing again, while the Caph sphere still needs further geometry and delivery.
+
 - **煤净产耗转正，氢站已实派，机舱科技已满级。** `r7-live43` 已把 **7579** 改为本地氢需求、**918** 改为本地供应，保留原各自出带，普通保存 **141109125**。**918** 库存 **518→358**，**7579** 实派 2 机，**8877** 实派 3 机。卡西米尔旁站三个采样点库存仍为 0，继续核实到站与机台氢吸入。新煤仓 **9437 76→93**，不重叠的最后 **600 tick** 窗实测 **62 产／38 耗**，投用前曾 **47／57**。**2302** 正常完工，范围内有限已证 **97/221**，**1505** 实读进一步到 **70202**。唯一写者在一批内领已核库存、制造煤配送套件并保存。随后用真实到货和供料窗口决定科研先后，以及接入煤炭两端配送。 [工时与产能](../scenarios/v0.7-release-candidate/industrial-critical-path.md) [科技台账](../scenarios/v0.7-release-candidate/technology-ledger.md)
 
   **Coal production is net positive in the observed post-start window and laboratory capacity research completed.** Hydrogen freight is dispatched with the original outlets retained. The observation still needs station arrival and machine intake. The next stage commissions freight using the assembled kit, with science priority driven by actual green production and lab feed.

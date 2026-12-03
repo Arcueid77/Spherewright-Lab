@@ -40,6 +40,10 @@ The 13-minute recovery-to-warehouse window contained about two minutes of MCP ro
 
 煤仓 **9437** 的三个独立样本含 **76、84、93** 煤。煤场投用前最后 **600 tick** 窗 **47 产／57 耗**，投用后 **141109460–141110059** 为 **62／38**。目前新煤到达专仓，整网仍须测与原站共同工作后的实际到货。氢供应 **918** 实库 **518→358**，接收端 **7579、8877** 实派 **2／3** 台，继续追踪在途、到站和正常消耗。该期间母星的三个统计窗均未见新产引力矩阵、太阳帆或火箭。 **2302** 已在 **141109148** 原生满级，**1505** 上传恢复到 **70202/360000**。 [接续原件](recovery-2026-12-01.md) [最新科技记录](technology-native-observation-2026-12-03.json)
 
+原生制齐 **2 配送器和 6 机**后保存 **141112789**。闭写者和同进程附接证明留存，结转 **316841** 请求包括 **162** 次刚核只读。**141113827** 新 **9440** 本地供应、**9439** 本地需求，六机实装。**141114155–141114915** 源仓 **118→52→0**，接收仓 **0→63→130**，原站 **8283** 中段 **3→11**，红线站当中实有 **9 煤**。最新 **600** tick 窗煤 **39 产／60 耗**，库存调拨能到站，当前持续产量仍需扩。同切两端实有 **125／207 氢**，后续原料出带 **8633** 与筛入 **6902** 的 **6913** 见实货。原生统计 **1 卡西米尔、1 位面过滤器、2 引力矩阵**，**4103 8304/300000**。附接、批次和最新窗口原件 SHA-256 分别为 `461E504D65342206E353EE8872C9A77588B47C46D868D229C2E831210D2A8492`、`38F6CE0B32D3FE9FC0ACC8FBD053743D79631BF54A434C3CF879D5F2A556732A`、`D404A8760FBC28E86074348175DAE771496117C0BC6A069AEB1BD3206B858BE3`。
+
+自有且已在游戏中建过的 **150** 对象原图，经相同 Native 签名和往返导出校验，提取共享仓、双熔炉、四分拣的独立子图。铜版保留相对布置、连接、配置，只换铜配方和两种铜筛选。紧凑单区样板 SHA-256 `2FDB139EB2EF633AB07FB5853ECA84C02848DAEF1F96D1B46EF1C06097452B8F`。原生 Foundry 两组额定 **240 铜／游戏分、1.44 MW**，以实测出货为准。新原生选址、场外原矿及供电待核。原 150 图用于高级产线的完整候选实机验收。
+
 The first reusable module is a **30-object** Native export from the working factory, with prism, combiner and sail assemblers, **17 belts, 8 sorters and 2 warehouses**. Native export refused the glass warehouse because it had an attachment. The smaller explicitly selected export exposes the actual glass and feed boundaries. Wire those for glass, boards and graphene. Construction parts are ready. Measure first output and feed rate from a paid copy before issuing multiple copies. [Live evidence](recovery-2026-12-01.md)
 
 执行耗时以原 RPC 发出与回执时间对齐。`r7-live39` 共 **1774** 请求、墙钟 **4549.8 秒**，RPC 等回执累计约 **95.2 秒**。24 个已观测的移动原动作等待 **703 秒**，10 个制造 **279 秒**，3 个普通建造 **107 秒**。调用耗时和原动作等待部分重叠，不能相加成总耗时。优先一次选址覆盖多机、合并同可及范围的备料、按原生批次施工，通过同一动作 ID 观察终态。保留必要读取、存档和回执，减少重复提交不改变物料、科技或游戏时间。 [现场证据](recovery-2026-12-01.md)
