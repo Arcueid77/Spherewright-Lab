@@ -54,8 +54,16 @@ The 13-minute recovery-to-warehouse window contained about two minutes of MCP ro
 
 **141126045** 同层原生复读 **154/930** 结构和 **245/1016** 壳格，星帆和在途火箭均 **0**。公开远程物流读取确认母星 **7536** 与 Caph II **2** 均无在途船。母星配置五个出货槽，实存 **1 氘棒、1 光子合并器**，处理器、量子芯片及组件槽为 **0**。Caph 接收站的四项需求库存均为 **0**，原稀有矿 **1013** 实存 **100**。当前发射侧缺可交的实物。规划扩充出站位时保留原矿槽及库存。 [整层原生预算](sphere-geometry-proof.md)
 
+**141125765** 普通保存入料配送器 **9448** 与六架机，实装 **1002** 需求。**141127173** 六机各夹 **12 矿**，原铜矿源路径有实载。随后新仓 **9441** 实存 **46 矿**、**58 矿／4 板**、**46 矿／10 板**。末次同切炉 **9442、9443** 各有 **5 铜板**且在工作，两个输出分拣也在工作。末次铜仓原件 SHA-256 `F363474951C826AC718693E6B52549B6F0152ADFC6D11F9C9EC90678F8202FF2`。外置出货仓已保留制造件，先按实产与下一环需求选原生出口。
+
+两台 **2202** 无线塔 **9449／9450** 按已证干地和原生普通施工连接原两网。**141128655–665** 原发电源 **2984**、煤矿机 **9429／8269**、供应站 **8283**、两配送器 **9439／9440** 均实读网 **5**、服务率 **1**。共网容量 **754443 J/tick**、需要和服务 **543400 J/tick**，普通保存 **141128677**。真实功率原件 SHA-256 `FF29AE486068DDBB86C6317009D4E06636DC38BEADECDAD119875ED05F96F0AD`，保存批次 `C5931D256BBC9A35AC957B527205AEBC0D2C4167380612F37D651526E867B450`。 [物品使用账](item-ledger.md)
+
+同区域详细 Native 实读 **141128901**。原电机 **724** 实有 **4 铁、2 齿轮、0 线圈**。涡轮 **814** 实有 **1 电机、4 线圈**，每轮要 **2 电机**。输出仓 **727、827** 为空，原生已接 **724→727→814→827**。原线圈供货仓 **298** 仍有多格正常实库存。准备合批启用共享收料与专用筛入，用两种产品实际出货而非设置证明恢复。轨道采集器的一份常规配方需要 **50 超磁环、20 加力推进器、20 满蓄电器和 1 星际站**。若连第一台能量枢纽、首批 **20** 蓄电器及星际站都自产，以普通配方至少合计 **70 超磁环、336 涡轮、180 钛合金和 48 粒子容器**。按实际库存可减料，额定产能由原生 Foundry 复核。
+
 The first reusable module is a **30-object** Native export from the working factory, with prism, combiner and sail assemblers, **17 belts, 8 sorters and 2 warehouses**. Native export refused the glass warehouse because it had an attachment. The smaller explicitly selected export exposes the actual glass and feed boundaries. Wire those for glass, boards and graphene. Construction parts are ready. Measure first output and feed rate from a paid copy before issuing multiple copies. [Live evidence](recovery-2026-12-01.md)
 
 执行耗时以原 RPC 发出与回执时间对齐。`r7-live39` 共 **1774** 请求、墙钟 **4549.8 秒**，RPC 等回执累计约 **95.2 秒**。24 个已观测的移动原动作等待 **703 秒**，10 个制造 **279 秒**，3 个普通建造 **107 秒**。调用耗时和原动作等待部分重叠，不能相加成总耗时。优先一次选址覆盖多机、合并同可及范围的备料、按原生批次施工，通过同一动作 ID 观察终态。保留必要读取、存档和回执，减少重复提交不改变物料、科技或游戏时间。 [现场证据](recovery-2026-12-01.md)
 
 Request dispatch and response timestamps for `r7-live39` show **1774** requests over **4549.8 wall seconds**, with about **95.2 seconds** of RPC time. Action waits were **703 seconds** for 24 moves, **279 seconds** for 10 crafts and **107 seconds** for 3 builds. RPC time overlaps some action waits. Prioritize site layouts covering many machines, collect supplies within one reachable area and let the local executor submit Native batches and follow their original IDs. [Live evidence](recovery-2026-12-01.md)
+
+并网后 **141129054–141129653** 和 **141129768–141130367** 两个不重叠 **600 tick** 窗口均观察到网 **5** 服务率 **1**。煤分别 **63 产／34 耗、62／49**。母星铜板两窗各实产 **25**，早期同长度窗口为 **5**，新模块仓从 **34** 增至 **46 板**。氢仍是 **10 产／28 耗、8／18**，因而继续优先保障氢和原料净供给。稀有矿调查 **4103** 在末窗实读 **52926/300000**。

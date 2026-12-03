@@ -2,6 +2,10 @@
 
 ## 从这里续跑 / Resume here
 
+- **煤场并网恢复满功率，自动铜厂已产板，转向电机和涡轮。** 唯一 `r7-live45` 实建无线塔 **9449、9450**，两侧原发电源、矿机 **9429/8269**、站 **8283** 和配送器 **9439/9440** 共网 **5**、服务率 **1**，普通保存 **141128677**。铜 **9448** 的六机 **12 矿／机**实载后，主仓 **9441** 样本 **46 矿→58 矿／4 板→46 矿／10 板**，两台铜炉 **9442/9443** 同切实际工作并各有 **5 板**。范围内实际物品证据 **103/138**。现有电机 **724** 缺磁线圈，涡轮 **814** 有线圈但缺电机，原 **727→814** 筛电机实物通道保留。唯一写者在一批领料与制配套，计划让 **727** 共享收线圈并给两台设备筛入。成功信号是两者实际工作、**827** 实收涡轮，并跟踪煤网新负载与现有铜输出的连续趋势。 [实物和功率原件](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
+
+  **The coal field is connected to the main grid, and the autonomous copper module is producing.** The next batch targets magnetic-coil delivery to the existing motor and turbine chain, with physical turbine output as the acceptance signal.
+
 - **铜模块已接自动入料，煤场准备连主网。** `r7-live44` 在 **141124159** 保存两配送器、六机和出货材料。外置仓准备撞原对象 **2975**，拒绝发生在受理前，零扣料。唯一 `r7-live45` **141124821** 同进程接回，结转 **317900** 请求含本轮 **145** 个只读。**9448** 付料装到新仓 **9441**，筛 **1002** 本地需求，六机实装，正常保存 **141125765**。独立窗口观察出货源 **9428→9448**、双炉及仓 **9441** 的实际铜板。**6 号网**复核仅发 **5000 J/tick**、需 **80349 J/tick**，火电 **8294** 空燃料。已准备两处干地无线塔，跨水 **29.569 m**，分别预期连原 **9430** 和 **2984**。两塔正常制造，接续批次将按实际铜到料、共网与消费者满足率推进。 [工时、供料与供电](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
   **The copper input depot is installed, commissioned and saved.** The planned separate outlet had a preacceptance occupancy refusal, so the module's original depot is being observed for its initial output. The same-process caller handoff retained all measured requests. Measured coal-network demand exceeds current generation. Two dry wireless-tower positions form a Native-sized route to the main grid, with the actual merge still to be checked.
