@@ -2,9 +2,11 @@
 
 ## 从这里续跑 / Resume here
 
-- **Caph 已实交 11 个新壳格，母星已投料并启动持续供铁套件。** 唯一 **r7-live47** 普通返航并保存，科研 **[4103,1505,1523]** 恢复，**4103 69006→73481**。**141165093** 原层结构 **154**、壳格 **245→256**，原 **11** 在轨回到 **0**。母星原铁仓 **28** 有 **3000** 纯铁，配送已使线圈目的仓 **727** 实收逾 **2600**。**240 线圈** 正常取用于扩产，**100 铁** 入原 **723** 启动电机线，原 **3404** 实入 **6 磁铁**，另留 **4 涡轮** 供首批氘棒。普通主档 **141165723**。唯一执行器已顺次开启正常部件制造，目标是原生付料装成 **28→723** 铁配送、看实际到货和涡轮持续产出，再让氘棒上跨星补给线。 [实物与工业进度](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
+- **母星氘棒自动进入跨星船，富油出货已原生升级。** 原 **3404→3403** 完成正常环料和氘棒加工，实见原分拣 **7546** 夹 **1802**。原 **7536** 的船实载 **3 根** 去 Caph **2**，已进入翘曲，Caph 站确认远程订单 **3**，实物到港尚待。供铁 **28→723** 已实到 **45 铁**，两配送器普通保存。科研 **3901** 已实上传，保留原三项队列。母星三口旧油井衰减，富井 **542／7075** 实存 **49 原油**，现有出链接原炼厂 **707**。接近后原生对 **7234** 实施 **2011→2012**，同 ID、原油货物和两端连接保全。接续以原油产出与进料、氢净产耗以及 Caph 到港为证，安排附近独立炼化与持续供电。 [实物与工业进度](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
-  **Eleven sails became physical shell cells, and Home is making the hardware for sustained iron delivery.** The original journey closed through a normal Home save and research is uploading. The latest ordinary save also preserves the drive and fuel inputs. The immediate production checks are physical iron freight, continued turbine output and deuteron rods.
+  **The original export line loaded three deuteron rods and sent a real vessel toward Caph.** The same Home save has working iron freight and active purple-matrix research. At the rich oil well, the original sorter was upgraded with both connections and its held crude conserved. The next checks are physical rod arrival and usable crude and hydrogen throughput.
+
+  **扩产更换为紧凑独立布局。** 补铁后三窗实产 **11 电机／1 涡轮**，旧涡轮支路线圈仍不足。签名 **39 对象** 原布局在 **24** 个原生候选和朝向均报告相同的 **3** 个 `ErrorInserterData` 与内部碰撞。保留原件，后续用更紧凑的实际生产布局和独立输入、输出，复用已经有效的铁和线圈配送。 [模板及原生工时](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
   **扩产改按当地可燃冰和实交付排序。** 续行后同一层观测 **11 张在轨，壳格仍 245**。Caph 主网用电满足率约 **90%**，原聚变站 **20** 空燃料。两页同快照读齐 **127** 个可燃冰矿脉、约 **996 万**常规储量。近原帆仓的 **29** 组有 **22** 条，原 **18** 矿已覆盖 **5** 条并实存 **50 可燃冰**。原化工 **21** 卡在氢输出，成品仓 **23** 实有 **1115 石墨烯／280 氢**。优先用当地资源建立标准化联产和独立出料，同时打通氘棒、发射侧供电与结构交付。 [原料和原生 Foundry 对账](../scenarios/v0.7-release-candidate/industrial-critical-path.md)
 
