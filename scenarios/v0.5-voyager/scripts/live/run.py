@@ -10,6 +10,10 @@ from factory import Factory
 from evidence import put
 
 def create_adapter(runtime):
+    if runtime.config.get('ownerSavedHomeContinuation') is True:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'v0.7-release-candidate'/'scripts'))
+        from owner_saved_home_factory import OwnerSavedHomeFactory
+        return OwnerSavedHomeFactory(runtime)
     if runtime.config.get('continuationProfile') == 'rc07-saved-primary':
         sys.path.insert(0,str(Path(__file__).resolve().parents[3]/'v0.7-release-candidate'/'scripts'))
         from primary_save_driver import PrimarySavedFactory
