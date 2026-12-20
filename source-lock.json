@@ -5,25 +5,25 @@
   "spherewright": {
     "repository": "Arcueid77/Spherewright",
     "submodulePath": "deps/Spherewright",
-    "sourceSha": "d3fb2d12f8ce2c8ee513a21da3fbbc8d6f88659d",
+    "sourceSha": "0c08d707ba0b8e8a34fad28cfb56eb9576ec25b6",
     "releaseTag": null,
     "productVersion": "0.7.0"
   },
   "native": {
-    "version": "0.10.35.29151",
-    "assemblySha256": "EF314425DADE51F529F184F07BE136CD3C2660A6A81515603C7226FBE7AB1D8C"
+    "version": "0.10.35.29659",
+    "assemblySha256": "35475698C4F8212FB67E2345F1C4427C3E6953BE0AB3D049CD5AF61FCA6DF67C"
   },
   "packages": {
     "manual": null,
     "thunderstore": null
   },
   "installed": {
-    "sourceSha": "d3fb2d12f8ce2c8ee513a21da3fbbc8d6f88659d",
+    "sourceSha": "0c08d707ba0b8e8a34fad28cfb56eb9576ec25b6",
     "productVersion": "0.7.0",
     "releaseTag": null,
     "native": {
-      "version": "0.10.35.29151",
-      "assemblySha256": "EF314425DADE51F529F184F07BE136CD3C2660A6A81515603C7226FBE7AB1D8C"
+      "version": "0.10.35.29659",
+      "assemblySha256": "35475698C4F8212FB67E2345F1C4427C3E6953BE0AB3D049CD5AF61FCA6DF67C"
     },
     "packages": {
       "manual": null,
@@ -31,11 +31,11 @@
     },
     "developmentArtifact": {
       "kind": "plugin_mcp_directory",
-      "manifestSha256": "42521B0EFB0D13360E4F1C6945D0EC66548A805B0CEB917CDE937CF29AADFB6C",
-      "pluginFiles": 5,
-      "mcpFiles": 224
+      "manifestSha256": "D23B3653F3F56F7D8DCE3E24235742AC00FD4AB0177F1DB3081843E53C59898E",
+      "pluginFiles": 7,
+      "mcpFiles": 47
     },
-    "evidence": "scenarios/v0.7-release-candidate/recovery-2026-12-01.md",
+    "evidence": "operations/active-handoff.md",
     "verification": "disk_verified",
     "runtimeState": "running_verified"
   },
