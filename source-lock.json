@@ -37,7 +37,7 @@
     },
     "evidence": "operations/active-handoff.md",
     "verification": "disk_verified",
-    "runtimeState": "running_verified"
+    "runtimeState": "not_running"
   },
   "acceptance": {
     "spec": "v0.4.0",
