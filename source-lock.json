@@ -18,7 +18,7 @@
     "thunderstore": null
   },
   "installed": {
-    "sourceSha": "4ffc939b9af60cb8aad475098887c0c70a8ad522",
+    "sourceSha": "41f5cfc0904f7af3dca85069299e3dd7ddd3663c",
     "productVersion": "0.7.0",
     "releaseTag": null,
     "native": {
@@ -31,13 +31,13 @@
     },
     "developmentArtifact": {
       "kind": "plugin_mcp_directory",
-      "manifestSha256": "12028B2503BCBF7986D3868C42942CE2B4122F2E9181CB7F51F486A5FCBB855B",
+      "manifestSha256": "CB54CE8316E474AEE806644D04682ECFBBEEEA81E326B8FA94CD72AC83B5F5B3",
       "pluginFiles": 4,
       "mcpFiles": 47
     },
     "evidence": "operations/active-handoff.md",
     "verification": "disk_verified",
-    "runtimeState": "running_verified"
+    "runtimeState": "running_unverified"
   },
   "acceptance": {
     "spec": "v0.4.0",
