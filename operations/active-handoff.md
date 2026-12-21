@@ -1,5 +1,11 @@
 # Active handoff / 活动交接
 
+## 2026-12-21 41f5cfc0 源码选定与冷切换准备 / Source selected and cold-cutover prepared
+
+- **源码与准确 CI。** 产品 `main` 的 `41f5cfc0904f7af3dca85069299e3dd7ddd3663c` 已通过准确 Windows Core CI `50754047892`。新同源开发候选清单 SHA-256 为 `CB54CE8316E474AEE806644D04682ECFBBEEEA81E326B8FA94CD72AC83B5F5B3`，54 项文件逐项重哈希通过，含 Plugin 7 项及 MCP 47 项。Lab 选定源码指向该提交，待完成本次隔离冷切换。 / **Source and exact CI.** Product `main` commit `41f5cfc0904f7af3dca85069299e3dd7ddd3663c` passed exact Windows Core CI `50754047892`. The same-source development candidate manifest SHA-256 is `CB54CE8316E474AEE806644D04682ECFBBEEEA81E326B8FA94CD72AC83B5F5B3`; all 54 files rehashed successfully, with 7 Plugin build files and 47 MCP files. Lab's selected source points to this commit; the isolated cold cutover is still pending.
+- **当前安装边界。** 当前磁盘实装仍是 `4ffc939b9af60cb8aad475098887c0c70a8ad522`，4 个 Plugin DLL 与 47 个 MCP 文件的既有安装记录保留。本候选尚未替换实装，也没有由本候选启动游戏或载入存档。4ffc 的 4 个实装 DLL 已另行只读复制并校验为私有回滚基线。 / **Current installation boundary.** The installed files on disk remain from `4ffc939b9af60cb8aad475098887c0c70a8ad522`; the existing record of 4 Plugin DLLs and 47 MCP files is retained. This candidate has not replaced the installation and has not started the game or loaded a save. The four installed 4ffc DLLs were separately copied and verified as a protected rollback baseline.
+- **Native 范围。** Native `0.10.35.29659` 仍只按已观察试跑范围记录，不表述为一般支持。源码选定及离线清单校验不代表新实装、读档或游戏验收。 / **Native scope.** Native `0.10.35.29659` remains limited to the observed trial scope and is not described as generally supported. Source selection and offline manifest checks do not prove a new installation, save load or gameplay acceptance.
+
 ## 2026-12-21 4ffc939b 隔离安装与启动握手 / 4ffc939b isolated install and startup handshake
 
 - **选定源码与CI。** 产品 `main` 的 `4ffc939b9af60cb8aad475098887c0c70a8ad522` 通过准确 Windows Core CI `50740509533`。Lab 已通过精确 SHA CI `50743817500` 并选定该提交。cohort 清单 SHA-256 为 `12028B2503BCBF7986D3868C42942CE2B4122F2E9181CB7F51F486A5FCBB855B`，目录含 Plugin 7 文件和 MCP 47 文件。 / **Selected source and CI.** Product `main` commit `4ffc939b9af60cb8aad475098887c0c70a8ad522` passed exact Windows Core CI `50740509533`. Lab passed exact-SHA CI `50743817500` and selected this commit. Cohort manifest SHA-256: `12028B2503BCBF7986D3868C42942CE2B4122F2E9181CB7F51F486A5FCBB855B`; its directory contains 7 Plugin files and 47 MCP files.
