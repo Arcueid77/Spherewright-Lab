@@ -5,7 +5,7 @@
   "spherewright": {
     "repository": "Arcueid77/Spherewright",
     "submodulePath": "deps/Spherewright",
-    "sourceSha": "68980abce8d875a809ad4d4830a183b20b093fbb",
+    "sourceSha": "85691ef8730861538c575053f04a7f21e74fc40a",
     "releaseTag": null,
     "productVersion": "0.7.0"
   },
@@ -18,7 +18,7 @@
     "thunderstore": null
   },
   "installed": {
-    "sourceSha": "68980abce8d875a809ad4d4830a183b20b093fbb",
+    "sourceSha": "85691ef8730861538c575053f04a7f21e74fc40a",
     "productVersion": "0.7.0",
     "releaseTag": null,
     "native": {
@@ -31,13 +31,13 @@
     },
     "developmentArtifact": {
       "kind": "plugin_mcp_directory",
-      "manifestSha256": "D806BEC0FB518BDAD81ED4EDE4F69595888FDA9E3A36BFE3DBD0F0FEDABAAD82",
+      "manifestSha256": "0902FD93CB32D1D43329775AC8426B93D26F2C5C55C0A8DD4DB4C5ADBD1D4783",
       "pluginFiles": 7,
       "mcpFiles": 47
     },
     "evidence": "operations/active-handoff.md",
     "verification": "disk_verified",
-    "runtimeState": "running_verified"
+    "runtimeState": "not_running"
   },
   "acceptance": {
     "spec": "v0.4.0",
