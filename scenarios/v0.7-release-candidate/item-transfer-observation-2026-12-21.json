@@ -1,0 +1,48 @@
+{
+  "sourceSha": "41f5cfc0904f7af3dca85069299e3dd7ddd3663c",
+  "nativeVersion": "0.10.35.29659",
+  "qualification": "isolated trial observation only",
+  "nativeRpcCaptureSha256": "88DB02897615518EBD13AE32226C0DD57B166D4A88A4A5D91159D0B467347C33",
+  "scope": "These records prove conserved stock movement between a storage and the player inventory. They do not prove that the listed equipment was used.",
+  "observations": [
+    {
+      "itemId": 2002,
+      "transferredCount": 6,
+      "direction": "storage-to-player",
+      "terminalState": "completed",
+      "succeeded": true,
+      "terminalGameTick": 144346350,
+      "playerCountBefore": 0,
+      "playerCountAfter": 6,
+      "storageCountBefore": 6,
+      "storageCountAfter": 0,
+      "useEvidence": "inventory_transfer_only"
+    },
+    {
+      "itemId": 2030,
+      "transferredCount": 1,
+      "direction": "storage-to-player",
+      "terminalState": "completed",
+      "succeeded": true,
+      "terminalGameTick": 144346399,
+      "playerCountBefore": 0,
+      "playerCountAfter": 1,
+      "storageCountBefore": 5,
+      "storageCountAfter": 4,
+      "useEvidence": "inventory_transfer_only"
+    },
+    {
+      "itemId": 2401,
+      "transferredCount": 1,
+      "direction": "player-to-storage",
+      "terminalState": "completed",
+      "succeeded": true,
+      "terminalGameTick": 144346443,
+      "playerCountBefore": 1,
+      "playerCountAfter": 0,
+      "storageCountBefore": 0,
+      "storageCountAfter": 1,
+      "useEvidence": "inventory_transfer_only"
+    }
+  ]
+}

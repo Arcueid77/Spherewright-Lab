@@ -111,14 +111,14 @@ The same mature world's **32-star** catalog at **138597877** showed exploration 
 | 1803 | 反物质燃料棒 | 纳入 | 未证 |
 | 1804 | 奇异湮灭燃料棒 | 排除 | 唯一原生配方 156 消耗专用黑雾材料核心素 5205。 [原生范围依据](scope-native-evidence-2026-12-01.json) |
 | 2001 | 传送带 | 纳入 | 基础带组成过滤器产线，目标仓实际收到物料；[同档历史实机记录](../v0.6-ascension/current-status.md)。 |
-| 2002 | 高速传送带 | 纳入 | 未证 |
+| 2002 | 高速传送带 | 纳入 | 实际使用未证；tick 144346350 原生终态守恒从仓库转入背包 6 件，带上运输货物仍未证。[转运观察](item-transfer-observation-2026-12-21.json) / Actual use remains unproven. A Native terminal transfer moved 6 items from storage into inventory at tick 144346350; belt cargo transport is unproven. [Transfer observation](item-transfer-observation-2026-12-21.json) |
 | 2003 | 极速传送带 | 纳入 | 未证 |
 | 2011 | 分拣器 | 纳入 | 普通分拣器组成过滤器产线并观察到持料；[同档历史实机记录](../v0.6-ascension/current-status.md)。 |
 | 2012 | 高速分拣器 | 纳入 | 手搓极速分拣器实际消耗 2；[同档接续记录](recovery-2026-12-01.md)。 |
 | 2013 | 极速分拣器 | 纳入 | 既有分拣器 `6912` 在 tick 137090948 实际处于插入阶段且持有 1 件；[同档接续记录](recovery-2026-12-01.md)。 |
 | 2014 | 集装分拣器 | 纳入 | 未证 |
 | 2020 | 四向分流器 | 纳入 | 同档原生分流器 **6718→6719** 实际用作叠放小仓 **6730** 的承托，连接互指。**125430148／125431640** 该托仓的实物铁块正常取出 **1→0**、补回 **0→1**，背包守恒。承托读回与实取回执 SHA-256 `51921014572240A9BD93618AE46673E0CA8AE6330861E0C36AC8C07B97F540B2`、`05B553B6565D76D4426A32C5B695F39043FA8241C32A431F7C21E2CDB1AED86D`。 [同档叠放使用](../v0.5-stacking-navigation/current-status.md) |
-| 2030 | 流速监测器 | 纳入 | 未证 |
+| 2030 | 流速监测器 | 纳入 | 实际使用未证；tick 144346399 原生终态守恒从仓库转入背包 1 件，流量测量功能仍未证。[转运观察](item-transfer-observation-2026-12-21.json) / Actual use remains unproven. A Native terminal transfer moved 1 item from storage into inventory at tick 144346399; flow measurement is unproven. [Transfer observation](item-transfer-observation-2026-12-21.json) |
 | 2040 | 自动集装机 | 纳入 | 同一成熟世界的原生实机将 22 件单件石材送入，观察到 2 件合为 1 个货物堆，石材最终守恒收回；两次备份的嵌入身份及世界描述已核同。 [历史实际合堆](../v0.5-stacking-navigation/current-status.md) [身份复核](recovery-2026-12-01.md#同档历史设备实用复核--same-world-historical-device-use) |
 | 2101 | 小型储物仓 | 纳入 | 仓 `6903` 在冷恢复后实际存放并正常转出钛晶石；[同档接续记录](recovery-2026-12-01.md)。 |
 | 2102 | 大型储物仓 | 纳入 | 同档母星实体 6733 在 138593137 使用型号 2102 储存 2 铁块，原生库存逐格读回。 [同档实机回执](recovery-2026-12-01.md) |
@@ -159,7 +159,7 @@ The same mature world's **32-star** catalog at **138597877** showed exploration 
 | 2317 | 量子化工厂 | 纳入 | 实际使用未证：原生配方 124 使用化工厂、钛化玻璃、奇异物质和量子芯片，不得仅因高级设备而排除；实际使用未证。[原生目录证据](scope-native-evidence-2026-12-01.json)。 |
 | 2318 | 重组式制造台 | 排除 | 唯一原生配方 154 消耗黑雾物质重组器 5203 和能量碎片 5206。 [原生范围依据](scope-native-evidence-2026-12-01.json) |
 | 2319 | 负熵熔炉 | 排除 | 唯一原生配方 155 消耗黑雾负熵奇点 5204 和能量碎片 5206。 [原生范围依据](scope-native-evidence-2026-12-01.json) |
-| 2401 | 全息信标 | 纳入 | 未证 |
+| 2401 | 全息信标 | 纳入 | 实际使用未证；tick 144346443 原生终态守恒将背包 1 件转入仓库，放置或启用仍未证。[转运观察](item-transfer-observation-2026-12-21.json) / Actual use remains unproven. A Native terminal transfer moved 1 item from inventory into storage at tick 144346443; placement or activation is unproven. [Transfer observation](item-transfer-observation-2026-12-21.json) |
 | 2901 | 矩阵研究站 | 纳入 | 绿矩阵站获得量子芯片后实际产出引力矩阵，已在输出仓观察；[同档接续记录](recovery-2026-12-01.md)。 |
 | 2902 | 自演化研究站 | 排除 | 唯一原生配方 153 消耗黑雾硅基神经元 5202 和黑雾矩阵 5201。 [原生范围依据](scope-native-evidence-2026-12-01.json) |
 | 3001 | 高斯机枪塔 | 排除 | 属于黑雾目标防御炮塔，独立功能为武器瞄准与攻击。 [原生范围依据](scope-native-evidence-2026-12-01.json) |

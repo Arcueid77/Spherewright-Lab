@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -60,6 +61,88 @@ class TechnologyObservationTests(unittest.TestCase):
             path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "identity_invalid"):
                 verify(target)
+
+    def test_trial_version_pair_is_exact_and_source_bound(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            for name in ("technology-native-observation-2026-12-01.json", LATEST_OBSERVATION,
+                         "catalog-coverage-2026-12-01.json", "catalog-identities.json", "technology-ledger.md",
+                         "item-ledger.md", "scope-native-evidence-2026-12-01.json"):
+                shutil.copyfile(ROOT / name, target / name)
+            path = target / LATEST_OBSERVATION
+            latest = json.loads(path.read_text(encoding="utf-8"))
+            latest["nativeVersion"] = "0.10.35.29660"
+            path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "technology_observation_identity_invalid"):
+                verify(target)
+            latest["nativeVersion"] = "0.10.35.29659"
+            latest["sourceSha"] = "0" * 40
+            path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "technology_observation_identity_invalid"):
+                verify(target)
+
+    def test_same_native_version_historical_cut_still_validates(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            for name in ("technology-native-observation-2026-12-01.json", LATEST_OBSERVATION,
+                         "catalog-coverage-2026-12-01.json", "catalog-identities.json", "technology-ledger.md",
+                         "item-ledger.md", "scope-native-evidence-2026-12-01.json"):
+                shutil.copyfile(ROOT / name, target / name)
+            historical = json.loads((ROOT / "technology-native-observation-2026-12-04-range3.json").read_text(encoding="utf-8"))
+            latest_path = target / LATEST_OBSERVATION
+            latest_path.write_text(json.dumps(historical, ensure_ascii=False), encoding="utf-8")
+            ledger_path = target / "technology-ledger.md"
+            lines = ledger_path.read_text(encoding="utf-8").splitlines(keepends=True)
+            by_id = {row["techId"]: row for row in historical["technologies"]}
+            for index, line in enumerate(lines):
+                if not line.startswith("| "):
+                    continue
+                parts = line.split("|")
+                try:
+                    tech_id = int(parts[1].strip())
+                except (IndexError, ValueError):
+                    continue
+                row = by_id.get(tech_id)
+                if row is None:
+                    continue
+                state = (f"{'是' if row['unlocked'] else '否'}；{row['currentLevel']} / {row['maximumLevel']}；"
+                         f"{row['hashUploaded']} / {row['hashRequired']} hash")
+                parts[5] = " " + state + " "
+                lines[index] = "|".join(parts)
+            ledger_path.write_text("".join(lines), encoding="utf-8")
+            report = verify(target)
+            self.assertEqual("0.10.35.29151", report["latestObservation"]["nativeVersion"])
+
+    def test_private_mcp_jsonl_can_recheck_the_exact_latest_cut(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            for name in ("technology-native-observation-2026-12-01.json", LATEST_OBSERVATION,
+                         "catalog-coverage-2026-12-01.json", "catalog-identities.json", "technology-ledger.md",
+                         "item-ledger.md", "scope-native-evidence-2026-12-01.json"):
+                shutil.copyfile(ROOT / name, target / name)
+            latest_path = target / LATEST_OBSERVATION
+            latest = json.loads(latest_path.read_text(encoding="utf-8"))
+            capture = {
+                "capturedAtGameTick": latest["capturedAtGameTick"],
+                "nativeTechnologyCatalog": {
+                    "coverageComplete": True, "coverageIssues": [],
+                    "declaredPrototypeCount": len(latest["technologies"]),
+                    "entries": [{"techId": row["techId"], "hasSaveState": True}
+                                for row in latest["technologies"]],
+                },
+                "technologies": latest["technologies"],
+            }
+            record = {
+                "request": {"method": "tools/call", "params": {"name": "spherewright_get_progression_state"}},
+                "response": {"result": {"structuredContent": {"success": True, "result": capture}}},
+            }
+            raw = (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8")
+            raw_path = target / "private-progression-rpc.jsonl"
+            raw_path.write_bytes(raw)
+            latest["originalCaptureSha256"] = hashlib.sha256(raw).hexdigest().upper()
+            latest_path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
+            report = verify(target, latest_raw_path=raw_path)
+            self.assertTrue(report["latestObservation"]["rawCaptureRechecked"])
 
 
 if __name__ == "__main__":

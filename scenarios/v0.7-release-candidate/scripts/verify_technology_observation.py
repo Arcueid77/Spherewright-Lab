@@ -13,8 +13,38 @@ FIELDS = ("techId", "name", "unlocked", "currentLevel", "maximumLevel", "hashUpl
           "matrixRequirements", "itemRequirements", "completionItemRewards")
 
 
-LATEST_OBSERVATION = "technology-native-observation-2026-12-04-range3.json"
+LATEST_OBSERVATION = "technology-native-observation-2026-12-21.json"
 REPEATING_NATIVE_MAXIMUM = 10000
+LATEST_TRIAL_VERSION_PAIR = ("0.10.35.29151", "0.10.35.29659", "41f5cfc0904f7af3dca85069299e3dd7ddd3663c")
+
+
+def load_latest_capture(raw):
+    """Read either a normalized capture or the public MCP JSONL that contains it."""
+    try:
+        value = json.loads(raw.decode("utf-8-sig"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        value = None
+    if isinstance(value, dict) and "technologies" in value:
+        return value
+
+    records = []
+    for line in raw.decode("utf-8-sig").splitlines():
+        if not line.strip():
+            continue
+        try:
+            records.append(json.loads(line))
+        except json.JSONDecodeError as exc:
+            raise ValueError("latest_technology_original_capture_invalid") from exc
+    matching = [record for record in records
+                if record.get("request", {}).get("method") == "tools/call"
+                and record.get("request", {}).get("params", {}).get("name") == "spherewright_get_progression_state"]
+    if len(matching) != 1:
+        raise ValueError("latest_technology_original_capture_invalid")
+    structured = matching[0].get("response", {}).get("result", {}).get("structuredContent", {})
+    capture = structured.get("result")
+    if structured.get("success") is not True or not isinstance(capture, dict):
+        raise ValueError("latest_technology_original_capture_invalid")
+    return capture
 
 
 def summarize_level_progress(first_cut, current_cut, excluded_scope):
@@ -141,7 +171,9 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
     ledger_entries = entries
     if latest_path.exists():
         latest = json.loads(latest_path.read_text(encoding="utf-8"))
-        if (latest.get("nativeVersion") != observed["nativeVersion"]
+        same_version = latest.get("nativeVersion") == observed["nativeVersion"]
+        exact_trial_pair = (observed["nativeVersion"], latest.get("nativeVersion"), latest.get("sourceSha")) == LATEST_TRIAL_VERSION_PAIR
+        if (not (same_version or exact_trial_pair)
                 or latest.get("completeNativeTechnologyCount") != len(tech_ids)
                 or not re.fullmatch(r"[0-9a-f]{40}", latest.get("sourceSha", ""))
                 or not re.fullmatch(r"[0-9A-F]{64}", latest.get("originalCaptureSha256", ""))
@@ -221,7 +253,7 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
         raw = Path(latest_raw_path).read_bytes()
         if latest is None or hashlib.sha256(raw).hexdigest().upper() != latest["originalCaptureSha256"]:
             raise ValueError("latest_technology_original_capture_changed")
-        original = json.loads(raw.decode("utf-8-sig"))
+        original = load_latest_capture(raw)
         catalog = original["nativeTechnologyCatalog"]
         if (not catalog["coverageComplete"] or catalog["coverageIssues"]
                 or catalog["declaredPrototypeCount"] != len(tech_ids)
@@ -232,6 +264,7 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
             raise ValueError("latest_technology_original_fields_changed")
     latest_observation = None if latest is None else {
         "sourceSha": latest["sourceSha"], "capturedAtGameTick": latest["capturedAtGameTick"],
+        "nativeVersion": latest["nativeVersion"],
         "unlockedStates": sum(row["unlocked"] for row in ledger_entries),
         "technologies": len(ledger_entries), "rawCaptureRechecked": latest_raw_path is not None,
     }
