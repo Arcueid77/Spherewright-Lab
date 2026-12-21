@@ -5,7 +5,7 @@
   "spherewright": {
     "repository": "Arcueid77/Spherewright",
     "submodulePath": "deps/Spherewright",
-    "sourceSha": "85691ef8730861538c575053f04a7f21e74fc40a",
+    "sourceSha": "4ffc939b9af60cb8aad475098887c0c70a8ad522",
     "releaseTag": null,
     "productVersion": "0.7.0"
   },
@@ -37,7 +37,7 @@
     },
     "evidence": "operations/active-handoff.md",
     "verification": "disk_verified",
-    "runtimeState": "not_running"
+    "runtimeState": "running_unverified"
   },
   "acceptance": {
     "spec": "v0.4.0",
