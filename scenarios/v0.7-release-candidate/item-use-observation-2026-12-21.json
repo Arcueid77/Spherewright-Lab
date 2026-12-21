@@ -1,0 +1,47 @@
+{
+  "sourceSha": "41f5cfc0904f7af3dca85069299e3dd7ddd3663c",
+  "nativeVersion": "0.10.35.29659",
+  "qualification": "isolated trial observation only",
+  "nativeRpcCaptureSha256": "2AAD1B54EEA16A27D6DFE5ADBD0AA4669D93343770FAD2CA50043C8589908E42",
+  "scope": "This record proves actual native handcraft recipe input consumption for item 2002. It does not prove that a belt transported cargo.",
+  "observations": [
+    {
+      "itemId": 2002,
+      "recipeId": 92,
+      "actionKind": "native_handcraft",
+      "terminalState": "completed",
+      "succeeded": true,
+      "terminalGameTick": 144572022,
+      "originalTaskBound": true,
+      "remainingExecutions": 0,
+      "undeliveredProductCount": 0,
+      "inputs": [
+        {
+          "itemId": 1123,
+          "consumedCount": 1
+        },
+        {
+          "itemId": 1205,
+          "consumedCount": 1
+        },
+        {
+          "itemId": 2002,
+          "consumedCount": 3,
+          "playerCountBefore": 6,
+          "playerCountAfter": 3
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": 2003,
+          "producedCount": 3,
+          "playerCountBefore": 0,
+          "playerCountAfter": 3
+        }
+      ],
+      "inventoryReadbackGameTick": 144573084,
+      "coveredByVerifiedNormalSaveGameTick": 144745550,
+      "usageClassification": "item_2002_use_proven; item_2003_use_unproven"
+    }
+  ]
+}
