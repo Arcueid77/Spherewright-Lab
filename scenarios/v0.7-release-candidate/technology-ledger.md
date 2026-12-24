@@ -1,8 +1,8 @@
 # 0.7 科技与升级台账 / Technology and upgrade ledger
 
-表中“当前原生状态”列来自同一成熟档世界、源码 **960c69fb** 的完整 **315** 项读取，tick **145177132**。后续正常保存 **145177177** 已成功验证并覆盖该切面；范围内有限／一次性科技 **126/221** 完成，无限科技首级 **0/7** 完成。**12/21** 的完整切面 **144847974** 由保存 **144848024** 覆盖，范围内有限／一次性 **125/221** 完成、无限首级 **0/7** 完成。Native **0.10.35.29659** 仅为隔离试跑观察，不代表一般兼容支持。**4002／4003 配送范围 2、3 级**均已正常完成；本切面不是最终完成证明。保留此前切面 **144738840** 与 **144351474**：[当前观察](technology-native-observation-2026-12-24-145177132.json)、[12/21 保存覆盖的观察](technology-native-observation-2026-12-21-144847974.json)、[12/21 较早观察](technology-native-observation-2026-12-21-144738840.json)、[此前观察](technology-native-observation-2026-12-21.json)、**29151** 的[2026-12-04 切面](technology-native-observation-2026-12-04-range3.json)、同日[先前切面](technology-native-observation-2026-12-04.json)及 **083d9e2b** 的[2026-12-03 切面](technology-native-observation-2026-12-03.json)。
+表中“当前原生状态”列来自同一成熟档、源码 **960c69fb** 的完整 **315** 项读取，tick **145616480**。正常 Save 于 **145647290** 终态成功并由会话读回覆盖该切面；范围内有限／一次性科技 **129/221** 完成，无限科技首级 **0/7** 完成。科技 **2304** 于 **145220173**、**2404** 于 **145375565**、**2204** 于 **145609145** 解锁。更早的完整切面为 **145459779**（保存 **145508595**，**128/221**）、**145225429**（保存 **145227473**，**127/221**）、**145177132**（保存 **145177177**，**126/221**）及 **144847974**（保存 **144848024**，**125/221**）。Native **0.10.35.29659** 仅为隔离试跑观察，不代表一般兼容支持。配送范围 **4002／4003** 的既有实证仍保留；本次切面不是最终完成证明。保留全部原生观察文件，最新切面见 [129/221 观察](technology-native-observation-2026-12-24-145616480.json)，此前切面见 [128/221](technology-native-observation-2026-12-24-145459779.json)、[127/221](technology-native-observation-2026-12-24-145225429.json)、[126/221](technology-native-observation-2026-12-24-145177132.json)、[125/221](technology-native-observation-2026-12-21-144847974.json)、[144738840](technology-native-observation-2026-12-21-144738840.json)、[此前观察](technology-native-observation-2026-12-21.json)、**29151** 的[12/04 切面](technology-native-observation-2026-12-04-range3.json)和同日[先前切面](technology-native-observation-2026-12-04.json)。
 
-The current Native state column comes from a complete **315**-entry read of the same mature world on source **960c69fb**, at tick **145177132**. The later normal Save at **145177177** was verified and covers this cut. **126/221** in-scope finite or one-shot technologies and **0/7** repeatable first levels are complete. The **December 21** complete cut at **144847974** was covered by the verified Save at **144848024**, with **125/221** in-scope finite or one-shot technologies and **0/7** repeatable first levels complete. Native **0.10.35.29659** is recorded only as an isolated trial observation, not as general compatibility support. Distribution-range levels **2 and 3 (4002/4003)** were completed normally; this cut is not final completion evidence. Earlier cuts at **144738840** and **144351474** remain preserved: [current observation](technology-native-observation-2026-12-24-145177132.json), [December 21 saved cut](technology-native-observation-2026-12-21-144847974.json), [earlier December 21 cut](technology-native-observation-2026-12-21-144738840.json), [prior observation](technology-native-observation-2026-12-21.json), the **29151** [December 4 cut](technology-native-observation-2026-12-04-range3.json), the earlier [December 4 cut](technology-native-observation-2026-12-04.json), and the **083d9e2b** [December 3 cut](technology-native-observation-2026-12-03.json).
+The current Native state column comes from a complete **315**-entry read of the same mature world on source **960c69fb**, at tick **145616480**. The normal Save completed successfully at **145647290** and was read back by the session, covering this cut; **129/221** in-scope finite or one-shot technologies and **0/7** repeatable first levels are complete. Technologies **2304**, **2404** and **2204** unlocked at **145220173**, **145375565** and **145609145**, respectively. Earlier complete cuts were **145459779** (saved at **145508595**, **128/221**), **145225429** (saved at **145227473**, **127/221**), **145177132** (saved at **145177177**, **126/221**) and **144847974** (saved at **144848024**, **125/221**). Native **0.10.35.29659** remains an isolated trial observation and is not a general compatibility claim. Earlier evidence for distribution-range technologies **4002/4003** remains preserved; this cut is not final completion evidence. All Native observation files remain preserved: the latest is the [129/221 cut](technology-native-observation-2026-12-24-145616480.json), with earlier [128/221](technology-native-observation-2026-12-24-145459779.json), [127/221](technology-native-observation-2026-12-24-145225429.json), [126/221](technology-native-observation-2026-12-24-145177132.json), [125/221](technology-native-observation-2026-12-21-144847974.json), [144738840](technology-native-observation-2026-12-21-144738840.json), [prior observation](technology-native-observation-2026-12-21.json), the **29151** [December 4 cut](technology-native-observation-2026-12-04-range3.json) and the earlier [same-day cut](technology-native-observation-2026-12-04.json).
 
 冷启动后的 Native 全原型与存档状态读取：产品 `3a6e0b93809f7cbfbcf2403c7e2b4aadc2205075`，tick **137090004**，[原型覆盖与回执哈希](catalog-coverage-2026-12-01.json)；本列为当时原始解锁、等级和 hash 数值，最终范围、有限满级和无限档完成仍待逐项核实。 [逐 ID 原生要求、前置、配方与等级快照](technology-native-observation-2026-12-01.json)保留同一读取的脱敏字段；它不是最终完成证明。
 历史科技状态读取：DSP `0.10.35.29151`，产品 `cacf19a0f7345226be35bc90abfcb37e8cbfd6d5`，tick **135184707**，共 **315** 个状态 ID；受保护原始回执 SHA-256 `60f7d9c5ac9f92f8d9a50a39d1068b6b01f5791a1ac5e455ced50040199a3ea5`。
@@ -68,7 +68,7 @@ The current Native state column comes from a complete **315**-entry read of the 
 | 1502 | 光子变频 | 是 | 0 / 0 | 是；0 / 0；36000 / 36000 hash | 待核实 |
 | 1503 | 太阳帆轨道系统 | 是 | 0 / 0 | 是；0 / 0；54000 / 54000 hash | 待核实 |
 | 1504 | 射线接收站 | 是 | 0 / 0 | 是；0 / 0；108000 / 108000 hash | 待核实 |
-| 1505 | 行星电离层利用 | 否 | 0 / 0 | 否；0 / 0；101518 / 360000 hash | 纳入，正常取得的引力矩阵已实际用于科研。 [接续实机记录](recovery-2026-12-01.md) |
+| 1505 | 行星电离层利用 | 否 | 0 / 0 | 否；0 / 0；101556 / 360000 hash | 纳入，正常取得的引力矩阵已实际用于科研。 [接续实机记录](recovery-2026-12-01.md) |
 | 1506 | 狄拉克逆变机制 | 否 | 0 / 0 | 否；0 / 0；0 / 540000 hash | 待核实 |
 | 1507 | 宇宙矩阵 | 否 | 0 / 0 | 否；0 / 0；0 / 720000 hash | 待核实 |
 | 1508 | 任务完成 ! | 否 | 0 / 0 | 否；0 / 0；0 / 3600000 hash | 待核实 |
@@ -78,7 +78,7 @@ The current Native state column comes from a complete **315**-entry read of the 
 | 1513 | 地热开采 | 否 | 0 / 0 | 是；0 / 0；144000 / 144000 hash | 待核实 |
 | 1521 | 高强度轻质结构 | 是 | 0 / 0 | 是；0 / 0；360000 / 360000 hash | 待核实 |
 | 1522 | 垂直发射井 | 是 | 0 / 0 | 是；0 / 0；576000 / 576000 hash | 待核实 |
-| 1523 | 戴森球应力系统 | 否 | 2 / 6 | 否；2 / 6；4680 / 540000 hash | 纳入，原生等级 2/6，继续达到整球极区所需纬度。 [当前原生状态](technology-native-observation-2026-12-03.json) |
+| 1523 | 戴森球应力系统 | 否 | 2 / 6 | 否；2 / 6；4728 / 540000 hash | 纳入，原生等级 2/6，继续达到整球极区所需纬度。 [当前原生状态](technology-native-observation-2026-12-03.json) |
 | 1601 | 基础物流系统 | 是 | 0 / 0 | 是；0 / 0；1800 / 1800 hash | 待核实 |
 | 1602 | 改良物流系统 | 是 | 0 / 0 | 是；0 / 0；18000 / 18000 hash | 待核实 |
 | 1603 | 高效物流系统 | 是 | 0 / 0 | 是；0 / 0；72000 / 72000 hash | 待核实 |
@@ -132,7 +132,7 @@ The current Native state column comes from a complete **315**-entry read of the 
 | 2201 | 机械骨骼 | 否 | 1 / 1 | 是；1 / 1；7200 / 7200 hash | 待核实 |
 | 2202 | 机械骨骼 | 否 | 2 / 2 | 是；2 / 2；36000 / 36000 hash | 待核实 |
 | 2203 | 机械骨骼 | 否 | 3 / 3 | 是；3 / 3；72000 / 72000 hash | 待核实 |
-| 2204 | 机械骨骼 | 否 | 4 / 4 | 否；4 / 4；0 / 180000 hash | 待核实 |
+| 2204 | 机械骨骼 | 否 | 4 / 4 | 是；4 / 4；180000 / 180000 hash | 待核实 |
 | 2205 | 机械骨骼 | 否 | 5 / 5 | 否；5 / 5；0 / 240000 hash | 待核实 |
 | 2206 | 机械骨骼 | 否 | 6 / 6 | 否；6 / 6；0 / 300000 hash | 待核实 |
 | 2207 | 机械骨骼 | 否 | 7 / 7 | 否；7 / 7；0 / 360000 hash | 待核实 |
@@ -140,14 +140,14 @@ The current Native state column comes from a complete **315**-entry read of the 
 | 2301 | 机舱容量 | 否 | 1 / 1 | 是；1 / 1；7200 / 7200 hash | 正常完成、背包 40→50 格，主档 138716331。 [同档实机证据](recovery-2026-12-01.md) |
 | 2302 | 机舱容量 | 否 | 2 / 2 | 是；2 / 2；36000 / 36000 hash | 已证满级，原生解锁 tick 141109148 [切面](technology-native-observation-2026-12-03.json) |
 | 2303 | 机舱容量 | 否 | 3 / 3 | 是；3 / 3；72000 / 72000 hash | 待核实 |
-| 2304 | 机舱容量 | 否 | 4 / 4 | 否；4 / 4；64446 / 180000 hash | 待核实 |
+| 2304 | 机舱容量 | 否 | 4 / 4 | 是；4 / 4；180000 / 180000 hash | 待核实 |
 | 2305 | 机舱容量 | 否 | 5 / 5 | 否；5 / 5；0 / 240000 hash | 待核实 |
 | 2306 | 机舱容量 | 否 | 6 / 6 | 否；6 / 6；0 / 600000 hash | 待核实 |
 | 2307 | 机舱容量 | 否 | 7 / 7 | 否；7 / 7；0 / 900000 hash | 待核实 |
 | 2401 | 通讯控制 | 是 | 1 / 1 | 是；1 / 1；9000 / 9000 hash | 待核实 |
 | 2402 | 通讯控制 | 是 | 2 / 2 | 是；2 / 2；36000 / 36000 hash | 待核实 |
 | 2403 | 通讯控制 | 是 | 3 / 3 | 是；3 / 3；72000 / 72000 hash | 待核实 |
-| 2404 | 通讯控制 | 否 | 4 / 4 | 否；4 / 4；0 / 180000 hash | 待核实 |
+| 2404 | 通讯控制 | 否 | 4 / 4 | 是；4 / 4；180000 / 180000 hash | 待核实 |
 | 2405 | 通讯控制 | 否 | 5 / 5 | 否；5 / 5；0 / 300000 hash | 待核实 |
 | 2406 | 通讯控制 | 否 | 6 / 6 | 否；6 / 6；0 / 1440000 hash | 待核实 |
 | 2407 | 通讯控制 | 否 | 7 / 88 | 否；7 / 88；0 / 1800000 hash | 待核实 |
@@ -195,7 +195,7 @@ The current Native state column comes from a complete **315**-entry read of the 
 | 3105 | 太阳帆寿命 | 否 | 5 / 5 | 否；5 / 5；0 / 480000 hash | 待核实 |
 | 3106 | 太阳帆寿命 | 否 | 6 / 6 | 否；6 / 6；0 / 1200000 hash | 待核实 |
 | 3201 | 射线传输效率 | 否 | 1 / 1 | 是；1 / 1；54000 / 54000 hash | 待核实 |
-| 3202 | 射线传输效率 | 否 | 2 / 2 | 否；2 / 2；0 / 144000 hash | 待核实 |
+| 3202 | 射线传输效率 | 否 | 2 / 2 | 否；2 / 2；54 / 144000 hash | 待核实 |
 | 3203 | 射线传输效率 | 否 | 3 / 3 | 否；3 / 3；0 / 180000 hash | 待核实 |
 | 3204 | 射线传输效率 | 否 | 4 / 4 | 否；4 / 4；0 / 360000 hash | 待核实 |
 | 3205 | 射线传输效率 | 否 | 5 / 5 | 否；5 / 5；0 / 420000 hash | 待核实 |
@@ -209,7 +209,7 @@ The current Native state column comes from a complete **315**-entry read of the 
 | 3305 | 分拣器货物叠加 | 否 | 5 / 5 | 否；5 / 5；0 / 900000 hash | 待核实 |
 | 3306 | 分拣器货物集装 | 否 | 1 / 1 | 否；1 / 1；0 / 1080000 hash | 待核实 |
 | 3311 | 集装分拣器改良 | 否 | 1 / 1 | 是；1 / 1；60000 / 60000 hash | 待核实 |
-| 3312 | 集装分拣器改良 | 否 | 2 / 2 | 否；2 / 2；0 / 96000 hash | 待核实 |
+| 3312 | 集装分拣器改良 | 否 | 2 / 2 | 否；2 / 2；2067 / 96000 hash | 待核实 |
 | 3313 | 集装分拣器改良 | 否 | 3 / 3 | 否；3 / 3；0 / 120000 hash | 待核实 |
 | 3314 | 集装分拣器改良 | 否 | 4 / 4 | 否；4 / 4；0 / 288000 hash | 待核实 |
 | 3315 | 集装分拣器改良 | 否 | 5 / 5 | 否；5 / 5；0 / 360000 hash | 待核实 |
@@ -247,7 +247,7 @@ The current Native state column comes from a complete **315**-entry read of the 
 | 3802 | 运输站集装物流 | 否 | 2 / 2 | 否；2 / 2；0 / 28800000 hash | 待核实 |
 | 3803 | 运输站集装物流 | 否 | 3 / 3 | 否；3 / 3；0 / 43200000 hash | 待核实 |
 | 3901 | 研究速度 | 否 | 1 / 1 | 是；1 / 1；600000 / 600000 hash | 待核实 |
-| 3902 | 研究速度 | 否 | 2 / 2 | 否；2 / 2；234351 / 1200000 hash | 待核实 |
+| 3902 | 研究速度 | 否 | 2 / 2 | 否；2 / 2；234531 / 1200000 hash | 待核实 |
 | 3903 | 研究速度 | 否 | 3 / 3 | 否；3 / 3；0 / 2400000 hash | 待核实 |
 | 3904 | 研究速度 | 否 | 4 / 10000 | 否；4 / 10000；0 / 14400000 hash | 待核实 |
 | 4001 | 配送范围 | 是 | 1 / 1 | 是；1 / 1；36000 / 36000 hash | 待核实 |
@@ -257,7 +257,7 @@ The current Native state column comes from a complete **315**-entry read of the 
 | 4005 | 配送范围 | 否 | 5 / 5 | 否；5 / 5；0 / 360000 hash | 待核实 |
 | 4101 | 宇宙探索 | 是 | 1 / 1 | 是；1 / 1；1800 / 1800 hash | 待核实 |
 | 4102 | 宇宙探索 | 是 | 2 / 2 | 是；2 / 2；36000 / 36000 hash | 待核实 |
-| 4103 | 宇宙探索 | 否 | 3 / 3 | 否；3 / 3；96724 / 300000 hash | 待核实 |
+| 4103 | 宇宙探索 | 否 | 3 / 3 | 否；3 / 3；96826 / 300000 hash | 待核实 |
 | 4104 | 宇宙探索 | 否 | 4 / 4 | 否；4 / 4；0 / 1200000 hash | 待核实 |
 | 4201 | 太阳帆吸附速度 | 否 | 1 / 1 | 否；1 / 1；0 / 108000 hash | 待核实 |
 | 4202 | 太阳帆吸附速度 | 否 | 2 / 2 | 否；2 / 2；0 / 180000 hash | 待核实 |

@@ -5,9 +5,9 @@
 
 冷读 Native 目录在 tick **137090008** 核对 175/175 物品原型、162/162 配方，与种子 ID 一致；[覆盖及回执哈希](catalog-coverage-2026-12-01.json)。目录覆盖不证明已使用。
 
-以 162 条原生配方和 315 个科技状态核定范围。共纳入 **138** 个物品 ID；截至 2026-12-03 的历史切面有 **106** 个同档实用证据，本轮新增高速传送带 **2002** 的配方实耗证据后，当前累计 **107/138**。地基和沙土以正常填海实耗为凭。排除 6 个专用黑雾材料、5 个所有配方均依赖黑雾材料的产物，以及 26 个专用于和黑雾作战的型号及弹药。已查完整配方目录，后 26 个 ID 无普通燃料或普通品制造用途。 [原生范围依据](scope-native-evidence-2026-12-01.json)
+以 162 条原生配方和 315 个科技状态核定范围。共纳入 **138** 个物品 ID；截至 2026-12-03 的历史切面有 **106** 个同档实用证据，新增高速传送带 **2002** 的配方实耗后为 **107/138**；本次新增增产剂 Mk.II **1142** 在原生配方 108 中实际消耗 2 件，累计为 **108/138**。配方 108 产出的 1 件 1143 仅证明产出，尚未证明用途。地基和沙土以正常填海实耗为凭。排除 6 个专用黑雾材料、5 个所有配方均依赖黑雾材料的产物，以及 26 个专用于和黑雾作战的型号及弹药。已查完整配方目录，后 26 个 ID 无普通燃料或普通品制造用途。 [原生范围依据](scope-native-evidence-2026-12-01.json) [1142 手搓实耗](item-use-observation-2026-12-24.json)
 
-The accepted scope contains **138** item IDs. The historical December 3 cut had evidence for **106**; this update adds actual recipe consumption for high-speed belt **2002**, bringing the current count to **107/138**. Foundations and soil require normal terraforming consumption evidence. The exclusions remain six Dark Fog-only materials, five products whose recipes all depend on those materials, and 26 models or ammunition types used only against the Dark Fog. [Native scope evidence](scope-native-evidence-2026-12-01.json)
+The accepted scope contains **138** item IDs. The historical December 3 cut had evidence for **106**; actual recipe consumption for high-speed belt **2002** brought that to **107/138**. This update adds actual consumption of **2** Mk.II proliferators (**1142**) in Native recipe 108, bringing the count to **108/138**. Recipe 108 produced one Mk.III proliferator (1143), but its use remains unproven. Foundations and soil require normal terraforming consumption evidence. The exclusions remain six Dark Fog-only materials, five products whose recipes all depend on Dark Fog materials, and 26 models or ammunition types used only against the Dark Fog. The complete recipe catalog confirms that those 26 IDs have no ordinary fuel or product use. [Native scope evidence](scope-native-evidence-2026-12-01.json) [1142 handcraft evidence](item-use-observation-2026-12-24.json)
 
 支持版本的 `ItemProto`、`EnemyDFGroundSystem.RandomDropItemOnce` 与 `UIPropertyEntry.DoRealize` 将 5201–5206 识别为黑雾专用材料，并提供元宇宙兑换。兑换计算扣除当前星团自身产出的对应元数据。六项均无普通生产配方。本次仅离线核对来源。 [支持版本依据](scope-native-evidence-2026-12-01.json) [Youthcat 元数据兑换公告](https://steamcommunity.com/games/1366540/announcements/detail/3887233545943125627)
 
@@ -68,8 +68,8 @@ The same mature world's **32-star** catalog at **138597877** showed exploration 
 | 1130 | 晶石爆破单元 | 纳入 | 未证 |
 | 1131 | 地基 | 纳入 | 同档 **140246182–140251631** 逐件扣 **4**，四块原生地格实际填海，后实建太阳帆出货仓 **8947**。 [生产出货实证](recovery-2026-12-01.md) |
 | 1141 | 增产剂 Mk.I | 纳入 | 138893202 原生守恒投带 1 件，由喷涂机 6750 实耗。原生盘点在 31 线圈守恒时总增产点 8→9，余 11 次喷涂。 [实耗与同 tick 盘点](recovery-2026-12-01.md) |
-| 1142 | 增产剂 Mk.II | 纳入 | 未证 |
-| 1143 | 增产剂 Mk.III | 纳入 | 未证 |
+| 1142 | 增产剂 Mk.II | 纳入 | 在成功完成的原生配方 108 中实际消耗 2 件，玩家库存 2→0。此前配方 107×2 已产出这 2 件；配方 108 产出 1 件 1143，但其用途仍未证。[实耗与产出](item-use-observation-2026-12-24.json)。 / A successful Native recipe 108 consumed 2 (player inventory 2→0). Two were produced by recipe 107×2 beforehand. Recipe 108 produced one 1143, whose use remains unproven. [Consumption and output](item-use-observation-2026-12-24.json). |
+| 1143 | 增产剂 Mk.III | 纳入 | 未证实际用途；配方 108 终态仅记录产出 1 件，没有后续用途证据。[产出记录](item-use-observation-2026-12-24.json)。 / Use unproven; recipe 108 terminal evidence records one produced item only, with no later use evidence. [Output record](item-use-observation-2026-12-24.json). |
 | 1201 | 齿轮 | 纳入 | 原生手搓 66 条传送带实际消耗 22；[同档接续记录](recovery-2026-12-01.md)。 |
 | 1202 | 磁线圈 | 纳入 | 制造电动机、涡轮、熔炉及发电厂时实际消耗；[同档接续记录](recovery-2026-12-01.md)。 |
 | 1203 | 电动机 | 纳入 | 手搓涡轮和高速分拣器实际消耗 6；[同档接续记录](recovery-2026-12-01.md)。 |

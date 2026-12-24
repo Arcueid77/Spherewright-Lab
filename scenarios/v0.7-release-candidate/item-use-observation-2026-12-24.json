@@ -1,0 +1,59 @@
+{
+  "sourceSha": "960c69fb3795722a74a426a354d5d28165db78a4",
+  "nativeVersion": "0.10.35.29659",
+  "qualification": "isolated trial observation only",
+  "nativeRpcCaptureSha256": "D134B985492D29717ECE1123660F72C279C61F11EA4EAE9338A8B657F9830042",
+  "scope": "This record proves actual Native handcraft input consumption for item 1142. Item 1143 is recorded only as a produced output; its use remains unproven.",
+  "observations": [
+    {
+      "itemId": 1142,
+      "recipeId": 108,
+      "actionKind": "native_handcraft",
+      "terminalState": "completed",
+      "succeeded": true,
+      "terminalGameTick": 145537509,
+      "originalTaskBound": true,
+      "requestedExecutions": 1,
+      "remainingExecutions": 0,
+      "inputs": [
+        {
+          "itemId": 1124,
+          "consumedCount": 1
+        },
+        {
+          "itemId": 1142,
+          "consumedCount": 2,
+          "playerCountBefore": 2,
+          "playerCountAfter": 0
+        }
+      ],
+      "outputs": [
+        {
+          "itemId": 1143,
+          "producedCount": 1,
+          "playerCountBefore": 0,
+          "playerCountAfter": 1
+        }
+      ],
+      "precedingProduction": {
+        "recipeId": 107,
+        "terminalState": "completed",
+        "succeeded": true,
+        "terminalGameTick": 145537423,
+        "originalTaskBound": true,
+        "requestedExecutions": 2,
+        "remainingExecutions": 0,
+        "outputs": [
+          {
+            "itemId": 1142,
+            "producedCount": 2,
+            "playerCountBefore": 0,
+            "playerCountAfter": 2
+          }
+        ]
+      },
+      "coveredByVerifiedNormalSaveGameTick": 145647290,
+      "usageClassification": "item_1142_use_proven; item_1143_use_unproven"
+    }
+  ]
+}
