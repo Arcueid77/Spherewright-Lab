@@ -1,5 +1,10 @@
 # Active handoff / 活动交接
 
+## 2026-12-24 960c69fb 源码选定与准确 CI / Source selected and exact CI
+
+- **源码与准确 CI。** 产品 `main` 的 `960c69fb3795722a74a426a354d5d28165db78a4` 通过准确 Windows Core CI `51543454785`。Lab 当前 gitlink 和 `source-lock.json` 选定此提交。 / **Source and exact CI.** Product `main` commit `960c69fb3795722a74a426a354d5d28165db78a4` passed exact Windows Core CI `51543454785`. The Lab gitlink and `source-lock.json` now select this commit.
+- **开发候选与实装边界。** 同源开发候选清单 SHA-256 为 `B4B6D7D9D23689CF3FF9E118FEA8C4ACAB4EBA99AB0F4DE40CB639A6AFD8E46F`，Plugin 7 项、MCP 47 项共 54 项全部重哈希通过。此记录只确认源码选定及候选资格；未记录新实装、游戏启动或新的游戏验收。`source-lock.json` 的 `installed.sourceSha` 继续为此前已记录的 `41f5cfc0904f7af3dca85069299e3dd7ddd3663c`。 / **Development candidate and installation boundary.** The coherent development candidate manifest SHA-256 is `B4B6D7D9D23689CF3FF9E118FEA8C4ACAB4EBA99AB0F4DE40CB639A6AFD8E46F`; all 54 files rehashed successfully, including 7 Plugin and 47 MCP files. This entry records source selection and candidate qualification only, with no new installation, game launch or live acceptance. `installed.sourceSha` in `source-lock.json` remains the previously recorded `41f5cfc0904f7af3dca85069299e3dd7ddd3663c`.
+
 ## 2026-12-21 41f5cfc0 源码选定与冷切换准备 / Source selected and cold-cutover prepared
 
 - **源码与准确 CI。** 产品 `main` 的 `41f5cfc0904f7af3dca85069299e3dd7ddd3663c` 已通过准确 Windows Core CI `50754047892`。Lab 锁提交 `430bdf088b9339186635e83456b2bab2b34112d8` 通过准确 Lab CI `50760934033`。候选清单 SHA-256 为 `CB54CE8316E474AEE806644D04682ECFBBEEEA81E326B8FA94CD72AC83B5F5B3`，54 项文件逐项重哈希通过。 / **Source and exact CI.** Product `main` commit `41f5cfc0904f7af3dca85069299e3dd7ddd3663c` passed exact Windows Core CI `50754047892`. Lab lock commit `430bdf088b9339186635e83456b2bab2b34112d8` passed exact Lab CI `50760934033`. Candidate manifest SHA-256: `CB54CE8316E474AEE806644D04682ECFBBEEEA81E326B8FA94CD72AC83B5F5B3`; all 54 files rehashed successfully.
