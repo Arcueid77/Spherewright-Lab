@@ -76,6 +76,10 @@ class TechnologyObservationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "technology_observation_identity_invalid"):
                 verify(target)
             latest["nativeVersion"] = "0.10.35.29659"
+            latest["sourceSha"] = "41f5cfc0904f7af3dca85069299e3dd7ddd3663c"
+            path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "technology_observation_identity_invalid"):
+                verify(target)
             latest["sourceSha"] = "0" * 40
             path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "technology_observation_identity_invalid"):
