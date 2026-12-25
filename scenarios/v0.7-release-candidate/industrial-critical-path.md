@@ -4,6 +4,10 @@
 
 Expand shared inputs first, then size further copies from Caph's physical arrival, launch and absorption rates. A verified single change can reclaim an old line quickly. Restoring the graphite filter on sorter **2266** restarted the existing diamond furnace. Two Native windows each recorded **5 produced and 5 consumed** for diamonds, and yellow matrices ran at **5 produced and 4–5 consumed**. The copper delivery moved the receiver from **70 to 214**, while the old smelter stayed near **30 ingots per game minute** and the other board assembler lacked copper. Build short, independent input and output paths for the added copper, iron and shared intermediates. [Live evidence](recovery-2026-12-01.md)
 
+## 2026-12-25 铜料接入与首批配送 / 2026-12-25 copper feed and first deliveries
+
+- **首批实物流转。** 首轮 **500** 块铜块（物品 **1104**）由机甲人工放入新仓；随后 **6** 架配送运输机（物品 **5003**）从新仓向微晶元件仓配送，目标库存由 **0** 增至 **67**。两仓之间的短带仍在预检、尚未建成；自动补仓仍待验证。这些观察只证明首批备料和运输到仓。 / **First physical deliveries.** The mech manually loaded **500 copper ingots (item 1104)** into the new warehouse. **Six logistics bots (item 5003)** then delivered from the new warehouse to the microcrystalline-component warehouse, where stock rose from **0 to 67**. The short belt between the warehouses remains under review and has not been built; automated restocking remains unverified. These observations prove the initial stock and delivery only.
+
 ## 2026-12-20 当时运行后的实测 / 2026-12-20 post-recovery observations
 
 - **Overseer 读取已修复。** 同源 68980abc 现场读数在 18:48:00 和 18:48:27+08:00 分别核对 production 与 diagnostic bundle 接口；两个接口均返回完整 4/4 项、600 tick 窗和 10 个请求物品，无 nextCursor，也未复现 SERVER_BUSY。该结果覆盖本次限定切面，不代表全部工业诊断或 0.7 验收完成。 / **Overseer reads are repaired.** Same-source 68980abc field reads at 18:48:00 and 18:48:27+08:00 checked the production and diagnostic-bundle interfaces. Both returned complete 4/4 records over a 600-tick window for 10 requested items, with no nextCursor and no SERVER_BUSY. This verifies the observed bounded cuts, not every diagnostic or all 0.7 acceptance.

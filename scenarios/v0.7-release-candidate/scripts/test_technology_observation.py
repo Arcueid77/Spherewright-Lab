@@ -5,6 +5,7 @@ import shutil
 import tempfile
 import unittest
 
+from verify_catalog_ledgers import rows as catalog_rows
 from verify_technology_observation import LATEST_OBSERVATION, summarize_level_progress, verify
 
 
@@ -147,6 +148,36 @@ class TechnologyObservationTests(unittest.TestCase):
             latest_path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
             report = verify(target, latest_raw_path=raw_path)
             self.assertTrue(report["latestObservation"]["rawCaptureRechecked"])
+
+    def test_latest_cut_is_saved_and_native_progress_is_exact(self):
+        latest = json.loads((ROOT / LATEST_OBSERVATION).read_text(encoding="utf-8"))
+        self.assertEqual(146293192, latest["capturedAtGameTick"])
+        self.assertEqual("960c69fb3795722a74a426a354d5d28165db78a4", latest["sourceSha"])
+        self.assertEqual("0.10.35.29659", latest["nativeVersion"])
+        self.assertIn("146354505", latest["scope"])
+        self.assertIn("146355061", latest["scope"])
+        report = verify(ROOT)
+        self.assertEqual(131, report["nativeLevelProgress"]["finiteAndOneShotInScopeCompleted"])
+        self.assertEqual(0, report["nativeLevelProgress"]["repeatStatesInScopeWithOneLevelCompleted"])
+        by_id = {row["techId"]: row for row in latest["technologies"]}
+        self.assertTrue(by_id[3202]["unlocked"])
+        self.assertEqual(146284342, by_id[3202]["unlockTick"])
+        self.assertFalse(by_id[3103]["unlocked"])
+        self.assertEqual(3874, by_id[3103]["hashUploaded"])
+        self.assertEqual(144000, by_id[3103]["hashRequired"])
+
+    def test_preceding_130_cut_remains_covered_and_preserved(self):
+        previous = json.loads((ROOT / "technology-native-observation-2026-12-25-145963905.json").read_text(encoding="utf-8"))
+        self.assertEqual(145963905, previous["capturedAtGameTick"])
+        self.assertIn("145964384", previous["scope"])
+        self.assertEqual(315, previous["completeNativeTechnologyCount"])
+        progress = summarize_level_progress(
+            json.loads((ROOT / "technology-native-observation-2026-12-01.json").read_text(encoding="utf-8"))["technologies"],
+            previous["technologies"],
+            [tech_id for tech_id, row in catalog_rows(ROOT / "technology-ledger.md").items() if row[5].startswith("排除")],
+        )
+        self.assertEqual(130, progress["finiteAndOneShotInScopeCompleted"])
+        self.assertEqual(0, progress["repeatStatesInScopeWithOneLevelCompleted"])
 
 
 if __name__ == "__main__":
