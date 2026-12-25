@@ -13,7 +13,7 @@ FIELDS = ("techId", "name", "unlocked", "currentLevel", "maximumLevel", "hashUpl
           "matrixRequirements", "itemRequirements", "completionItemRewards")
 
 
-LATEST_OBSERVATION = "technology-native-observation-2026-12-25-148089407.json"
+LATEST_OBSERVATION = "technology-native-observation-2026-12-26-148833522.json"
 REPEATING_NATIVE_MAXIMUM = 10000
 LATEST_TRIAL_VERSION_PAIR = ("0.10.35.29151", "0.10.35.29659", "960c69fb3795722a74a426a354d5d28165db78a4")
 
