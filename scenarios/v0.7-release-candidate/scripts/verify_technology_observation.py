@@ -13,7 +13,7 @@ FIELDS = ("techId", "name", "unlocked", "currentLevel", "maximumLevel", "hashUpl
           "matrixRequirements", "itemRequirements", "completionItemRewards")
 
 
-LATEST_OBSERVATION = "technology-native-observation-2026-12-26-150099770.json"
+LATEST_OBSERVATION = "technology-native-observation-2026-12-26-150243350.json"
 REPEATING_NATIVE_MAXIMUM = 10000
 SUPPORTED_TRIAL_VERSION_PAIRS = frozenset({
     ("0.10.35.29151", "0.10.35.29659", "960c69fb3795722a74a426a354d5d28165db78a4"),
@@ -189,6 +189,37 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
                 or type(latest.get("capturedAtGameTick")) is not int
                 or latest["capturedAtGameTick"] <= observed["capturedAtGameTick"]):
             raise ValueError("technology_observation_identity_invalid")
+        save_coverage = latest.get("normalSaveCoverage")
+        requires_explicit_save_coverage = (latest.get("sourceSha") == "7e6b399f57b04d86df4bbfcc373917b1fea08886"
+                                           and latest.get("nativeVersion") == "0.10.35.29659"
+                                           and latest.get("capturedAtGameTick", 0) >= 150221506)
+        if not isinstance(save_coverage, dict):
+            if requires_explicit_save_coverage:
+                raise ValueError("technology_observation_save_coverage_missing")
+        else:
+            last_normal_save_tick = save_coverage.get("lastConfirmedNormalSaveGameTick")
+            covered_tick = save_coverage.get("coveredByNormalSaveThroughGameTick")
+            if (type(last_normal_save_tick) is not int or last_normal_save_tick <= 0
+                    or not isinstance(save_coverage.get("note"), str) or not save_coverage["note"]):
+                raise ValueError("technology_observation_save_coverage_invalid")
+            if save_coverage.get("status") == "pending":
+                later_autosave_tick = save_coverage.get("laterAutoSave0GameTick")
+                if (covered_tick is not None or last_normal_save_tick >= latest["capturedAtGameTick"]
+                        or (later_autosave_tick is not None
+                            and (type(later_autosave_tick) is not int
+                                 or later_autosave_tick < latest["capturedAtGameTick"]))):
+                    raise ValueError("technology_observation_pending_save_coverage_invalid")
+            elif save_coverage.get("status") == "verified":
+                readback_tick = save_coverage.get("healthySameWorldReadbackGameTick")
+                if (type(covered_tick) is not int or covered_tick != last_normal_save_tick
+                        or covered_tick < latest["capturedAtGameTick"]
+                        or type(readback_tick) is not int or readback_tick < covered_tick
+                        or save_coverage.get("readbackWriteHealth") != "healthy"
+                        or not re.fullmatch(r"[0-9A-F]{64}", save_coverage.get("normalSaveTerminalCaptureSha256", ""))
+                        or not re.fullmatch(r"[0-9A-F]{64}", save_coverage.get("healthyReadbackCaptureSha256", ""))):
+                    raise ValueError("technology_observation_verified_save_coverage_invalid")
+            else:
+                raise ValueError("technology_observation_save_coverage_status_invalid")
         ledger_entries = latest.get("technologies")
         validate_entries(ledger_entries, tech_ids, current=True)
     for entry in ledger_entries:
@@ -276,6 +307,11 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
         "nativeVersion": latest["nativeVersion"],
         "unlockedStates": sum(row["unlocked"] for row in ledger_entries),
         "technologies": len(ledger_entries), "rawCaptureRechecked": latest_raw_path is not None,
+        "normalSaveCoverageStatus": (latest.get("normalSaveCoverage", {}).get("status")
+                                     if isinstance(latest.get("normalSaveCoverage"), dict)
+                                     else "legacy_unspecified"),
+        "lastConfirmedNormalSaveGameTick": (latest["normalSaveCoverage"].get("lastConfirmedNormalSaveGameTick")
+                                             if isinstance(latest.get("normalSaveCoverage"), dict) else None),
     }
     return {"passed": True, "technologyIds": len(entries), "capturedAtGameTick": observed["capturedAtGameTick"],
             "rawCaptureRechecked": raw_path is not None, "rawCatalogRechecked": catalog_raw_path is not None,

@@ -162,20 +162,82 @@ class TechnologyObservationTests(unittest.TestCase):
             report = verify(target, latest_raw_path=raw_path)
             self.assertTrue(report["latestObservation"]["rawCaptureRechecked"])
 
-    def test_latest_cut_is_saved_and_native_progress_is_exact(self):
+    def test_latest_cut_is_complete_and_normal_save_coverage_is_explicit(self):
         latest = json.loads((ROOT / LATEST_OBSERVATION).read_text(encoding="utf-8"))
-        self.assertEqual(150099770, latest["capturedAtGameTick"])
+        self.assertEqual(150243350, latest["capturedAtGameTick"])
         self.assertEqual("7e6b399f57b04d86df4bbfcc373917b1fea08886", latest["sourceSha"])
         self.assertEqual("0.10.35.29659", latest["nativeVersion"])
-        self.assertIn("150114002", latest["scope"])
+        self.assertEqual({
+            "status": "verified",
+            "lastConfirmedNormalSaveGameTick": 150246773,
+            "coveredByNormalSaveThroughGameTick": 150246773,
+            "healthySameWorldReadbackGameTick": 150246785,
+            "readbackWriteHealth": "healthy",
+            "recoveryAutoSave0SourceGameTick": 150242463,
+            "normalSaveTerminalCaptureSha256": "7CE5AFCF5BBD2248C2460844B1284DD880938EE1BA92C4A9A8CEA5F6AC4D1C9D",
+            "healthyReadbackCaptureSha256": "7CE5AFCF5BBD2248C2460844B1284DD880938EE1BA92C4A9A8CEA5F6AC4D1C9D",
+            "note": "The exact normal Save completed after this cut and a healthy same-world readback confirmed its saved tick.",
+        }, latest["normalSaveCoverage"])
         report = verify(ROOT)
-        self.assertEqual(142, report["nativeLevelProgress"]["finiteAndOneShotInScopeCompleted"])
+        self.assertEqual(143, report["nativeLevelProgress"]["finiteAndOneShotInScopeCompleted"])
         self.assertEqual(0, report["nativeLevelProgress"]["repeatStatesInScopeWithOneLevelCompleted"])
+        self.assertEqual("verified", report["latestObservation"]["normalSaveCoverageStatus"])
+        self.assertEqual(150246773, report["latestObservation"]["lastConfirmedNormalSaveGameTick"])
         by_id = {row["techId"]: row for row in latest["technologies"]}
-        self.assertFalse(by_id[2205]["unlocked"])
-        self.assertTrue(by_id[2205]["isQueued"])
-        self.assertEqual(142500, by_id[2205]["hashUploaded"])
-        self.assertEqual(240000, by_id[2205]["hashRequired"])
+        self.assertTrue(by_id[2205]["unlocked"])
+        self.assertEqual(150214590, by_id[2205]["unlockTick"])
+        self.assertTrue(by_id[1203]["isQueued"])
+        self.assertEqual(42900, by_id[1203]["hashUploaded"])
+        self.assertEqual(288000, by_id[1203]["hashRequired"])
+
+    def test_latest_pending_save_coverage_fails_closed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            for name in ("technology-native-observation-2026-12-01.json", LATEST_OBSERVATION,
+                         "catalog-coverage-2026-12-01.json", "catalog-identities.json", "technology-ledger.md",
+                         "item-ledger.md", "scope-native-evidence-2026-12-01.json"):
+                shutil.copyfile(ROOT / name, target / name)
+            path = target / LATEST_OBSERVATION
+            latest = json.loads(path.read_text(encoding="utf-8"))
+            del latest["normalSaveCoverage"]
+            path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "save_coverage_missing"):
+                verify(target)
+            latest["normalSaveCoverage"] = {
+                "status": "pending", "lastConfirmedNormalSaveGameTick": 150114002,
+                "coveredByNormalSaveThroughGameTick": None, "laterAutoSave0GameTick": None,
+                "note": "not covered",
+            }
+            path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
+            self.assertEqual("pending", verify(target)["latestObservation"]["normalSaveCoverageStatus"])
+            latest["normalSaveCoverage"]["laterAutoSave0GameTick"] = 150243349
+            path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "pending_save_coverage_invalid"):
+                verify(target)
+            latest["normalSaveCoverage"] = {
+                "status": "verified", "lastConfirmedNormalSaveGameTick": 150114002,
+                "coveredByNormalSaveThroughGameTick": 150221506,
+                "healthySameWorldReadbackGameTick": 150221507,
+                "readbackWriteHealth": "blocked",
+                "normalSaveTerminalCaptureSha256": "A" * 64,
+                "healthyReadbackCaptureSha256": "B" * 64,
+                "note": "bad readback",
+            }
+            path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "verified_save_coverage_invalid"):
+                verify(target)
+
+    def test_preceding_7e6_cut_keeps_its_saved_boundary(self):
+        cut = json.loads((ROOT / "technology-native-observation-2026-12-26-150099770.json").read_text(encoding="utf-8"))
+        self.assertEqual(150099770, cut["capturedAtGameTick"])
+        self.assertIn("150114002", cut["scope"])
+
+    def test_143_preceding_cut_is_covered_by_later_normal_save(self):
+        cut = json.loads((ROOT / "technology-native-observation-2026-12-26-150221506.json").read_text(encoding="utf-8"))
+        self.assertEqual(150221506, cut["capturedAtGameTick"])
+        self.assertEqual("verified", cut["normalSaveCoverage"]["status"])
+        self.assertEqual(150246773, cut["normalSaveCoverage"]["coveredByNormalSaveThroughGameTick"])
+        self.assertEqual("healthy", cut["normalSaveCoverage"]["readbackWriteHealth"])
 
     def test_960c_142_cut_is_preserved_with_its_own_saved_boundary(self):
         cut = json.loads((ROOT / "technology-native-observation-2026-12-26-149917407.json").read_text(encoding="utf-8"))
