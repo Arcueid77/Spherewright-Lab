@@ -101,6 +101,13 @@ try{
     $checked=Assert-SampleSourceLock $root
     if($checked.candidatePackagesReady -or $checked.packagesNotBuilt -ne 2){throw 'A development installation must not create a final distribution candidate.'}
     $positiveCases.Add('same-source-directory-install-needs-no-distribution-pair')
+    $previousInstalledSha=[string]$changed.installed.sourceSha
+    if($previousInstalledSha -ceq $changed.spherewright.sourceSha){$previousInstalledSha='a'*40}
+    $changed.installed.sourceSha=$previousInstalledSha;Write-SampleJson $lockPath $changed
+    $checked=Assert-SampleSourceLock $root
+    if($checked.lock.spherewright.sourceSha -ceq $checked.lock.installed.sourceSha -or
+        $checked.lock.installed.sourceSha -cne $previousInstalledSha){throw 'Selected source and previously installed source must remain separate records.'}
+    $positiveCases.Add('selected-source-and-installed-source-remain-independent')
     $changed.installed.PSObject.Properties.Remove('developmentArtifact');Write-SampleJson $lockPath $changed
     Expect-Rejection 'installed-null-pair-needs-directory-identity' 'verify-source-lock.ps1' 'JSON schema validation failed'
 }finally{[IO.File]::WriteAllBytes($lockPath,$lockBytes)}
