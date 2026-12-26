@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from bootstrap_catalog_ledgers import build
-from verify_catalog_ledgers import recorded_item_use, verify
+from verify_catalog_ledgers import recorded_item_use, verify, verify_item_use_observations
 
 
 def envelope(collection, entries):
@@ -90,6 +90,141 @@ class CatalogLedgerTests(unittest.TestCase):
             {"inScope": 2, "withRecordedUse": 1, "pendingItemIds": [1], "unclassifiedItemIds": []},
             recorded_item_use(self.root),
         )
+
+    def test_item_use_observation_requires_exact_capture_hash_and_saved_coverage(self):
+        evidence_name = "item-use-observation-2026-12-26-2317.json"
+        (self.root / "item-ledger.md").write_text(
+            f"| 2317 | Quantum Chemical Plant | 纳入 | Native use proven. [Evidence]({evidence_name}) |\n",
+            encoding="utf-8",
+        )
+        evidence = {
+            "sourceSha": "7e6b399f57b04d86df4bbfcc373917b1fea08886",
+            "nativeVersion": "0.10.35.29659",
+            "qualification": "isolated trial observation only",
+            "nativeRpcCaptureSha256": "A" * 64,
+            "supportingNativeRpcCaptures": [
+                {"role": "factory_work_samples", "sha256": "B" * 64},
+                {"role": "paired_factory_sorter_and_production_window", "sha256": "C" * 64},
+                {"role": "normal_save_terminal", "sha256": "D" * 64},
+                {"role": "healthy_same_world_save_readback", "sha256": "E" * 64},
+            ],
+            "observations": [{
+                "itemId": 2317,
+                "actionKind": "native_upgrade_and_factory_operation",
+                "entityId": 760,
+                "sourceItemId": 2309,
+                "resultItemId": 2317,
+                "recipeId": 25,
+                "filterItemId": 0,
+                "verifiedConnectionCount": 3,
+                "bufferStatePreserved": True,
+                "terminalState": "completed",
+                "succeeded": True,
+                "originalTaskBound": True,
+                "terminalGameTick": 100,
+                "latestUsageGameTick": 150,
+                "coveredByVerifiedNormalSaveGameTick": 200,
+                "healthySameWorldReadbackGameTick": 210,
+                "readbackLastOwnedSaveGameTick": 200,
+                "readbackWriteHealth": "healthy",
+                "factoryWorkSamples": {
+                    "sampleCount": 14, "workingSampleCount": 12,
+                    "nonworkingSampleCount": 2, "observedProgressWraps": 2,
+                    "lastSampleGameTick": 140,
+                },
+                "pairedProductionSamples": {
+                    "producerEntityId": 760, "downstreamSorterEntityId": 766,
+                    "pickTargetObjectId": 760, "insertTargetObjectId": 762,
+                    "pairedSampleCount": 17, "producerWorkingSampleCount": 15,
+                    "heldOutputItemId": 1117, "heldOutputCount": 1,
+                    "heldOutputObservationCount": 5, "lastSampleGameTick": 145,
+                },
+                "nativePlanetProductionWindow": {
+                    "itemId": 1117, "windowMinutes": 1, "producedCount": 17,
+                    "consumedCount": 11, "capturedAtGameTick": 150,
+                    "entityAttribution": "planet_level_window_correlated_with_paired_entity_reads",
+                },
+                "usageClassification": "item_2317_use_proven",
+            }],
+        }
+        path = self.root / evidence_name
+        path.write_text(json.dumps(evidence), encoding="utf-8")
+        self.assertEqual({"checkedFiles": 1, "provenItemIds": [2317]},
+                         verify_item_use_observations(self.root))
+
+        broken = json.loads(json.dumps(evidence))
+        broken["observations"][0]["coveredByVerifiedNormalSaveGameTick"] = 149
+        path.write_text(json.dumps(broken), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "save_coverage_invalid"):
+            verify_item_use_observations(self.root)
+
+        broken = json.loads(json.dumps(evidence))
+        del broken["observations"][0]["healthySameWorldReadbackGameTick"]
+        path.write_text(json.dumps(broken), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "save_coverage_invalid"):
+            verify_item_use_observations(self.root)
+
+        for field in ("readbackLastOwnedSaveGameTick", "readbackWriteHealth",
+                      "coveredByVerifiedNormalSaveGameTick"):
+            broken = json.loads(json.dumps(evidence))
+            del broken["observations"][0][field]
+            path.write_text(json.dumps(broken), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "save_coverage_invalid"):
+                verify_item_use_observations(self.root)
+
+        broken = json.loads(json.dumps(evidence))
+        del broken["supportingNativeRpcCaptures"]
+        path.write_text(json.dumps(broken), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "operation_evidence_incomplete"):
+            verify_item_use_observations(self.root)
+
+        broken = json.loads(json.dumps(evidence))
+        broken["supportingNativeRpcCaptures"] = broken["supportingNativeRpcCaptures"][:-1]
+        path.write_text(json.dumps(broken), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "operation_evidence_incomplete"):
+            verify_item_use_observations(self.root)
+
+        broken = json.loads(json.dumps(evidence))
+        broken["supportingNativeRpcCaptures"][0]["sha256"] = "not-a-hash"
+        path.write_text(json.dumps(broken), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "supporting_capture_invalid"):
+            verify_item_use_observations(self.root)
+
+        broken = json.loads(json.dumps(evidence))
+        del broken["observations"][0]["entityId"]
+        del broken["observations"][0]["pairedProductionSamples"]["producerEntityId"]
+        del broken["observations"][0]["pairedProductionSamples"]["pickTargetObjectId"]
+        path.write_text(json.dumps(broken), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "operation_evidence_incomplete"):
+            verify_item_use_observations(self.root)
+
+    def test_handcraft_evidence_keeps_the_two_existing_compatible_schemas(self):
+        names = ("item-use-observation-2026-12-21.json", "item-use-observation-2026-12-24.json")
+        (self.root / "item-ledger.md").write_text(
+            f"| 2002 | Belt | 纳入 | Used. [Evidence]({names[0]}) |\n"
+            f"| 1142 | MkII | 纳入 | Used. [Evidence]({names[1]}) |\n",
+            encoding="utf-8",
+        )
+        for name, item_id, tick in ((names[0], 2002, 100), (names[1], 1142, 200)):
+            evidence = {
+                "sourceSha": "a" * 40,
+                "nativeVersion": "0.10.35.29659",
+                "qualification": "isolated trial observation only",
+                "nativeRpcCaptureSha256": "A" * 64,
+                "observations": [{
+                    "itemId": item_id,
+                    "actionKind": "native_handcraft",
+                    "terminalState": "completed",
+                    "succeeded": True,
+                    "originalTaskBound": True,
+                    "terminalGameTick": tick,
+                    "coveredByVerifiedNormalSaveGameTick": tick + 10,
+                    "usageClassification": f"item_{item_id}_use_proven",
+                }],
+            }
+            (self.root / name).write_text(json.dumps(evidence), encoding="utf-8")
+        self.assertEqual({"checkedFiles": 2, "provenItemIds": [1142, 2002]},
+                         verify_item_use_observations(self.root))
 
 
 if __name__ == "__main__":

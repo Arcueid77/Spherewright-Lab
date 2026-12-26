@@ -1,0 +1,77 @@
+{
+  "sourceSha": "7e6b399f57b04d86df4bbfcc373917b1fea08886",
+  "nativeVersion": "0.10.35.29659",
+  "qualification": "isolated trial observation only",
+  "nativeRpcCaptureSha256": "7C7C12EDAF2186680489C342CCF28E123299E912D01EAE56D32468546564A59C",
+  "supportingNativeRpcCaptures": [
+    {
+      "role": "factory_work_samples",
+      "sha256": "D852CD62038944151E0679F51C89C13AC12702E9DCA761892081F22B31291446"
+    },
+    {
+      "role": "paired_factory_sorter_and_production_window",
+      "sha256": "8F946EEEA4183DDDFB618677CDA4DA312418D50F493268B12A4502B05B42737C"
+    },
+    {
+      "role": "normal_save_terminal",
+      "sha256": "E7AED461126FF538B3095B89D5E998F9BFEF4281FDC403C66253917D1C840406"
+    },
+    {
+      "role": "healthy_same_world_save_readback",
+      "sha256": "7731197518E7273BB945A0BF6C7A5929670EE3E0C6DB8385A72B9B10F4EB0681"
+    }
+  ],
+  "scope": "This record proves one 2317 Quantum Chemical Plant was upgraded and used in the isolated trial. Repeated samples support operation but do not create additional item-use counts. This is not a general Native compatibility claim.",
+  "observations": [
+    {
+      "itemId": 2317,
+      "actionKind": "native_upgrade_and_factory_operation",
+      "terminalState": "completed",
+      "succeeded": true,
+      "terminalGameTick": 150202984,
+      "originalTaskBound": true,
+      "entityId": 760,
+      "sourceItemId": 2309,
+      "resultItemId": 2317,
+      "recipeId": 25,
+      "filterItemId": 0,
+      "verifiedConnectionCount": 3,
+      "progressBefore": 1396445,
+      "progressAfter": 0,
+      "bufferStatePreserved": true,
+      "factoryWorkSamples": {
+        "sampleCount": 14,
+        "workingSampleCount": 12,
+        "nonworkingSampleCount": 2,
+        "observedProgressWraps": 2,
+        "lastSampleGameTick": 150205330
+      },
+      "pairedProductionSamples": {
+        "producerEntityId": 760,
+        "downstreamSorterEntityId": 766,
+        "pickTargetObjectId": 760,
+        "insertTargetObjectId": 762,
+        "pairedSampleCount": 17,
+        "producerWorkingSampleCount": 15,
+        "heldOutputItemId": 1117,
+        "heldOutputCount": 1,
+        "heldOutputObservationCount": 5,
+        "lastSampleGameTick": 150206941
+      },
+      "nativePlanetProductionWindow": {
+        "itemId": 1117,
+        "windowMinutes": 1,
+        "producedCount": 17,
+        "consumedCount": 11,
+        "capturedAtGameTick": 150206962,
+        "entityAttribution": "planet_level_window_correlated_with_paired_entity_reads"
+      },
+      "latestUsageGameTick": 150206962,
+      "coveredByVerifiedNormalSaveGameTick": 150213533,
+      "healthySameWorldReadbackGameTick": 150221502,
+      "readbackLastOwnedSaveGameTick": 150213533,
+      "readbackWriteHealth": "healthy",
+      "usageClassification": "item_2317_use_proven"
+    }
+  ]
+}
