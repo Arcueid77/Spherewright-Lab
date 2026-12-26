@@ -151,19 +151,55 @@ class TechnologyObservationTests(unittest.TestCase):
 
     def test_latest_cut_is_saved_and_native_progress_is_exact(self):
         latest = json.loads((ROOT / LATEST_OBSERVATION).read_text(encoding="utf-8"))
-        self.assertEqual(148833522, latest["capturedAtGameTick"])
+        self.assertEqual(149067839, latest["capturedAtGameTick"])
         self.assertEqual("960c69fb3795722a74a426a354d5d28165db78a4", latest["sourceSha"])
         self.assertEqual("0.10.35.29659", latest["nativeVersion"])
-        self.assertIn("148838835", latest["scope"])
+        self.assertIn("149072985", latest["scope"])
         report = verify(ROOT)
-        self.assertEqual(137, report["nativeLevelProgress"]["finiteAndOneShotInScopeCompleted"])
+        self.assertEqual(139, report["nativeLevelProgress"]["finiteAndOneShotInScopeCompleted"])
         self.assertEqual(0, report["nativeLevelProgress"]["repeatStatesInScopeWithOneLevelCompleted"])
         by_id = {row["techId"]: row for row in latest["technologies"]}
+        self.assertTrue(by_id[4103]["unlocked"])
+        self.assertEqual(149067549, by_id[4103]["unlockTick"])
+        self.assertTrue(by_id[3203]["isQueued"])
+        self.assertEqual(528, by_id[3203]["hashUploaded"])
+        self.assertEqual(180000, by_id[3203]["hashRequired"])
+
+    def test_preceding_138_cut_is_jointly_saved_not_independently_claimed(self):
+        preceding = json.loads((ROOT / "technology-native-observation-2026-12-26-148995622.json").read_text(encoding="utf-8"))
+        latest = json.loads((ROOT / LATEST_OBSERVATION).read_text(encoding="utf-8"))
+        self.assertEqual(148995622, preceding["capturedAtGameTick"])
+        self.assertEqual(315, preceding["completeNativeTechnologyCount"])
+        self.assertIn("149072985", preceding["scope"])
+        self.assertIn("149072985", latest["scope"])
+        by_id = {row["techId"]: row for row in preceding["technologies"]}
+        self.assertTrue(by_id[3902]["unlocked"])
+        self.assertEqual(148990832, by_id[3902]["unlockTick"])
+        self.assertEqual(120160, by_id[4103]["hashUploaded"])
+        self.assertNotIn("Normal Save completed at 148995622", preceding["scope"])
+        progress = summarize_level_progress(
+            json.loads((ROOT / "technology-native-observation-2026-12-01.json").read_text(encoding="utf-8"))["technologies"],
+            preceding["technologies"],
+            [tech_id for tech_id, row in catalog_rows(ROOT / "technology-ledger.md").items() if row[5].startswith("排除")],
+        )
+        self.assertEqual(138, progress["finiteAndOneShotInScopeCompleted"])
+        self.assertEqual(0, progress["repeatStatesInScopeWithOneLevelCompleted"])
+
+    def test_preceding_137_cut_remains_saved_and_preserved(self):
+        preceding = json.loads((ROOT / "technology-native-observation-2026-12-26-148833522.json").read_text(encoding="utf-8"))
+        self.assertEqual(148833522, preceding["capturedAtGameTick"])
+        self.assertIn("148838835", preceding["scope"])
+        by_id = {row["techId"]: row for row in preceding["technologies"]}
         self.assertTrue(by_id[2305]["unlocked"])
         self.assertEqual(148829799, by_id[2305]["unlockTick"])
-        self.assertTrue(by_id[3902]["isQueued"])
         self.assertEqual(257013, by_id[3902]["hashUploaded"])
-        self.assertEqual(1200000, by_id[3902]["hashRequired"])
+        progress = summarize_level_progress(
+            json.loads((ROOT / "technology-native-observation-2026-12-01.json").read_text(encoding="utf-8"))["technologies"],
+            preceding["technologies"],
+            [tech_id for tech_id, row in catalog_rows(ROOT / "technology-ledger.md").items() if row[5].startswith("排除")],
+        )
+        self.assertEqual(137, progress["finiteAndOneShotInScopeCompleted"])
+        self.assertEqual(0, progress["repeatStatesInScopeWithOneLevelCompleted"])
 
     def test_preceding_136_cut_is_saved_and_preserved(self):
         preceding = json.loads((ROOT / "technology-native-observation-2026-12-26-148543051.json").read_text(encoding="utf-8"))
