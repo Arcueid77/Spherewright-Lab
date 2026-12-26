@@ -8,12 +8,163 @@ from pathlib import Path
 PENDING_ITEM_USE_PREFIXES = ("未证", "实际使用未证")
 SHA256_PATTERN = re.compile(r"[0-9A-Fa-f]{64}")
 SOURCE_SHA_PATTERN = re.compile(r"[0-9a-fA-F]{40}")
-STRICT_ITEM_USE_CAPTURE_ROLES = {
+STRICT_UPGRADE_USE_CAPTURE_ROLES = {
     "factory_work_samples",
     "paired_factory_sorter_and_production_window",
     "normal_save_terminal",
     "healthy_same_world_save_readback",
 }
+STRICT_UPGRADE_USE_OPTIONAL_CAPTURE_ROLES = {"post_save_factory_readback"}
+STRICT_UPGRADE_USE_SHARED_CAPTURE_ROLE_PAIRS = {
+    frozenset(("factory_work_samples", "paired_factory_sorter_and_production_window")),
+    frozenset(("normal_save_terminal", "healthy_same_world_save_readback")),
+}
+STRICT_UPGRADE_USE_CONTRACTS = {
+    2305: {"sourceItemId": 2304, "resultItemId": 2305, "recipeId": 36,
+           "verifiedConnectionCount": 4, "filterItemId": 0, "outputItemId": 1402},
+    2317: {"sourceItemId": 2309, "resultItemId": 2317, "recipeId": 25,
+           "verifiedConnectionCount": 3, "filterItemId": 0, "outputItemId": 1117},
+}
+
+
+def _strict_upgrade_capture_roles_valid(supporting):
+    roles = [capture["role"] for capture in supporting]
+    role_set = set(roles)
+    allowed = STRICT_UPGRADE_USE_CAPTURE_ROLES | STRICT_UPGRADE_USE_OPTIONAL_CAPTURE_ROLES
+    if (len(roles) != len(role_set)
+            or not STRICT_UPGRADE_USE_CAPTURE_ROLES.issubset(role_set)
+            or not role_set.issubset(allowed)):
+        return False
+    role_groups_by_hash = {}
+    for capture in supporting:
+        role_groups_by_hash.setdefault(capture["sha256"].lower(), set()).add(capture["role"])
+    return all(len(group) == 1 or frozenset(group) in STRICT_UPGRADE_USE_SHARED_CAPTURE_ROLE_PAIRS
+               for group in role_groups_by_hash.values())
+
+
+def _strict_upgrade_use_valid(evidence, observation, supporting, latest_usage_tick, saved_tick):
+    item_id = observation.get("itemId")
+    contract = STRICT_UPGRADE_USE_CONTRACTS.get(item_id)
+    if contract is None or observation.get("actionKind") != "native_upgrade_and_factory_operation":
+        return False
+    if (type(observation.get("terminalGameTick")) is not int
+            or type(latest_usage_tick) is not int or type(saved_tick) is not int):
+        return False
+
+    work = observation.get("factoryWorkSamples")
+    paired = observation.get("pairedProductionSamples")
+    production = observation.get("nativePlanetProductionWindow")
+    entity_id = observation.get("entityId")
+    terminal_tick = observation.get("terminalGameTick")
+    work_valid = (isinstance(work, dict)
+                  and type(work.get("sampleCount")) is int and work["sampleCount"] > 0
+                  and type(work.get("workingSampleCount")) is int
+                  and 0 < work["workingSampleCount"] <= work["sampleCount"]
+                  and type(work.get("nonworkingSampleCount")) is int
+                  and work["workingSampleCount"] + work["nonworkingSampleCount"] == work["sampleCount"]
+                  and type(work.get("observedProgressWraps")) is int
+                  and work["observedProgressWraps"] >= 0
+                  and type(work.get("lastSampleGameTick")) is int
+                  and type(terminal_tick) is int
+                  and terminal_tick <= work["lastSampleGameTick"] <= latest_usage_tick)
+    held_observation_ticks = paired.get("heldOutputObservationGameTicks") if isinstance(paired, dict) else None
+    held_observation_ticks_valid = (held_observation_ticks is None or (
+        isinstance(held_observation_ticks, list)
+        and len(held_observation_ticks) > 0
+        and type(paired.get("heldOutputObservationCount")) is int
+        and len(held_observation_ticks) == paired["heldOutputObservationCount"]
+        and all(type(tick) is int and tick > 0 for tick in held_observation_ticks)
+        and held_observation_ticks == sorted(held_observation_ticks)
+        and type(paired.get("lastSampleGameTick")) is int
+        and held_observation_ticks[-1] <= paired["lastSampleGameTick"]))
+    paired_valid = (isinstance(paired, dict)
+                    and type(entity_id) is int and entity_id > 0
+                    and paired.get("producerEntityId") == entity_id
+                    and paired.get("pickTargetObjectId") == entity_id
+                    and type(paired.get("downstreamSorterEntityId")) is int
+                    and paired["downstreamSorterEntityId"] > 0
+                    and type(paired.get("insertTargetObjectId")) is int
+                    and paired["insertTargetObjectId"] > 0
+                    and type(paired.get("pairedSampleCount")) is int
+                    and paired["pairedSampleCount"] > 0
+                    and type(paired.get("producerWorkingSampleCount")) is int
+                    and 0 < paired["producerWorkingSampleCount"] <= paired["pairedSampleCount"]
+                    and type(paired.get("heldOutputItemId")) is int
+                    and paired["heldOutputItemId"] == contract["outputItemId"]
+                    and type(paired.get("heldOutputCount")) is int
+                    and paired["heldOutputCount"] > 0
+                    and type(paired.get("heldOutputObservationCount")) is int
+                    and paired["heldOutputObservationCount"] > 0
+                    and type(paired.get("lastSampleGameTick")) is int
+                    and type(terminal_tick) is int
+                    and terminal_tick <= paired["lastSampleGameTick"] <= latest_usage_tick
+                    and held_observation_ticks_valid)
+    production_valid = (isinstance(production, dict)
+                        and type(production.get("itemId")) is int
+                        and production["itemId"] == contract["outputItemId"]
+                        and type(production.get("windowMinutes")) is int
+                        and production["windowMinutes"] == 1
+                        and type(production.get("producedCount")) is int
+                        and production["producedCount"] > 0
+                        and type(production.get("consumedCount")) is int
+                        and production["consumedCount"] >= 0
+                        and type(production.get("capturedAtGameTick")) is int
+                        and production["capturedAtGameTick"] == latest_usage_tick
+                        and production.get("entityAttribution") ==
+                        "planet_level_window_correlated_with_paired_entity_reads")
+    window_end_tick = production.get("windowEndGameTick") if isinstance(production, dict) else None
+    window_end_valid = (window_end_tick is None or (
+        type(window_end_tick) is int and type(latest_usage_tick) is int
+        and 0 < window_end_tick <= latest_usage_tick))
+    post_save = observation.get("postSaveFactoryReadback")
+    has_post_save_role = "post_save_factory_readback" in {capture["role"] for capture in supporting}
+    post_save_valid = ((post_save is None and not has_post_save_role)
+                       or (isinstance(post_save, dict) and has_post_save_role
+                           and post_save.get("entityId") == entity_id
+                           and post_save.get("itemId") == contract["resultItemId"]
+                           and post_save.get("recipeId") == contract["recipeId"]
+                           and post_save.get("isWorking") is True
+                           and type(post_save.get("progress")) is int
+                           and post_save["progress"] >= 0
+                           and type(post_save.get("progressRequired")) is int
+                           and post_save["progressRequired"] > post_save["progress"]
+                           and type(post_save.get("capturedAtGameTick")) is int
+                           and type(saved_tick) is int
+                           and post_save["capturedAtGameTick"] >= saved_tick
+                           and post_save.get("readbackLastOwnedSaveGameTick") == saved_tick
+                           and post_save.get("readbackWriteHealth") == "healthy"))
+    upgrade_readback = observation.get("upgradeReadback")
+    upgrade_readback_valid = (upgrade_readback is None or (
+        isinstance(upgrade_readback, dict)
+        and upgrade_readback.get("sourceEntityId") == entity_id
+        and upgrade_readback.get("resultEntityId") == entity_id
+        and upgrade_readback.get("sourceItemId") == contract["sourceItemId"]
+        and upgrade_readback.get("targetItemId") == contract["resultItemId"]
+        and upgrade_readback.get("recipeId") == contract["recipeId"]
+        and upgrade_readback.get("filterItemId") == contract["filterItemId"]
+        and upgrade_readback.get("verifiedConnectionCount") == contract["verifiedConnectionCount"]
+        and type(upgrade_readback.get("progressBefore")) is int
+        and upgrade_readback["progressBefore"] > 0
+        and type(upgrade_readback.get("progressAfter")) is int
+        and upgrade_readback["progressAfter"] == 0
+        and type(upgrade_readback.get("progressRequiredBefore")) is int
+        and upgrade_readback["progressRequiredBefore"] > upgrade_readback["progressBefore"]
+        and upgrade_readback.get("progressRequiredAfter") == upgrade_readback["progressRequiredBefore"]
+        and isinstance(upgrade_readback.get("buffersBefore"), list)
+        and all(isinstance(buffer, dict)
+                and type(buffer.get("itemId")) is int
+                and type(buffer.get("count")) is int and buffer["count"] >= 0
+                for buffer in upgrade_readback["buffersBefore"])
+        and upgrade_readback.get("buffersAfter") == upgrade_readback.get("buffersBefore")))
+    return (evidence.get("sourceSha") == "7e6b399f57b04d86df4bbfcc373917b1fea08886"
+            and evidence.get("nativeVersion") == "0.10.35.29659"
+            and evidence.get("qualification") == "isolated trial observation only"
+            and all(type(observation.get(key)) is int and observation.get(key) == value
+                    for key, value in contract.items() if key != "outputItemId")
+            and observation.get("bufferStatePreserved") is True
+            and _strict_upgrade_capture_roles_valid(supporting)
+            and work_valid and paired_valid and production_valid and window_end_valid and post_save_valid
+            and upgrade_readback_valid)
 
 
 def rows(path):
@@ -116,14 +267,12 @@ def verify_item_use_observations(root):
         supporting = evidence.get("supportingNativeRpcCaptures", [])
         if not isinstance(supporting, list):
             raise ValueError("item_use_supporting_capture_list_invalid")
-        support_hashes = []
         for capture in supporting:
             if (not isinstance(capture, dict)
                     or not isinstance(capture.get("role"), str) or not capture["role"]
                     or not isinstance(capture.get("sha256"), str)
                     or SHA256_PATTERN.fullmatch(capture["sha256"]) is None):
                 raise ValueError("item_use_supporting_capture_invalid")
-            support_hashes.append(capture["sha256"].lower())
 
         observations = evidence.get("observations")
         if not isinstance(observations, list) or not observations:
@@ -149,75 +298,13 @@ def verify_item_use_observations(root):
             latest_usage_tick = observation.get("latestUsageGameTick", terminal_tick)
             saved_tick = observation.get("coveredByVerifiedNormalSaveGameTick")
             readback_tick = observation.get("healthySameWorldReadbackGameTick")
-            strict_2317 = item_id == 2317
-            readback_valid = (readback_tick is None and not strict_2317) or (
+            strict_upgrade_use = (item_id in STRICT_UPGRADE_USE_CONTRACTS
+                                  or observation.get("actionKind") == "native_upgrade_and_factory_operation")
+            readback_valid = (readback_tick is None and not strict_upgrade_use) or (
                 type(saved_tick) is int and type(readback_tick) is int
                 and readback_tick >= saved_tick
                 and observation.get("readbackLastOwnedSaveGameTick") == saved_tick
                 and observation.get("readbackWriteHealth") == "healthy")
-            if strict_2317:
-                roles = [capture["role"] for capture in supporting]
-                work = observation.get("factoryWorkSamples")
-                paired = observation.get("pairedProductionSamples")
-                production = observation.get("nativePlanetProductionWindow")
-                work_valid = (isinstance(work, dict)
-                              and type(work.get("sampleCount")) is int and work["sampleCount"] > 0
-                              and type(work.get("workingSampleCount")) is int
-                              and 0 < work["workingSampleCount"] <= work["sampleCount"]
-                              and type(work.get("nonworkingSampleCount")) is int
-                              and work["workingSampleCount"] + work["nonworkingSampleCount"] == work["sampleCount"]
-                              and type(work.get("observedProgressWraps")) is int
-                              and work["observedProgressWraps"] >= 0
-                              and type(work.get("lastSampleGameTick")) is int)
-                entity_id = observation.get("entityId")
-                paired_valid = (isinstance(paired, dict)
-                                and type(entity_id) is int and entity_id > 0
-                                and paired.get("producerEntityId") == entity_id
-                                and paired.get("pickTargetObjectId") == entity_id
-                                and type(paired.get("downstreamSorterEntityId")) is int
-                                and paired["downstreamSorterEntityId"] > 0
-                                and type(paired.get("insertTargetObjectId")) is int
-                                and paired["insertTargetObjectId"] > 0
-                                and type(paired.get("pairedSampleCount")) is int
-                                and paired["pairedSampleCount"] > 0
-                                and type(paired.get("producerWorkingSampleCount")) is int
-                                and 0 < paired["producerWorkingSampleCount"] <= paired["pairedSampleCount"]
-                                and type(paired.get("heldOutputItemId")) is int
-                                and type(paired.get("heldOutputCount")) is int
-                                and paired["heldOutputCount"] > 0
-                                and type(paired.get("heldOutputObservationCount")) is int
-                                and paired["heldOutputObservationCount"] > 0
-                                and type(paired.get("lastSampleGameTick")) is int
-                                and type(latest_usage_tick) is int
-                                and paired["lastSampleGameTick"] <= latest_usage_tick)
-                production_valid = (isinstance(production, dict)
-                                    and type(production.get("itemId")) is int
-                                    and production["itemId"] == 1117
-                                    and type(production.get("windowMinutes")) is int
-                                    and production["windowMinutes"] == 1
-                                    and type(production.get("producedCount")) is int
-                                    and production["producedCount"] > 0
-                                    and type(production.get("consumedCount")) is int
-                                    and production["consumedCount"] >= 0
-                                    and type(production.get("capturedAtGameTick")) is int
-                                    and production["capturedAtGameTick"] == latest_usage_tick
-                                    and production.get("entityAttribution") ==
-                                    "planet_level_window_correlated_with_paired_entity_reads")
-                if (evidence.get("sourceSha") != "7e6b399f57b04d86df4bbfcc373917b1fea08886"
-                        or evidence.get("nativeVersion") != "0.10.35.29659"
-                        or evidence.get("qualification") != "isolated trial observation only"
-                        or observation.get("actionKind") != "native_upgrade_and_factory_operation"
-                        or observation.get("sourceItemId") != 2309
-                        or observation.get("resultItemId") != 2317
-                        or observation.get("recipeId") != 25
-                        or observation.get("verifiedConnectionCount") != 3
-                        or observation.get("filterItemId") != 0
-                        or observation.get("bufferStatePreserved") is not True
-                        or set(roles) != STRICT_ITEM_USE_CAPTURE_ROLES
-                        or len(roles) != len(STRICT_ITEM_USE_CAPTURE_ROLES)
-                        or len(set(support_hashes)) != len(STRICT_ITEM_USE_CAPTURE_ROLES)
-                        or not work_valid or not paired_valid or not production_valid):
-                    raise ValueError("item_2317_operation_evidence_incomplete")
             if (observation.get("terminalState") != "completed"
                     or observation.get("succeeded") is not True
                     or observation.get("originalTaskBound") is not True
@@ -226,6 +313,9 @@ def verify_item_use_observations(root):
                     or type(saved_tick) is not int or saved_tick < latest_usage_tick
                     or not readback_valid):
                 raise ValueError("item_use_save_coverage_invalid")
+            if strict_upgrade_use and not _strict_upgrade_use_valid(
+                    evidence, observation, supporting, latest_usage_tick, saved_tick):
+                raise ValueError("item_upgrade_operation_evidence_incomplete")
             proven_item_ids.add(item_id)
 
     for item_id, row in ledger.items():

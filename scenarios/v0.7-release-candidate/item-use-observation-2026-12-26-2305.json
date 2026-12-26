@@ -1,0 +1,119 @@
+{
+  "sourceSha": "7e6b399f57b04d86df4bbfcc373917b1fea08886",
+  "nativeVersion": "0.10.35.29659",
+  "qualification": "isolated trial observation only",
+  "nativeRpcCaptureSha256": "359E23D36E6D7AF0E8698ED3B5C9AD5C20054873BE8F17C45766AC796B260263",
+  "supportingNativeRpcCaptures": [
+    {
+      "role": "factory_work_samples",
+      "sha256": "8ECE3975BC0BD217D79BB5CAAF7FE33C6066D8E3792882FC29E313B64486AE21"
+    },
+    {
+      "role": "paired_factory_sorter_and_production_window",
+      "sha256": "8ECE3975BC0BD217D79BB5CAAF7FE33C6066D8E3792882FC29E313B64486AE21"
+    },
+    {
+      "role": "normal_save_terminal",
+      "sha256": "5780CA7E85F80A2C9A4667C55856AB99715B54ACAAF8C8826B6516D49E3FE476"
+    },
+    {
+      "role": "healthy_same_world_save_readback",
+      "sha256": "5780CA7E85F80A2C9A4667C55856AB99715B54ACAAF8C8826B6516D49E3FE476"
+    },
+    {
+      "role": "post_save_factory_readback",
+      "sha256": "9132A98C4DACA09EF75D4D5675067212376D4011C3BFD185E3D94187334533F5"
+    }
+  ],
+  "scope": "This record proves one 2305 Mk.III assembler was upgraded and used in the isolated trial. Repeated reads support operation but count only one item type. The one-minute production window is planet-wide and is correlated with, not attributed solely to, the paired entity reads. This is not a general Native compatibility claim. / 本记录证明隔离试跑中的一台 2305 Mk.III 制造台完成升级并投入工作。重复读数只证明同一物品型号的一次用途。1 分钟产量窗口属于行星范围，仅与成对实体读数相关联，不单独归因于该制造台。本记录不代表一般 Native 兼容性声明。",
+  "observations": [
+    {
+      "itemId": 2305,
+      "actionKind": "native_upgrade_and_factory_operation",
+      "terminalState": "completed",
+      "succeeded": true,
+      "terminalGameTick": 150450446,
+      "originalTaskBound": true,
+      "entityId": 2255,
+      "sourceItemId": 2304,
+      "resultItemId": 2305,
+      "recipeId": 36,
+      "filterItemId": 0,
+      "verifiedConnectionCount": 4,
+      "progressBefore": 4602954,
+      "progressAfter": 0,
+      "bufferStatePreserved": true,
+      "upgradeReadback": {
+        "sourceEntityId": 2255,
+        "resultEntityId": 2255,
+        "sourceItemId": 2304,
+        "targetItemId": 2305,
+        "recipeId": 36,
+        "filterItemId": 0,
+        "verifiedConnectionCount": 4,
+        "progressBefore": 4602954,
+        "progressAfter": 0,
+        "progressRequiredBefore": 4800000,
+        "progressRequiredAfter": 4800000,
+        "buffersBefore": [
+          { "itemId": 1124, "count": 4 },
+          { "itemId": 1113, "count": 4 },
+          { "itemId": 1115, "count": 2 },
+          { "itemId": 1402, "count": 0 }
+        ],
+        "buffersAfter": [
+          { "itemId": 1124, "count": 4 },
+          { "itemId": 1113, "count": 4 },
+          { "itemId": 1115, "count": 2 },
+          { "itemId": 1402, "count": 0 }
+        ]
+      },
+      "factoryWorkSamples": {
+        "sampleCount": 43,
+        "workingSampleCount": 43,
+        "nonworkingSampleCount": 0,
+        "observedProgressWraps": 2,
+        "lastSampleGameTick": 150453143
+      },
+      "pairedProductionSamples": {
+        "producerEntityId": 2255,
+        "downstreamSorterEntityId": 5009,
+        "pickTargetObjectId": 2255,
+        "insertTargetObjectId": 5005,
+        "pairedSampleCount": 43,
+        "producerWorkingSampleCount": 43,
+        "heldOutputItemId": 1402,
+        "heldOutputCount": 1,
+        "heldOutputObservationCount": 2,
+        "heldOutputObservationGameTicks": [150452696, 150453013],
+        "lastSampleGameTick": 150453145
+      },
+      "nativePlanetProductionWindow": {
+        "itemId": 1402,
+        "windowMinutes": 1,
+        "producedCount": 9,
+        "consumedCount": 8,
+        "windowEndGameTick": 150453156,
+        "capturedAtGameTick": 150453160,
+        "entityAttribution": "planet_level_window_correlated_with_paired_entity_reads"
+      },
+      "latestUsageGameTick": 150453160,
+      "coveredByVerifiedNormalSaveGameTick": 150492782,
+      "healthySameWorldReadbackGameTick": 150492795,
+      "readbackLastOwnedSaveGameTick": 150492782,
+      "readbackWriteHealth": "healthy",
+      "postSaveFactoryReadback": {
+        "entityId": 2255,
+        "itemId": 2305,
+        "recipeId": 36,
+        "isWorking": true,
+        "progress": 4350000,
+        "progressRequired": 4800000,
+        "capturedAtGameTick": 150493932,
+        "readbackLastOwnedSaveGameTick": 150492782,
+        "readbackWriteHealth": "healthy"
+      },
+      "usageClassification": "item_2305_use_proven"
+    }
+  ]
+}

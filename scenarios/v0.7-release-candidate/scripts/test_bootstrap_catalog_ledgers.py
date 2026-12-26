@@ -198,6 +198,80 @@ class CatalogLedgerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "operation_evidence_incomplete"):
             verify_item_use_observations(self.root)
 
+    def test_2305_upgrade_and_factory_use_requires_paired_native_evidence(self):
+        evidence_name = "item-use-observation-2026-12-26-2305.json"
+        evidence_source = Path(__file__).resolve().parent.parent / evidence_name
+        evidence = json.loads(evidence_source.read_text(encoding="utf-8"))
+        (self.root / "item-ledger.md").write_text(
+            f"| 2305 | Assembler Mk.III | 纳入 | Native use proven. [Evidence]({evidence_name}) |\n",
+            encoding="utf-8",
+        )
+        path = self.root / evidence_name
+
+        def write_and_verify(candidate):
+            path.write_text(json.dumps(candidate), encoding="utf-8")
+            return verify_item_use_observations(self.root)
+
+        self.assertEqual({"checkedFiles": 1, "provenItemIds": [2305]}, write_and_verify(evidence))
+
+        malformed = []
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["sourceItemId"] = 2309
+        malformed.append(changed)
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["recipeId"] = 25
+        malformed.append(changed)
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["verifiedConnectionCount"] = 3
+        malformed.append(changed)
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["bufferStatePreserved"] = False
+        malformed.append(changed)
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["upgradeReadback"]["buffersAfter"][0]["count"] = 3
+        malformed.append(changed)
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["factoryWorkSamples"]["workingSampleCount"] = 0
+        malformed.append(changed)
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["pairedProductionSamples"]["heldOutputItemId"] = 1117
+        malformed.append(changed)
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["pairedProductionSamples"]["heldOutputObservationGameTicks"] = [150453013]
+        malformed.append(changed)
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["nativePlanetProductionWindow"]["itemId"] = 1117
+        malformed.append(changed)
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["nativePlanetProductionWindow"]["capturedAtGameTick"] -= 1
+        malformed.append(changed)
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["postSaveFactoryReadback"]["isWorking"] = False
+        malformed.append(changed)
+        changed = json.loads(json.dumps(evidence))
+        changed["supportingNativeRpcCaptures"] = [
+            {"role": capture["role"], "sha256": "A" * 64}
+            for capture in changed["supportingNativeRpcCaptures"]
+        ]
+        malformed.append(changed)
+
+        for candidate in malformed:
+            path.write_text(json.dumps(candidate), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "operation_evidence_incomplete"):
+                verify_item_use_observations(self.root)
+
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["coveredByVerifiedNormalSaveGameTick"] = 150453159
+        path.write_text(json.dumps(changed), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "save_coverage_invalid"):
+            verify_item_use_observations(self.root)
+
+        changed = json.loads(json.dumps(evidence))
+        changed["observations"][0]["healthySameWorldReadbackGameTick"] = 150492781
+        path.write_text(json.dumps(changed), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "save_coverage_invalid"):
+            verify_item_use_observations(self.root)
+
     def test_handcraft_evidence_keeps_the_two_existing_compatible_schemas(self):
         names = ("item-use-observation-2026-12-21.json", "item-use-observation-2026-12-24.json")
         (self.root / "item-ledger.md").write_text(
