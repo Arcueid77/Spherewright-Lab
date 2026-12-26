@@ -13,7 +13,6 @@ FIELDS = ("techId", "name", "unlocked", "currentLevel", "maximumLevel", "hashUpl
           "matrixRequirements", "itemRequirements", "completionItemRewards")
 
 
-LATEST_OBSERVATION = "technology-native-observation-2026-12-26-150243350.json"
 REPEATING_NATIVE_MAXIMUM = 10000
 SUPPORTED_TRIAL_VERSION_PAIRS = frozenset({
     ("0.10.35.29151", "0.10.35.29659", "960c69fb3795722a74a426a354d5d28165db78a4"),
@@ -21,18 +20,44 @@ SUPPORTED_TRIAL_VERSION_PAIRS = frozenset({
 })
 
 
+def latest_observation_name(root):
+    """Select the highest-tick full Native cut without per-cut code edits."""
+    candidates = []
+    for path in Path(root).glob("technology-native-observation-*.json"):
+        try:
+            observation = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ValueError("technology_observation_file_invalid") from exc
+        tick = observation.get("capturedAtGameTick") if isinstance(observation, dict) else None
+        if type(tick) is not int or tick <= 0:
+            raise ValueError("technology_observation_tick_invalid")
+        candidates.append((tick, path.name))
+    if not candidates:
+        raise ValueError("technology_observation_missing")
+    latest_tick = max(tick for tick, _ in candidates)
+    latest_names = [name for tick, name in candidates if tick == latest_tick]
+    if len(latest_names) != 1:
+        raise ValueError("technology_observation_latest_ambiguous")
+    return latest_names[0]
+
+
+LATEST_OBSERVATION = latest_observation_name(Path(__file__).resolve().parent.parent)
+
+
 def is_supported_trial_version_pair(observed_native_version, latest_native_version, source_sha):
     """Allow only the two explicitly observed product sources for this native pair."""
     return (observed_native_version, latest_native_version, source_sha) in SUPPORTED_TRIAL_VERSION_PAIRS
 
 
-def load_latest_capture(raw):
-    """Read either a normalized capture or the public MCP JSONL that contains it."""
+def load_latest_capture(raw, expected_tick=None):
+    """Read the exact captured tick from normalized evidence or public MCP JSONL."""
     try:
         value = json.loads(raw.decode("utf-8-sig"))
     except (UnicodeDecodeError, json.JSONDecodeError):
         value = None
     if isinstance(value, dict) and "technologies" in value:
+        if expected_tick is not None and value.get("capturedAtGameTick") != expected_tick:
+            raise ValueError("latest_technology_original_capture_invalid")
         return value
 
     records = []
@@ -43,16 +68,26 @@ def load_latest_capture(raw):
             records.append(json.loads(line))
         except json.JSONDecodeError as exc:
             raise ValueError("latest_technology_original_capture_invalid") from exc
-    matching = [record for record in records
-                if record.get("request", {}).get("method") == "tools/call"
-                and record.get("request", {}).get("params", {}).get("name") == "spherewright_get_progression_state"]
+    matching = []
+    for record in records:
+        if (record.get("request", {}).get("method") != "tools/call"
+                or record.get("request", {}).get("params", {}).get("name") != "spherewright_get_progression_state"):
+            continue
+        structured = record.get("response", {}).get("result", {}).get("structuredContent", {})
+        capture = structured.get("result")
+        if (structured.get("success") is True and isinstance(capture, dict)
+                and type(capture.get("capturedAtGameTick")) is int):
+            matching.append(capture)
+    if expected_tick is None:
+        if not matching:
+            raise ValueError("latest_technology_original_capture_invalid")
+        latest_tick = max(capture["capturedAtGameTick"] for capture in matching)
+        matching = [capture for capture in matching if capture["capturedAtGameTick"] == latest_tick]
+    else:
+        matching = [capture for capture in matching if capture["capturedAtGameTick"] == expected_tick]
     if len(matching) != 1:
         raise ValueError("latest_technology_original_capture_invalid")
-    structured = matching[0].get("response", {}).get("result", {}).get("structuredContent", {})
-    capture = structured.get("result")
-    if structured.get("success") is not True or not isinstance(capture, dict):
-        raise ValueError("latest_technology_original_capture_invalid")
-    return capture
+    return matching[0]
 
 
 def summarize_level_progress(first_cut, current_cut, excluded_scope):
@@ -174,7 +209,7 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
         raise ValueError("technology_observation_identity_invalid")
     tech_ids = identities["technologies"]["ids"]
     validate_entries(entries, tech_ids)
-    latest_path = root / LATEST_OBSERVATION
+    latest_path = root / latest_observation_name(root)
     latest = None
     ledger_entries = entries
     if latest_path.exists():
@@ -293,7 +328,7 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
         raw = Path(latest_raw_path).read_bytes()
         if latest is None or hashlib.sha256(raw).hexdigest().upper() != latest["originalCaptureSha256"]:
             raise ValueError("latest_technology_original_capture_changed")
-        original = load_latest_capture(raw)
+        original = load_latest_capture(raw, latest["capturedAtGameTick"])
         catalog = original["nativeTechnologyCatalog"]
         if (not catalog["coverageComplete"] or catalog["coverageIssues"]
                 or catalog["declaredPrototypeCount"] != len(tech_ids)

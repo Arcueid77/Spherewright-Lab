@@ -9,6 +9,7 @@ from verify_catalog_ledgers import rows as catalog_rows
 from verify_technology_observation import (
     LATEST_OBSERVATION,
     is_supported_trial_version_pair,
+    latest_observation_name,
     summarize_level_progress,
     verify,
 )
@@ -154,7 +155,15 @@ class TechnologyObservationTests(unittest.TestCase):
                 "request": {"method": "tools/call", "params": {"name": "spherewright_get_progression_state"}},
                 "response": {"result": {"structuredContent": {"success": True, "result": capture}}},
             }
-            raw = (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8")
+            later_capture = json.loads(json.dumps(capture, ensure_ascii=False))
+            later_capture["capturedAtGameTick"] += 1
+            later_capture["technologies"][0]["hashUploaded"] += 1
+            later_record = {
+                "request": {"method": "tools/call", "params": {"name": "spherewright_get_progression_state"}},
+                "response": {"result": {"structuredContent": {"success": True, "result": later_capture}}},
+            }
+            raw = (json.dumps(record, ensure_ascii=False) + "\n"
+                   + json.dumps(later_record, ensure_ascii=False) + "\n").encode("utf-8")
             raw_path = target / "private-progression-rpc.jsonl"
             raw_path.write_bytes(raw)
             latest["originalCaptureSha256"] = hashlib.sha256(raw).hexdigest().upper()
@@ -162,33 +171,40 @@ class TechnologyObservationTests(unittest.TestCase):
             report = verify(target, latest_raw_path=raw_path)
             self.assertTrue(report["latestObservation"]["rawCaptureRechecked"])
 
+    def test_latest_file_is_selected_by_capture_tick(self):
+        candidates = [
+            (json.loads(path.read_text(encoding="utf-8"))["capturedAtGameTick"], path.name)
+            for path in ROOT.glob("technology-native-observation-*.json")
+        ]
+        highest_tick = max(tick for tick, _ in candidates)
+        self.assertEqual(1, sum(tick == highest_tick for tick, _ in candidates))
+        self.assertEqual(LATEST_OBSERVATION, latest_observation_name(ROOT))
+        self.assertIn((highest_tick, LATEST_OBSERVATION), candidates)
+
     def test_latest_cut_is_complete_and_normal_save_coverage_is_explicit(self):
         latest = json.loads((ROOT / LATEST_OBSERVATION).read_text(encoding="utf-8"))
-        self.assertEqual(150243350, latest["capturedAtGameTick"])
         self.assertEqual("7e6b399f57b04d86df4bbfcc373917b1fea08886", latest["sourceSha"])
         self.assertEqual("0.10.35.29659", latest["nativeVersion"])
-        self.assertEqual({
-            "status": "verified",
-            "lastConfirmedNormalSaveGameTick": 150246773,
-            "coveredByNormalSaveThroughGameTick": 150246773,
-            "healthySameWorldReadbackGameTick": 150246785,
-            "readbackWriteHealth": "healthy",
-            "recoveryAutoSave0SourceGameTick": 150242463,
-            "normalSaveTerminalCaptureSha256": "7CE5AFCF5BBD2248C2460844B1284DD880938EE1BA92C4A9A8CEA5F6AC4D1C9D",
-            "healthyReadbackCaptureSha256": "7CE5AFCF5BBD2248C2460844B1284DD880938EE1BA92C4A9A8CEA5F6AC4D1C9D",
-            "note": "The exact normal Save completed after this cut and a healthy same-world readback confirmed its saved tick.",
-        }, latest["normalSaveCoverage"])
+        self.assertEqual(315, latest["completeNativeTechnologyCount"])
+        self.assertEqual(315, len(latest["technologies"]))
+        coverage = latest["normalSaveCoverage"]
+        self.assertEqual("verified", coverage["status"])
+        self.assertGreaterEqual(coverage["coveredByNormalSaveThroughGameTick"], latest["capturedAtGameTick"])
+        self.assertEqual(coverage["lastConfirmedNormalSaveGameTick"], coverage["coveredByNormalSaveThroughGameTick"])
+        self.assertGreaterEqual(coverage["healthySameWorldReadbackGameTick"], coverage["coveredByNormalSaveThroughGameTick"])
+        self.assertEqual("healthy", coverage["readbackWriteHealth"])
+        self.assertTrue(coverage["normalSaveTerminalCaptureSha256"])
+        self.assertTrue(coverage["healthyReadbackCaptureSha256"])
         report = verify(ROOT)
-        self.assertEqual(143, report["nativeLevelProgress"]["finiteAndOneShotInScopeCompleted"])
-        self.assertEqual(0, report["nativeLevelProgress"]["repeatStatesInScopeWithOneLevelCompleted"])
         self.assertEqual("verified", report["latestObservation"]["normalSaveCoverageStatus"])
-        self.assertEqual(150246773, report["latestObservation"]["lastConfirmedNormalSaveGameTick"])
-        by_id = {row["techId"]: row for row in latest["technologies"]}
-        self.assertTrue(by_id[2205]["unlocked"])
-        self.assertEqual(150214590, by_id[2205]["unlockTick"])
-        self.assertTrue(by_id[1203]["isQueued"])
-        self.assertEqual(42900, by_id[1203]["hashUploaded"])
-        self.assertEqual(288000, by_id[1203]["hashRequired"])
+        self.assertEqual(latest["capturedAtGameTick"], report["latestObservation"]["capturedAtGameTick"])
+        self.assertEqual(coverage["lastConfirmedNormalSaveGameTick"],
+                         report["latestObservation"]["lastConfirmedNormalSaveGameTick"])
+        first = json.loads((ROOT / "technology-native-observation-2026-12-01.json").read_text(encoding="utf-8"))["technologies"]
+        excluded = [tech_id for tech_id, row in catalog_rows(ROOT / "technology-ledger.md").items()
+                    if row[5].startswith("排除")]
+        self.assertEqual(summarize_level_progress(first, latest["technologies"], excluded),
+                         report["nativeLevelProgress"])
 
     def test_latest_pending_save_coverage_fails_closed(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -199,25 +215,27 @@ class TechnologyObservationTests(unittest.TestCase):
                 shutil.copyfile(ROOT / name, target / name)
             path = target / LATEST_OBSERVATION
             latest = json.loads(path.read_text(encoding="utf-8"))
+            capture_tick = latest["capturedAtGameTick"]
+            preceding_tick = capture_tick - 1
             del latest["normalSaveCoverage"]
             path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "save_coverage_missing"):
                 verify(target)
             latest["normalSaveCoverage"] = {
-                "status": "pending", "lastConfirmedNormalSaveGameTick": 150114002,
+                "status": "pending", "lastConfirmedNormalSaveGameTick": preceding_tick,
                 "coveredByNormalSaveThroughGameTick": None, "laterAutoSave0GameTick": None,
                 "note": "not covered",
             }
             path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
             self.assertEqual("pending", verify(target)["latestObservation"]["normalSaveCoverageStatus"])
-            latest["normalSaveCoverage"]["laterAutoSave0GameTick"] = 150243349
+            latest["normalSaveCoverage"]["laterAutoSave0GameTick"] = preceding_tick
             path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "pending_save_coverage_invalid"):
                 verify(target)
             latest["normalSaveCoverage"] = {
-                "status": "verified", "lastConfirmedNormalSaveGameTick": 150114002,
-                "coveredByNormalSaveThroughGameTick": 150221506,
-                "healthySameWorldReadbackGameTick": 150221507,
+                "status": "verified", "lastConfirmedNormalSaveGameTick": preceding_tick,
+                "coveredByNormalSaveThroughGameTick": preceding_tick,
+                "healthySameWorldReadbackGameTick": capture_tick,
                 "readbackWriteHealth": "blocked",
                 "normalSaveTerminalCaptureSha256": "A" * 64,
                 "healthyReadbackCaptureSha256": "B" * 64,
