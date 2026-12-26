@@ -557,5 +557,46 @@ class TechnologyObservationTests(unittest.TestCase):
         self.assertEqual(0, progress["repeatStatesInScopeWithOneLevelCompleted"])
 
 
+    def test_10e_151_and_152_cuts_keep_exact_native_and_save_boundaries(self):
+        preceding = json.loads((ROOT / "technology-native-observation-2026-12-26-152133809.json").read_text(encoding="utf-8"))
+        latest = json.loads((ROOT / "technology-native-observation-2026-12-27-152543675.json").read_text(encoding="utf-8"))
+        expected = (
+            (preceding, 152133809, 152133822, 152133833,
+             "37060C8AC16A7C868DC43C72BDD9A6697B82CDD30D18AED81DBB8CE2F6E55E9F"),
+            (latest, 152543675, 152543688, 152543699,
+             "2B12A1D178F1A7A8185CF3C95EE53C72A66F1E416CAC87F82690BC5D5145E4A9"),
+        )
+        initial = json.loads((ROOT / "technology-native-observation-2026-12-01.json").read_text(encoding="utf-8"))["technologies"]
+        excluded = [tech_id for tech_id, row in catalog_rows(ROOT / "technology-ledger.md").items()
+                    if row[5].startswith("排除")]
+        for cut, tick, save_tick, readback_tick, capture_sha in expected:
+            self.assertEqual("10e688f1612abd6e914ec2ee5dc8b0973aedd5c4", cut["sourceSha"])
+            self.assertEqual("0.10.35.29659", cut["nativeVersion"])
+            self.assertEqual(tick, cut["capturedAtGameTick"])
+            self.assertEqual(315, cut["completeNativeTechnologyCount"])
+            self.assertEqual(315, len(cut["technologies"]))
+            self.assertEqual(capture_sha, cut["originalCaptureSha256"])
+            coverage = cut["normalSaveCoverage"]
+            self.assertEqual("verified", coverage["status"])
+            self.assertEqual(save_tick, coverage["coveredByNormalSaveThroughGameTick"])
+            self.assertEqual(readback_tick, coverage["healthySameWorldReadbackGameTick"])
+            self.assertEqual("healthy", coverage["readbackWriteHealth"])
+            self.assertEqual(capture_sha, coverage["normalSaveTerminalCaptureSha256"])
+            self.assertEqual(capture_sha, coverage["healthyReadbackCaptureSha256"])
+            progress = summarize_level_progress(initial, cut["technologies"], excluded)
+            self.assertEqual(0, progress["repeatStatesInScopeWithOneLevelCompleted"])
+        first = {row["techId"]: row for row in preceding["technologies"]}
+        latest_rows = {row["techId"]: row for row in latest["technologies"]}
+        self.assertEqual(151, summarize_level_progress(initial, preceding["technologies"], excluded)["finiteAndOneShotInScopeCompleted"])
+        self.assertEqual(152, summarize_level_progress(initial, latest["technologies"], excluded)["finiteAndOneShotInScopeCompleted"])
+        self.assertEqual(152076880, first[3704]["unlockTick"])
+        self.assertEqual(300000, first[3704]["hashUploaded"])
+        self.assertFalse(first[3314]["unlocked"])
+        self.assertEqual(38248, first[3314]["hashUploaded"])
+        self.assertTrue(latest_rows[3314]["unlocked"])
+        self.assertEqual(152526065, latest_rows[3314]["unlockTick"])
+        self.assertEqual(288000, latest_rows[3314]["hashUploaded"])
+
+
 if __name__ == "__main__":
     unittest.main()
