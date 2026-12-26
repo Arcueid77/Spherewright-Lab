@@ -13,9 +13,17 @@ FIELDS = ("techId", "name", "unlocked", "currentLevel", "maximumLevel", "hashUpl
           "matrixRequirements", "itemRequirements", "completionItemRewards")
 
 
-LATEST_OBSERVATION = "technology-native-observation-2026-12-26-149554519.json"
+LATEST_OBSERVATION = "technology-native-observation-2026-12-26-150099770.json"
 REPEATING_NATIVE_MAXIMUM = 10000
-LATEST_TRIAL_VERSION_PAIR = ("0.10.35.29151", "0.10.35.29659", "960c69fb3795722a74a426a354d5d28165db78a4")
+SUPPORTED_TRIAL_VERSION_PAIRS = frozenset({
+    ("0.10.35.29151", "0.10.35.29659", "960c69fb3795722a74a426a354d5d28165db78a4"),
+    ("0.10.35.29151", "0.10.35.29659", "7e6b399f57b04d86df4bbfcc373917b1fea08886"),
+})
+
+
+def is_supported_trial_version_pair(observed_native_version, latest_native_version, source_sha):
+    """Allow only the two explicitly observed product sources for this native pair."""
+    return (observed_native_version, latest_native_version, source_sha) in SUPPORTED_TRIAL_VERSION_PAIRS
 
 
 def load_latest_capture(raw):
@@ -172,7 +180,8 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
     if latest_path.exists():
         latest = json.loads(latest_path.read_text(encoding="utf-8"))
         same_version = latest.get("nativeVersion") == observed["nativeVersion"]
-        exact_trial_pair = (observed["nativeVersion"], latest.get("nativeVersion"), latest.get("sourceSha")) == LATEST_TRIAL_VERSION_PAIR
+        exact_trial_pair = is_supported_trial_version_pair(
+            observed["nativeVersion"], latest.get("nativeVersion"), latest.get("sourceSha"))
         if (not (same_version or exact_trial_pair)
                 or latest.get("completeNativeTechnologyCount") != len(tech_ids)
                 or not re.fullmatch(r"[0-9a-f]{40}", latest.get("sourceSha", ""))
