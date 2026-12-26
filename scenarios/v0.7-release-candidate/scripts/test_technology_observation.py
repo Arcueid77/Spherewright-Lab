@@ -206,6 +206,35 @@ class TechnologyObservationTests(unittest.TestCase):
         self.assertEqual(summarize_level_progress(first, latest["technologies"], excluded),
                          report["nativeLevelProgress"])
 
+    def test_regular_newer_cut_is_selected_without_changing_latest_tick_assertions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            for name in ("technology-native-observation-2026-12-01.json", LATEST_OBSERVATION,
+                         "catalog-coverage-2026-12-01.json", "catalog-identities.json", "technology-ledger.md",
+                         "item-ledger.md", "scope-native-evidence-2026-12-01.json"):
+                shutil.copyfile(ROOT / name, target / name)
+            latest = json.loads((target / LATEST_OBSERVATION).read_text(encoding="utf-8"))
+            new_tick = latest["capturedAtGameTick"] + 17
+            latest["capturedAtGameTick"] = new_tick
+            latest["originalCaptureSha256"] = "C" * 64
+            latest["normalSaveCoverage"] = {
+                "status": "verified",
+                "lastConfirmedNormalSaveGameTick": new_tick + 1,
+                "coveredByNormalSaveThroughGameTick": new_tick + 1,
+                "healthySameWorldReadbackGameTick": new_tick + 2,
+                "readbackWriteHealth": "healthy",
+                "normalSaveTerminalCaptureSha256": "A" * 64,
+                "healthyReadbackCaptureSha256": "B" * 64,
+                "note": "synthetic same-source later cut",
+            }
+            new_name = f"technology-native-observation-synthetic-{new_tick}.json"
+            (target / new_name).write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
+            report = verify(target)
+            self.assertEqual(new_name, latest_observation_name(target))
+            self.assertEqual(new_tick, report["latestObservation"]["capturedAtGameTick"])
+            self.assertEqual(315, report["technologyIds"])
+            self.assertEqual("verified", report["latestObservation"]["normalSaveCoverageStatus"])
+
     def test_latest_pending_save_coverage_fails_closed(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
