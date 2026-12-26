@@ -18,6 +18,7 @@ SUPPORTED_TRIAL_VERSION_PAIRS = frozenset({
     ("0.10.35.29151", "0.10.35.29659", "960c69fb3795722a74a426a354d5d28165db78a4"),
     ("0.10.35.29151", "0.10.35.29659", "7e6b399f57b04d86df4bbfcc373917b1fea08886"),
     ("0.10.35.29151", "0.10.35.29659", "a03179584de47fae92b5a75e04bc20bf60319485"),
+    ("0.10.35.29151", "0.10.35.29659", "10e688f1612abd6e914ec2ee5dc8b0973aedd5c4"),
 })
 
 
@@ -229,6 +230,7 @@ def verify(root, raw_path=None, catalog_raw_path=None, latest_raw_path=None):
         requires_explicit_save_coverage = (latest.get("sourceSha") in {
                                                "7e6b399f57b04d86df4bbfcc373917b1fea08886",
                                                "a03179584de47fae92b5a75e04bc20bf60319485",
+                                               "10e688f1612abd6e914ec2ee5dc8b0973aedd5c4",
                                            }
                                            and latest.get("nativeVersion") == "0.10.35.29659"
                                            and latest.get("capturedAtGameTick", 0) >= 150221506)

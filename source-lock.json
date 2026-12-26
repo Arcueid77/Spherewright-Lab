@@ -18,7 +18,7 @@
     "thunderstore": null
   },
   "installed": {
-    "sourceSha": "a03179584de47fae92b5a75e04bc20bf60319485",
+    "sourceSha": "10e688f1612abd6e914ec2ee5dc8b0973aedd5c4",
     "productVersion": "0.7.0",
     "releaseTag": null,
     "native": {
@@ -31,7 +31,7 @@
     },
     "developmentArtifact": {
       "kind": "plugin_mcp_directory",
-      "manifestSha256": "B5B5571CA85070878231E4801E6BD95C9FBAC425EA903FB680F37D5348851654",
+      "manifestSha256": "BFF316AD594B11B9C4B83E7D5BDF50A952B566D5157251CE9053C8C032CA56AE",
       "pluginFiles": 4,
       "mcpFiles": 47
     },
