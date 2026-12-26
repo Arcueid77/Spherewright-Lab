@@ -1,0 +1,77 @@
+{
+  "sourceSha": "7e6b399f57b04d86df4bbfcc373917b1fea08886",
+  "nativeVersion": "0.10.35.29659",
+  "qualification": "closed same-owned-session Native observation",
+  "evidenceType": "native_passive_observation",
+  "sameOwnedSessionVerified": true,
+  "nativeRpcCaptureSha256": "305B1355957CA301302810F8FDABE56C25F859C0B1313E8C700086108FB55D18",
+  "supportingNativeRpcCaptures": [
+    {
+      "role": "native_reactor_readback",
+      "sha256": "45F293B0D509EE2E93A1444E4435CD891774B16C009E308FB0811242D3A8FBA5"
+    },
+    {
+      "role": "native_reactor_readback",
+      "sha256": "70605840A4E2B8B8E0ACA7BC5B475532F56DEDB4E917327B08BDF2DE7A34E562"
+    },
+    {
+      "role": "native_reactor_readback",
+      "sha256": "FB62A60F879E8A6073C929B337603775A617A87520C7D37BC4A9E46D4E6EEAC0"
+    },
+    {
+      "role": "normal_save_and_healthy_readback",
+      "sha256": "7CE0386F49AFC7B381C50973A8EC9CFECE89E02E0CFB2BBFAD433D4768A1BC0E"
+    }
+  ],
+  "scope": "The first three of four same-session Native Mecha readbacks show item 1143 as active fuel while reactor energy decreased by 14.764555 MJ; the fourth shows the later switch to item 1802. A successful normal Save and healthy same-world readback cover all observations. This is passive Native-use evidence, not a dispatched action; it does not prove complete unit burn, proliferator spraying, or increased production. / 四次同会话 Native 机甲读回中的前三次显示物品1143为活动燃料，且反应堆能量下降14.764555 MJ；第四次显示随后切换到物品1802。后续成功的普通保存及健康同世界读回覆盖全部观察。这是被动 Native 用途证据，不是已派发动作；不证明燃料完整燃尽件数、增产剂喷涂或产量提升。",
+  "saveCoverage": {
+    "captureSha256": "7CE0386F49AFC7B381C50973A8EC9CFECE89E02E0CFB2BBFAD433D4768A1BC0E",
+    "sameOwnedSessionVerified": true,
+    "actionKind": "save",
+    "completed": true,
+    "idempotentReplay": false,
+    "completedAtGameTick": 150760216,
+    "readbackGameTick": 150760229,
+    "readbackLastOwnedSaveGameTick": 150760216,
+    "readbackOwnedSaveState": "saved",
+    "readbackWriteHealth": "healthy"
+  },
+  "observations": [
+    {
+      "itemId": 1143,
+      "observationType": "native_mecha_reactor_fuel_passive",
+      "sameOwnedSessionVerified": true,
+      "nativeReadbacks": [
+        {
+          "capturedAtGameTick": 150649693,
+          "activeReactorFuelItemId": 1143,
+          "reactorEnergyJoules": 19736963.14979124,
+          "captureSha256": "45F293B0D509EE2E93A1444E4435CD891774B16C009E308FB0811242D3A8FBA5"
+        },
+        {
+          "capturedAtGameTick": 150714424,
+          "activeReactorFuelItemId": 1143,
+          "reactorEnergyJoules": 4972408.314753294,
+          "captureSha256": "305B1355957CA301302810F8FDABE56C25F859C0B1313E8C700086108FB55D18"
+        },
+        {
+          "capturedAtGameTick": 150717461,
+          "activeReactorFuelItemId": 1143,
+          "reactorEnergyJoules": 4972408.314753294,
+          "captureSha256": "70605840A4E2B8B8E0ACA7BC5B475532F56DEDB4E917327B08BDF2DE7A34E562"
+        },
+        {
+          "capturedAtGameTick": 150753997,
+          "activeReactorFuelItemId": 1802,
+          "reactorEnergyJoules": 586602407.0075972,
+          "captureSha256": "FB62A60F879E8A6073C929B337603775A617A87520C7D37BC4A9E46D4E6EEAC0"
+        }
+      ],
+      "positiveEnergyConsumptionJoules": 14764554.835037947,
+      "latestUsageGameTick": 150717461,
+      "normalSaveCompletedAtGameTick": 150760216,
+      "normalSaveHealthyReadbackGameTick": 150760229,
+      "usageClassification": "item_1143_use_proven"
+    }
+  ]
+}

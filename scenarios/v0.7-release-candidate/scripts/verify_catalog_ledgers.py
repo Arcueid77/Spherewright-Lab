@@ -1,6 +1,7 @@
 """Check seeded IDs and report recorded scope progress."""
 import argparse
 import json
+import math
 import re
 from pathlib import Path
 
@@ -235,6 +236,97 @@ def recorded_item_use(root):
             "pendingItemIds": pending, "unclassifiedItemIds": unclassified}
 
 
+def _native_passive_observation_valid(evidence, observation, item_id):
+    """Validate a passive Native readback without action-terminal fields."""
+    if (item_id != 1143
+            or evidence.get("evidenceType") != "native_passive_observation"
+            or evidence.get("sameOwnedSessionVerified") is not True
+            or evidence.get("sourceSha") != "7e6b399f57b04d86df4bbfcc373917b1fea08886"
+            or evidence.get("nativeVersion") != "0.10.35.29659"
+            or observation.get("observationType") != "native_mecha_reactor_fuel_passive"
+            or observation.get("sameOwnedSessionVerified") is not True):
+        return False
+    action_only_fields = {"terminalState", "succeeded", "originalTaskBound", "actionId",
+                          "planToken", "idempotencyKey", "actionKind"}
+    if action_only_fields.intersection(evidence) or action_only_fields.intersection(observation):
+        return False
+    reads = observation.get("nativeReadbacks")
+    if not isinstance(reads, list) or len(reads) not in (2, 4):
+        return False
+    ticks = []
+    energies = []
+    for read in reads:
+        if not isinstance(read, dict):
+            return False
+        if action_only_fields.intersection(read):
+            return False
+        tick = read.get("capturedAtGameTick")
+        fuel_id = read.get("activeReactorFuelItemId")
+        energy = read.get("reactorEnergyJoules")
+        capture_hash = read.get("captureSha256")
+        if (type(tick) is not int or tick <= 0 or fuel_id not in (item_id, 1802)
+                or not isinstance(energy, (int, float)) or not math.isfinite(float(energy)) or energy < 0
+                or not isinstance(capture_hash, str) or SHA256_PATTERN.fullmatch(capture_hash) is None):
+            return False
+        ticks.append(tick)
+        energies.append(float(energy))
+    if ticks != sorted(set(ticks)):
+        return False
+    source_digests = {evidence.get("nativeRpcCaptureSha256")}
+    supporting = evidence.get("supportingNativeRpcCaptures")
+    if not isinstance(supporting, list):
+        return False
+    source_digests.update(capture.get("sha256") for capture in supporting if isinstance(capture, dict))
+    if any(read.get("captureSha256") not in source_digests for read in reads):
+        return False
+    active_runs = []
+    current_run = []
+    for tick, energy, read in zip(ticks, energies, reads):
+        if read.get("activeReactorFuelItemId") == item_id:
+            current_run.append((tick, energy))
+        elif current_run:
+            active_runs.append(current_run)
+            current_run = []
+    if current_run:
+        active_runs.append(current_run)
+    valid_runs = [run for run in active_runs if len(run) >= 2]
+    if not valid_runs:
+        return False
+    observed_drawdown = max((run[i][1] - run[j][1] for run in valid_runs
+                             for i in range(len(run)) for j in range(i + 1, len(run))), default=0.0)
+    if observed_drawdown <= 0:
+        return False
+
+    latest_usage_tick = observation.get("latestUsageGameTick")
+    save = evidence.get("saveCoverage")
+    if not isinstance(save, dict):
+        return False
+    saved_tick = save.get("completedAtGameTick")
+    readback_tick = save.get("readbackGameTick")
+    positive_consumption = observation.get("positiveEnergyConsumptionJoules")
+    if (not isinstance(positive_consumption, (int, float))
+            or not math.isfinite(float(positive_consumption)) or positive_consumption <= 0
+            or not math.isclose(float(positive_consumption), observed_drawdown,
+                                rel_tol=1e-9, abs_tol=1e-6)
+            or type(latest_usage_tick) is not int or latest_usage_tick != active_runs[-1][-1][0]
+            or save.get("actionKind") != "save" or save.get("completed") is not True
+            or save.get("idempotentReplay") is not False
+            or save.get("sameOwnedSessionVerified") is not True
+            or any(key in save for key in action_only_fields if key != "actionKind")
+            or type(saved_tick) is not int or saved_tick < ticks[-1]
+            or type(readback_tick) is not int or readback_tick < saved_tick
+            or save.get("readbackLastOwnedSaveGameTick") != saved_tick
+            or save.get("readbackOwnedSaveState") != "saved"
+            or save.get("readbackWriteHealth") != "healthy"
+            or not isinstance(save.get("captureSha256"), str)
+            or SHA256_PATTERN.fullmatch(save["captureSha256"]) is None
+            or save.get("captureSha256") not in source_digests
+            or observation.get("normalSaveCompletedAtGameTick") != saved_tick
+            or observation.get("normalSaveHealthyReadbackGameTick") != readback_tick):
+        return False
+    return True
+
+
 def verify_item_use_observations(root):
     """Check linked, saved item-use evidence without reading protected RPC captures."""
     root = Path(root)
@@ -288,6 +380,16 @@ def verify_item_use_observations(root):
             if not isinstance(classification, str):
                 raise ValueError("item_use_classification_missing")
             if re.search(rf"(?<![A-Za-z0-9_])item_{item_id}_use_proven(?![A-Za-z0-9_])", classification) is None:
+                continue
+
+            if evidence.get("evidenceType") == "native_passive_observation":
+                row = ledger[item_id]
+                if (row[2] != "纳入" or row[3].startswith(PENDING_ITEM_USE_PREFIXES)
+                        or path.name not in links_by_item[item_id]):
+                    raise ValueError("item_use_evidence_not_linked_to_accepted_row")
+                if not _native_passive_observation_valid(evidence, observation, item_id):
+                    raise ValueError("native_passive_observation_invalid")
+                proven_item_ids.add(item_id)
                 continue
 
             row = ledger[item_id]
