@@ -151,27 +151,48 @@ class TechnologyObservationTests(unittest.TestCase):
 
     def test_latest_cut_is_saved_and_native_progress_is_exact(self):
         latest = json.loads((ROOT / LATEST_OBSERVATION).read_text(encoding="utf-8"))
-        self.assertEqual(149067839, latest["capturedAtGameTick"])
+        self.assertEqual(149554519, latest["capturedAtGameTick"])
         self.assertEqual("960c69fb3795722a74a426a354d5d28165db78a4", latest["sourceSha"])
         self.assertEqual("0.10.35.29659", latest["nativeVersion"])
-        self.assertIn("149072985", latest["scope"])
+        self.assertIn("149559830", latest["scope"])
         report = verify(ROOT)
-        self.assertEqual(139, report["nativeLevelProgress"]["finiteAndOneShotInScopeCompleted"])
+        self.assertEqual(141, report["nativeLevelProgress"]["finiteAndOneShotInScopeCompleted"])
         self.assertEqual(0, report["nativeLevelProgress"]["repeatStatesInScopeWithOneLevelCompleted"])
         by_id = {row["techId"]: row for row in latest["technologies"]}
-        self.assertTrue(by_id[4103]["unlocked"])
-        self.assertEqual(149067549, by_id[4103]["unlockTick"])
-        self.assertTrue(by_id[3203]["isQueued"])
-        self.assertEqual(528, by_id[3203]["hashUploaded"])
-        self.assertEqual(180000, by_id[3203]["hashRequired"])
+        self.assertTrue(by_id[3203]["unlocked"])
+        self.assertEqual(149190667, by_id[3203]["unlockTick"])
+        self.assertTrue(by_id[3304]["unlocked"])
+        self.assertEqual(149550665, by_id[3304]["unlockTick"])
+        self.assertTrue(by_id[1305]["isQueued"])
+        self.assertEqual(4127, by_id[1305]["hashUploaded"])
+        self.assertEqual(360000, by_id[1305]["hashRequired"])
 
-    def test_preceding_138_cut_is_jointly_saved_not_independently_claimed(self):
+    def test_140_cut_has_its_own_saved_boundary_and_exact_queue_progress(self):
+        cut = json.loads((ROOT / "technology-native-observation-2026-12-26-149213936.json").read_text(encoding="utf-8"))
+        self.assertEqual(149213936, cut["capturedAtGameTick"])
+        self.assertEqual(315, cut["completeNativeTechnologyCount"])
+        self.assertEqual("960c69fb3795722a74a426a354d5d28165db78a4", cut["sourceSha"])
+        self.assertIn("149344442", cut["scope"])
+        by_id = {row["techId"]: row for row in cut["technologies"]}
+        self.assertTrue(by_id[3203]["unlocked"])
+        self.assertEqual(149190667, by_id[3203]["unlockTick"])
+        self.assertTrue(by_id[3304]["isQueued"])
+        self.assertEqual(19852, by_id[3304]["hashUploaded"])
+        self.assertEqual(174, by_id[1305]["hashUploaded"])
+        first = json.loads((ROOT / "technology-native-observation-2026-12-01.json").read_text(encoding="utf-8"))["technologies"]
+        excluded = [tech_id for tech_id, row in catalog_rows(ROOT / "technology-ledger.md").items()
+                    if row[5].startswith("排除")]
+        progress = summarize_level_progress(first, cut["technologies"], excluded)
+        self.assertEqual(140, progress["finiteAndOneShotInScopeCompleted"])
+        self.assertEqual(0, progress["repeatStatesInScopeWithOneLevelCompleted"])
+
+    def test_historical_138_cut_and_139_save_remain_preserved(self):
         preceding = json.loads((ROOT / "technology-native-observation-2026-12-26-148995622.json").read_text(encoding="utf-8"))
-        latest = json.loads((ROOT / LATEST_OBSERVATION).read_text(encoding="utf-8"))
+        saved = json.loads((ROOT / "technology-native-observation-2026-12-26-149067839.json").read_text(encoding="utf-8"))
         self.assertEqual(148995622, preceding["capturedAtGameTick"])
         self.assertEqual(315, preceding["completeNativeTechnologyCount"])
         self.assertIn("149072985", preceding["scope"])
-        self.assertIn("149072985", latest["scope"])
+        self.assertIn("149072985", saved["scope"])
         by_id = {row["techId"]: row for row in preceding["technologies"]}
         self.assertTrue(by_id[3902]["unlocked"])
         self.assertEqual(148990832, by_id[3902]["unlockTick"])

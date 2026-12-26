@@ -1,7 +1,7 @@
 # 0.7 科技与升级台账 / Technology and upgrade ledger
 
-表中“当前原生状态”来自同一成熟档、源码 **960c69fb** 的完整 **315** 项读取。最新保存前切面 tick **149067839** 为范围内有限／一次性 **139/221**、无限首级 **0/7**；科技 **4103** 于 **149067549** 解锁，科技 **3203** 在队列中（**528/180000** hash，未完成）。正常 Save 于 **149072985** 成功；健康同会话读回 tick **149072995** 确认 `lastOwnedSaveGameTick=149072985`，同时覆盖此切面及前一切面 **148995622**。前一切面为 **138/221**，科技 **3902** 于 **148990832** 解锁，科技 **4103** 进度 **120160/300000** hash；它没有单独保存边界。Native **0.10.35.29659** 仍仅为隔离试跑观察，不代表一般兼容支持。既有 **108/138** 物品用途台账保持不变。最新切面见 [139/221](technology-native-observation-2026-12-26-149067839.json)，共同保存覆盖的前一切面见 [138/221](technology-native-observation-2026-12-26-148995622.json)，此前保存切面见 [137/221](technology-native-observation-2026-12-26-148833522.json)。
-The current Native-state column comes from a complete **315**-entry read of the same mature world on source **960c69fb**. The latest pre-save cut at tick **149067839** is **139/221** in-scope finite or one-shot technologies and **0/7** repeatable first levels. Technology **4103** unlocked at **149067549**. Technology **3203** was queued at **528/180000** hashes and is not complete. Normal Save succeeded at **149072985**; healthy same-session readback at tick **149072995** confirmed `lastOwnedSaveGameTick=149072985`, covering this cut and the preceding cut at **148995622**. That intermediate cut was **138/221**, with technology **3902** unlocking at **148990832** and technology **4103** at **120160/300000** hashes; it has no separate saved boundary. Native **0.10.35.29659** remains limited to the observed isolated trial and is not a general compatibility claim. The existing **108/138** item-use tally is unchanged. See [139/221](technology-native-observation-2026-12-26-149067839.json), the jointly covered preceding [138/221](technology-native-observation-2026-12-26-148995622.json), and the earlier saved [137/221](technology-native-observation-2026-12-26-148833522.json).
+表中“当前原生状态”来自同一成熟档、源码 **960c69fb** 的完整 **315** 项读取。tick **149213936** 为 **140/221**、无限首级 **0/7**，科技 **3203** 于 **149190667** 解锁，科技 **3304** 为 **19852/300000** hash，科技 **1305** 为 **174/360000** hash；正常 Save 于 **149344442** 成功；健康同会话读回 tick **149344456** 确认 `lastOwnedSaveGameTick=149344442`，覆盖该切面。后续 tick **149554519** 为 **141/221**、无限首级 **0/7**；科技 **3304** 于 **149550665** 解锁，科技 **1305** 为 **4127/360000** hash。正常 Save 于 **149559830** 成功；健康同会话读回 tick **149559839** 确认 `lastOwnedSaveGameTick=149559830`，覆盖此最新切面。Native **0.10.35.29659** 仍仅为隔离试跑观察，不代表一般兼容支持。既有 **108/138** 物品用途台账保持不变。最新保存切面见 [141/221](technology-native-observation-2026-12-26-149554519.json)，前一保存切面见 [140/221](technology-native-observation-2026-12-26-149213936.json)，再前一切面见 [139/221](technology-native-observation-2026-12-26-149067839.json)。
+The current Native-state column comes from a complete **315**-entry read of the same mature world on source **960c69fb**. The cut at tick **149213936** was **140/221** in-scope finite or one-shot technologies and **0/7** repeatable first levels. Technology **3203** unlocked at **149190667**; technology **3304** was at **19852/300000** hashes and technology **1305** at **174/360000**. Normal Save succeeded at **149344442** with healthy readback, covering that cut. The later cut at tick **149554519** is **141/221** and **0/7**; technology **3304** unlocked at **149550665**, and technology **1305** was at **4127/360000** hashes. Normal Save succeeded at **149559830**; healthy same-session readback at tick **149559839** confirmed `lastOwnedSaveGameTick=149559830`, covering this latest cut. Native **0.10.35.29659** remains limited to the observed isolated trial and is not a general compatibility claim. The existing **108/138** item-use tally is unchanged. See the latest saved [141/221 cut](technology-native-observation-2026-12-26-149554519.json), the preceding saved [140/221 cut](technology-native-observation-2026-12-26-149213936.json), and the prior [139/221 cut](technology-native-observation-2026-12-26-149067839.json).
 
 冷启动后的 Native 全原型与存档状态读取：产品 `3a6e0b93809f7cbfbcf2403c7e2b4aadc2205075`，tick **137090004**，[原型覆盖与回执哈希](catalog-coverage-2026-12-01.json)；本列为当时原始解锁、等级和 hash 数值，最终范围、有限满级和无限档完成仍待逐项核实。 [逐 ID 原生要求、前置、配方与等级快照](technology-native-observation-2026-12-01.json)保留同一读取的脱敏字段；它不是最终完成证明。
 历史科技状态读取：DSP `0.10.35.29151`，产品 `cacf19a0f7345226be35bc90abfcb37e8cbfd6d5`，tick **135184707**，共 **315** 个状态 ID；受保护原始回执 SHA-256 `60f7d9c5ac9f92f8d9a50a39d1068b6b01f5791a1ac5e455ced50040199a3ea5`。
@@ -50,7 +50,7 @@ The current Native-state column comes from a complete **315**-entry read of the 
 | 1302 | 处理器 | 是 | 0 / 0 | 是；0 / 0；144000 / 144000 hash | 待核实 |
 | 1303 | 量子芯片 | 是 | 0 / 0 | 是；0 / 0；288000 / 288000 hash | 待核实 |
 | 1304 | 光子聚束采矿 | 否 | 0 / 0 | 否；0 / 0；0 / 360000 hash | 待核实 |
-| 1305 | 亚微观量子纠缠 | 否 | 0 / 0 | 否；0 / 0；174 / 360000 hash | 纳入待验：原生四种普通矩阵科研并解锁量子化工厂配方 124；最终等级和同档证据待核。[原生需求证据](scope-native-evidence-2026-12-01.json)。 |
+| 1305 | 亚微观量子纠缠 | 否 | 0 / 0 | 否；0 / 0；4127 / 360000 hash | 纳入待验：原生四种普通矩阵科研并解锁量子化工厂配方 124；最终等级和同档证据待核。[原生需求证据](scope-native-evidence-2026-12-01.json)。 |
 | 1311 | 半导体材料 | 是 | 0 / 0 | 是；0 / 0；18000 / 18000 hash | 待核实 |
 | 1312 | 信息矩阵 | 是 | 0 / 0 | 是；0 / 0；288000 / 288000 hash | 待核实 |
 | 1401 | 自动化冶金 | 是 | 0 / 0 | 是；0 / 0；1800 / 1800 hash | 待核实 |
@@ -195,7 +195,7 @@ The current Native-state column comes from a complete **315**-entry read of the 
 | 3106 | 太阳帆寿命 | 否 | 6 / 6 | 否；6 / 6；0 / 1200000 hash | 待核实 |
 | 3201 | 射线传输效率 | 否 | 1 / 1 | 是；1 / 1；54000 / 54000 hash | 待核实 |
 | 3202 | 射线传输效率 | 否 | 2 / 2 | 是；2 / 2；144000 / 144000 hash | 待核实 |
-| 3203 | 射线传输效率 | 否 | 3 / 3 | 否；3 / 3；528 / 180000 hash | 待核实 |
+| 3203 | 射线传输效率 | 否 | 3 / 3 | 是；3 / 3；180000 / 180000 hash | 待核实 |
 | 3204 | 射线传输效率 | 否 | 4 / 4 | 否；4 / 4；0 / 360000 hash | 待核实 |
 | 3205 | 射线传输效率 | 否 | 5 / 5 | 否；5 / 5；0 / 420000 hash | 待核实 |
 | 3206 | 射线传输效率 | 否 | 6 / 6 | 否；6 / 6；0 / 480000 hash | 待核实 |
@@ -204,7 +204,7 @@ The current Native-state column comes from a complete **315**-entry read of the 
 | 3301 | 分拣器货物叠加 | 否 | 1 / 1 | 是；1 / 1；36000 / 36000 hash | 待核实 |
 | 3302 | 分拣器货物叠加 | 否 | 2 / 2 | 是；2 / 2；108000 / 108000 hash | 待核实 |
 | 3303 | 分拣器货物叠加 | 否 | 3 / 3 | 是；3 / 3；144000 / 144000 hash | 待核实 |
-| 3304 | 分拣器货物叠加 | 否 | 4 / 4 | 否；4 / 4；174 / 300000 hash | 待核实 |
+| 3304 | 分拣器货物叠加 | 否 | 4 / 4 | 是；4 / 4；300000 / 300000 hash | 待核实 |
 | 3305 | 分拣器货物叠加 | 否 | 5 / 5 | 否；5 / 5；0 / 900000 hash | 待核实 |
 | 3306 | 分拣器货物集装 | 否 | 1 / 1 | 否；1 / 1；0 / 1080000 hash | 待核实 |
 | 3311 | 集装分拣器改良 | 否 | 1 / 1 | 是；1 / 1；60000 / 60000 hash | 待核实 |
