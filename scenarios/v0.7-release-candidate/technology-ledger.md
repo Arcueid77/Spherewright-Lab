@@ -1,7 +1,12 @@
 # 0.7 科技与升级台账 / Technology and upgrade ledger
 
-表中“当前原生状态”来自同一成熟档、同一指定源码的完整 315 项读取。较早 960c69fb 的 140/221 与 141/221 保存切面继续保留。7e6b399f 的完整切面依次包括 tick 150099770 的 142/221、150221506 与 150243350 的 143/221、以及 150424089 的 144/221。较早独立读取 tick 150614858 已为 145/221；最新保存覆盖切面为 tick 150647778，范围内有限／一次性 145/221、无限首级 0/7。科技 2704 于 150614690 解锁并完成 192000/192000 hash；队列科技 6003 为 11290/216000、1505 为 114288/360000、3313 为 216/120000 hash。普通 Save 于 150647791 成功，健康同世界读回 tick 150647803 确认覆盖该切面。物品用途台账为 110/138。Native 0.10.35.29659 仅代表这些指定源码与存档来源的隔离观察，不代表一般兼容支持。最新完整观察见 [7e6b399f 145/221](technology-native-observation-2026-12-26-150647778.json)；此前完整切面仍见 [144/221](technology-native-observation-2026-12-26-150424089.json)、[143/221](technology-native-observation-2026-12-26-150243350.json)、[143/221](technology-native-observation-2026-12-26-150221506.json)、[142/221](technology-native-observation-2026-12-26-150099770.json)、[142/221](technology-native-observation-2026-12-26-149917407.json)、[141/221](technology-native-observation-2026-12-26-149554519.json) 与 [140/221](technology-native-observation-2026-12-26-149213936.json)。
-The current Native-state column uses complete 315-entry reads from the same mature world and specified source. Earlier 960c69fb saved cuts at 140/221 and 141/221 remain preserved. Complete 7e6b399f cuts include 142/221 at tick 150099770, 143/221 at 150221506 and 150243350, and 144/221 at 150424089. An earlier independent read at tick 150614858 also showed 145/221; the latest save-covered cut is tick 150647778, with 145/221 in-scope finite or one-shot technologies and 0/7 repeatable first levels. Technology 2704 unlocked at 150614690 and completed 192000/192000 hashes; queued technology 6003 had 11290/216000, 1505 had 114288/360000, and 3313 had 216/120000 hashes. Normal Save succeeded at 150647791, and healthy same-world readback at tick 150647803 confirmed coverage. Item-use evidence is 110/138. Native 0.10.35.29659 is evidenced only for these exact isolated source and save-lineage observations, not as general compatibility support. See the latest full [7e6b399f 145/221 observation](technology-native-observation-2026-12-26-150647778.json); earlier full cuts remain at [144/221](technology-native-observation-2026-12-26-150424089.json), [143/221](technology-native-observation-2026-12-26-150243350.json), [143/221](technology-native-observation-2026-12-26-150221506.json), [142/221](technology-native-observation-2026-12-26-150099770.json), [142/221](technology-native-observation-2026-12-26-149917407.json), [141/221](technology-native-observation-2026-12-26-149554519.json), and [140/221](technology-native-observation-2026-12-26-149213936.json).
+当前状态列使用同一成熟档、同一指定源码的完整 **315** 项原生读取。保存覆盖的 #146 切面在 **151058461**，运行源码为 **7e6b399f**，范围内有限／一次性 **146/221**、无限首级 **0/7**。科技 **6003** 于 **150774116** 解锁并完成 **216000/216000**；科技 **2503** 为 **205582/216000**，队列科技 **3313** 为 **5437/120000**。普通 Save 于 **151058474** 成功，健康同世界读回 **151058486** 确认覆盖。
+a031 安装后的 #147 完整切面在 **151081152**，范围内有限／一次性 **147/221**、无限首级 **0/7**。科技 **2503** 于 **151072514** 解锁并完成 **216000/216000**；队列科技 **3313** 为 **9772/120000**。普通 Save 于 **151081165** 成功，健康同世界读回 **151081177** 确认覆盖。物品用途台账为 **110/138**。Native **0.10.35.29659** 仅代表这些指定源码和保存链路的隔离观察，不代表一般兼容支持。
+Current-state cells use complete **315**-entry Native reads from the same mature world and specified source. The save-covered #146 cut at **151058461** ran source **7e6b399f** and showed **146/221** in-scope finite or one-shot technologies and **0/7** repeatable first levels. Technology **6003** unlocked at **150774116** and completed **216000/216000** hashes; technology **2503** had **205582/216000**, and queued technology **3313** had **5437/120000**. Normal Save succeeded at **151058474**; healthy same-world readback at **151058486** confirmed coverage.
+The complete #147 cut after the a031 installation was captured at **151081152**, showing **147/221** and **0/7**. Technology **2503** unlocked at **151072514** and completed **216000/216000** hashes; queued technology **3313** had **9772/120000**. Normal Save succeeded at **151081165**; healthy same-world readback at **151081177** confirmed coverage. Item-use evidence remains **110/138**. Native **0.10.35.29659** is evidenced only for these specified source and save-lineage observations, not as general compatibility support.
+详见 [#147 a031 保存切面](technology-native-observation-2026-12-26-151081152.json) 与 [#146 7e6b 保存切面](technology-native-observation-2026-12-26-151058461.json)。较早完整切面仍见 [145/221](technology-native-observation-2026-12-26-150647778.json)、[144/221](technology-native-observation-2026-12-26-150424089.json)、[143/221](technology-native-observation-2026-12-26-150243350.json)、[143/221](technology-native-observation-2026-12-26-150221506.json)、[142/221](technology-native-observation-2026-12-26-150099770.json)、[142/221](technology-native-observation-2026-12-26-149917407.json)、[141/221](technology-native-observation-2026-12-26-149554519.json) 与 [140/221](technology-native-observation-2026-12-26-149213936.json)。
+See the [#147 a031 save-covered cut](technology-native-observation-2026-12-26-151081152.json) and the [#146 7e6b save-covered cut](technology-native-observation-2026-12-26-151058461.json). Earlier complete cuts remain at [145/221](technology-native-observation-2026-12-26-150647778.json), [144/221](technology-native-observation-2026-12-26-150424089.json), [143/221](technology-native-observation-2026-12-26-150243350.json), [143/221](technology-native-observation-2026-12-26-150221506.json), [142/221](technology-native-observation-2026-12-26-150099770.json), [142/221](technology-native-observation-2026-12-26-149917407.json), [141/221](technology-native-observation-2026-12-26-149554519.json), and [140/221](technology-native-observation-2026-12-26-149213936.json).
+
 
 冷启动后的 Native 全原型与存档状态读取：产品 `3a6e0b93809f7cbfbcf2403c7e2b4aadc2205075`，tick **137090004**，[原型覆盖与回执哈希](catalog-coverage-2026-12-01.json)；本列为当时原始解锁、等级和 hash 数值，最终范围、有限满级和无限档完成仍待逐项核实。 [逐 ID 原生要求、前置、配方与等级快照](technology-native-observation-2026-12-01.json)保留同一读取的脱敏字段；它不是最终完成证明。
 历史科技状态读取：DSP `0.10.35.29151`，产品 `cacf19a0f7345226be35bc90abfcb37e8cbfd6d5`，tick **135184707**，共 **315** 个状态 ID；受保护原始回执 SHA-256 `60f7d9c5ac9f92f8d9a50a39d1068b6b01f5791a1ac5e455ced50040199a3ea5`。
@@ -67,7 +72,7 @@ The current Native-state column uses complete 315-entry reads from the same matu
 | 1502 | 光子变频 | 是 | 0 / 0 | 是；0 / 0；36000 / 36000 hash | 待核实 |
 | 1503 | 太阳帆轨道系统 | 是 | 0 / 0 | 是；0 / 0；54000 / 54000 hash | 待核实 |
 | 1504 | 射线接收站 | 是 | 0 / 0 | 是；0 / 0；108000 / 108000 hash | 待核实 |
-| 1505 | 行星电离层利用 | 否 | 0 / 0 | 否；0 / 0；114288 / 360000 hash | 纳入，正常取得的引力矩阵已实际用于科研。 [接续实机记录](recovery-2026-12-01.md) |
+| 1505 | 行星电离层利用 | 否 | 0 / 0 | 否；0 / 0；114400 / 360000 hash | 纳入，正常取得的引力矩阵已实际用于科研。 [接续实机记录](recovery-2026-12-01.md) |
 | 1506 | 狄拉克逆变机制 | 否 | 0 / 0 | 否；0 / 0；0 / 540000 hash | 待核实 |
 | 1507 | 宇宙矩阵 | 否 | 0 / 0 | 否；0 / 0；0 / 720000 hash | 待核实 |
 | 1508 | 任务完成 ! | 否 | 0 / 0 | 否；0 / 0；0 / 3600000 hash | 待核实 |
@@ -77,7 +82,7 @@ The current Native-state column uses complete 315-entry reads from the same matu
 | 1513 | 地热开采 | 否 | 0 / 0 | 是；0 / 0；144000 / 144000 hash | 待核实 |
 | 1521 | 高强度轻质结构 | 是 | 0 / 0 | 是；0 / 0；360000 / 360000 hash | 待核实 |
 | 1522 | 垂直发射井 | 是 | 0 / 0 | 是；0 / 0；576000 / 576000 hash | 待核实 |
-| 1523 | 戴森球应力系统 | 否 | 2 / 6 | 否；2 / 6；4872 / 540000 hash | 纳入，原生等级 2/6，继续达到整球极区所需纬度。 [当前原生状态](technology-native-observation-2026-12-03.json) |
+| 1523 | 戴森球应力系统 | 否 | 2 / 6 | 否；2 / 6；5040 / 540000 hash | 纳入，原生等级 2/6，继续达到整球极区所需纬度。 [当前原生状态](technology-native-observation-2026-12-03.json) |
 | 1601 | 基础物流系统 | 是 | 0 / 0 | 是；0 / 0；1800 / 1800 hash | 待核实 |
 | 1602 | 改良物流系统 | 是 | 0 / 0 | 是；0 / 0；18000 / 18000 hash | 待核实 |
 | 1603 | 高效物流系统 | 是 | 0 / 0 | 是；0 / 0；72000 / 72000 hash | 待核实 |
@@ -152,7 +157,7 @@ The current Native-state column uses complete 315-entry reads from the same matu
 | 2407 | 通讯控制 | 否 | 7 / 88 | 否；7 / 88；0 / 1800000 hash | 待核实 |
 | 2501 | 能量回路 | 否 | 1 / 1 | 是；1 / 1；7200 / 7200 hash | 同档正常实耗木材、煤、石墨各 60，实际完成并自动恢复原科研。[完整科研证据](recovery-2026-12-01.md) |
 | 2502 | 能量回路 | 否 | 2 / 2 | 是；2 / 2；72000 / 72000 hash | 待核实 |
-| 2503 | 能量回路 | 否 | 3 / 3 | 否；3 / 3；0 / 216000 hash | 待核实 |
+| 2503 | 能量回路 | 否 | 3 / 3 | 是；3 / 3；216000 / 216000 hash | 待核实 |
 | 2504 | 能量回路 | 否 | 4 / 4 | 否；4 / 4；0 / 600000 hash | 待核实 |
 | 2505 | 能量回路 | 否 | 5 / 5 | 否；5 / 5；0 / 2700000 hash | 待核实 |
 | 2506 | 能量回路 | 否 | 6 / 10000 | 否；6 / 10000；0 / 3600000 hash | 待核实 |
@@ -209,7 +214,7 @@ The current Native-state column uses complete 315-entry reads from the same matu
 | 3306 | 分拣器货物集装 | 否 | 1 / 1 | 否；1 / 1；0 / 1080000 hash | 待核实 |
 | 3311 | 集装分拣器改良 | 否 | 1 / 1 | 是；1 / 1；60000 / 60000 hash | 待核实 |
 | 3312 | 集装分拣器改良 | 否 | 2 / 2 | 是；2 / 2；96000 / 96000 hash | 待核实 |
-| 3313 | 集装分拣器改良 | 否 | 3 / 3 | 否；3 / 3；216 / 120000 hash | 待核实 |
+| 3313 | 集装分拣器改良 | 否 | 3 / 3 | 否；3 / 3；9772 / 120000 hash | 待核实 |
 | 3314 | 集装分拣器改良 | 否 | 4 / 4 | 否；4 / 4；0 / 288000 hash | 待核实 |
 | 3315 | 集装分拣器改良 | 否 | 5 / 5 | 否；5 / 5；0 / 360000 hash | 待核实 |
 | 3316 | 集装分拣器改良 | 否 | 6 / 6 | 否；6 / 6；0 / 1200000 hash | 待核实 |
@@ -318,7 +323,7 @@ The current Native-state column uses complete 315-entry reads from the same matu
 | 5907 | 太空编队扩容 | 否 | 7 / 7 | 否；7 / 7；0 / 2160000 hash | 排除，只扩容太空战斗编队。 [原生范围依据](scope-native-evidence-2026-12-01.json) |
 | 6001 | 结构强化 | 否 | 1 / 1 | 是；1 / 1；72000 / 72000 hash | 待核实 |
 | 6002 | 结构强化 | 否 | 2 / 2 | 是；2 / 2；144000 / 144000 hash | 待核实 |
-| 6003 | 结构强化 | 否 | 3 / 3 | 否；3 / 3；11290 / 216000 hash | 待核实 |
+| 6003 | 结构强化 | 否 | 3 / 3 | 是；3 / 3；216000 / 216000 hash | 待核实 |
 | 6004 | 结构强化 | 否 | 4 / 4 | 否；4 / 4；0 / 360000 hash | 待核实 |
 | 6005 | 结构强化 | 否 | 5 / 5 | 否；5 / 5；0 / 900000 hash | 待核实 |
 | 6006 | 结构强化 | 否 | 6 / 10000 | 否；6 / 10000；0 / 1800000 hash | 待核实 |

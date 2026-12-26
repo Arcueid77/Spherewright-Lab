@@ -74,6 +74,8 @@ class TechnologyObservationTests(unittest.TestCase):
             "0.10.35.29151", "0.10.35.29659", "960c69fb3795722a74a426a354d5d28165db78a4"))
         self.assertTrue(is_supported_trial_version_pair(
             "0.10.35.29151", "0.10.35.29659", "7e6b399f57b04d86df4bbfcc373917b1fea08886"))
+        self.assertTrue(is_supported_trial_version_pair(
+            "0.10.35.29151", "0.10.35.29659", "a03179584de47fae92b5a75e04bc20bf60319485"))
         self.assertFalse(is_supported_trial_version_pair(
             "0.10.35.29151", "0.10.35.29659", "41f5cfc0904f7af3dca85069299e3dd7ddd3663c"))
         self.assertFalse(is_supported_trial_version_pair(
@@ -181,9 +183,32 @@ class TechnologyObservationTests(unittest.TestCase):
         self.assertEqual(LATEST_OBSERVATION, latest_observation_name(ROOT))
         self.assertIn((highest_tick, LATEST_OBSERVATION), candidates)
 
+    def test_a031_146_and_147_cuts_keep_distinct_sources_and_save_boundaries(self):
+        preceding = json.loads((ROOT / "technology-native-observation-2026-12-26-151058461.json").read_text(encoding="utf-8"))
+        current = json.loads((ROOT / "technology-native-observation-2026-12-26-151081152.json").read_text(encoding="utf-8"))
+        self.assertEqual("7e6b399f57b04d86df4bbfcc373917b1fea08886", preceding["sourceSha"])
+        self.assertEqual("a03179584de47fae92b5a75e04bc20bf60319485", current["sourceSha"])
+        self.assertEqual(151058461, preceding["capturedAtGameTick"])
+        self.assertEqual(151081152, current["capturedAtGameTick"])
+        for cut, saved, readback in ((preceding, 151058474, 151058486), (current, 151081165, 151081177)):
+            self.assertEqual(315, cut["completeNativeTechnologyCount"])
+            self.assertEqual(315, len(cut["technologies"]))
+            coverage = cut["normalSaveCoverage"]
+            self.assertEqual("verified", coverage["status"])
+            self.assertEqual(saved, coverage["coveredByNormalSaveThroughGameTick"])
+            self.assertEqual(readback, coverage["healthySameWorldReadbackGameTick"])
+            self.assertEqual(cut["originalCaptureSha256"], coverage["normalSaveTerminalCaptureSha256"])
+        before = {row["techId"]: row for row in preceding["technologies"]}
+        after = {row["techId"]: row for row in current["technologies"]}
+        self.assertEqual(216000, before[6003]["hashUploaded"])
+        self.assertEqual(205582, before[2503]["hashUploaded"])
+        self.assertTrue(after[2503]["unlocked"])
+        self.assertEqual(151072514, after[2503]["unlockTick"])
+        self.assertEqual(9772, after[3313]["hashUploaded"])
+
     def test_latest_cut_is_complete_and_normal_save_coverage_is_explicit(self):
         latest = json.loads((ROOT / LATEST_OBSERVATION).read_text(encoding="utf-8"))
-        self.assertEqual("7e6b399f57b04d86df4bbfcc373917b1fea08886", latest["sourceSha"])
+        self.assertEqual("a03179584de47fae92b5a75e04bc20bf60319485", latest["sourceSha"])
         self.assertEqual("0.10.35.29659", latest["nativeVersion"])
         self.assertEqual(315, latest["completeNativeTechnologyCount"])
         self.assertEqual(315, len(latest["technologies"]))
