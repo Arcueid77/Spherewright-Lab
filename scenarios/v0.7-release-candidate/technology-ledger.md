@@ -1,7 +1,10 @@
 # 0.7 科技与升级台账 / Technology and upgrade ledger
 
-10e688f1 后续完整 #153 切面于 **153063026** 为 **153/221**、**0/7**；分拣器货物叠加科技 **3305** 于 **153060864** 解锁并完成 **900000/900000**。队列为 **1417、1505、1523**，其中 **1417** 为 **2695/360000**。普通 Save 于 **153063045** 成功，健康同世界读回 **153063061** 确认覆盖；随后 **153063064** 的完整进度读取仍确认 **3305** 全满。该观察包含完整 **315** 项。科技解锁不等同于物品用途证明，物品用途仍为 **111/138**，**27** 项待证。详见 [#153 10e688f1 保存覆盖切面](technology-native-observation-2026-12-27-153063026.json)。
-The subsequent complete 10e688f1 #153 cut at **153063026** showed **153/221** and **0/7**. Sorter cargo stacking technology **3305** unlocked at **153060864** and was complete at **900000/900000**. The queue was **1417, 1505, 1523**, with **1417** at **2695/360000**. Normal Save succeeded at **153063045**, and healthy same-world readback at **153063061** confirmed coverage; a subsequent complete progression read at **153063064** still showed **3305** complete. This observation contains all **315** Native technology entries. Technology unlock does not establish item use; item-use evidence remains **111/138**, with **27** items pending. See the [#153 10e688f1 save-covered cut](technology-native-observation-2026-12-27-153063026.json).
+10e688f1 后续完整 #154 切面于 **153800937** 为 **154/221**、**0/7**；科技 **3315** 于 **153794401** 解锁并完成 **360000/360000**。队列为 **1417、1505、1523**，其中队首 **1417** 为 **325615/360000**。普通 Save 于 **153800949** 成功，健康同世界读回 **153800960** 确认覆盖；随后 **153800961** 的完整读取仍显示 **3315** 全满。该观察包含完整 **315** 项。科技解锁不等同于物品用途证明，物品用途仍为 **111/138**，**27** 项待证。详见 [#154 10e688f1 保存覆盖切面](technology-native-observation-2026-12-27-153800937.json)。
+The subsequent complete 10e688f1 #154 cut at **153800937** showed **154/221** and **0/7**. Technology **3315** unlocked at **153794401** and was complete at **360000/360000**. The queue was **1417, 1505, 1523**, with head technology **1417** at **325615/360000**. Normal Save succeeded at **153800949**, and healthy same-world readback at **153800960** confirmed coverage; a subsequent complete read at **153800961** still showed **3315** complete. This observation contains all **315** Native technology entries. Technology unlock does not establish item use; item-use evidence remains **111/138**, with **27** items pending. See the [#154 10e688f1 save-covered cut](technology-native-observation-2026-12-27-153800937.json).
+
+此前完整 #153 切面于 **153063026** 为 **153/221**、**0/7**；科技 **3305** 于 **153060864** 解锁并完成 **900000/900000**。普通 Save 于 **153063045** 成功，健康同世界读回 **153063061** 确认覆盖；随后 **153063064** 的完整读取仍显示 **3305** 全满。详见 [#153](technology-native-observation-2026-12-27-153063026.json)。
+The earlier complete #153 cut at **153063026** showed **153/221** and **0/7**. Technology **3305** unlocked at **153060864** and was complete at **900000/900000**. Normal Save succeeded at **153063045**, with healthy same-world readback at **153063061**; a subsequent complete read at **153063064** still showed **3305** complete. See [#153](technology-native-observation-2026-12-27-153063026.json).
 
 10e688f1 后续完整 #151/#152 切面：#151 于 **152133809** 仍为 **151/221**、**0/7**，科技 **3704** 已于 **152076880** 解锁并完成 **300000/300000**，队列中的 **3314** 为 **38248/288000**；普通 Save 于 **152133822** 成功，健康同世界读回 **152133833** 确认覆盖该切面。#152 于 **152543675** 为 **152/221**、**0/7**，科技 **3314** 于 **152526065** 解锁并完成 **288000/288000**；队列为 **3305、1505、1523**。普通 Save 于 **152543688** 成功，健康同世界读回 **152543699** 确认覆盖该切面。两份均为完整 **315** 项读取，保存边界分别对应各自切面。物品用途仍为 **111/138**，**27** 项待证。
 The 10e688f1 follow-up complete #151/#152 cuts: #151 at **152133809** showed **151/221** and **0/7**. Technology **3704** had unlocked at **152076880** and completed **300000/300000**; queued technology **3314** had **38248/288000**. Normal Save succeeded at **152133822**, with healthy same-world readback at **152133833** covering the cut. #152 at **152543675** showed **152/221** and **0/7**; technology **3314** unlocked at **152526065** and completed **288000/288000**. The queue was **3305, 1505, 1523**. Normal Save succeeded at **152543688**, with healthy same-world readback at **152543699** covering that cut. Both are complete **315**-entry reads with separate save boundaries. Item-use evidence remains **111/138**, with **27** items pending.
@@ -73,7 +76,7 @@ See the [#152 10e688f1 pre-Save cut](technology-native-observation-2026-12-27-15
 | 1414 | 高强度钛合金 | 是 | 0 / 0 | 是；0 / 0；144000 / 144000 hash | 待核实 |
 | 1415 | 移山填海工程 | 否 | 0 / 0 | 是；0 / 0；72000 / 72000 hash | 纳入，**139590456** 正常完成，解锁 1131 的原生配方。 [实机进度](recovery-2026-12-01.md) |
 | 1416 | 微型核聚变发电 | 是 | 0 / 0 | 是；0 / 0；180000 / 180000 hash | 待核实 |
-| 1417 | 位面冶金 | 否 | 0 / 0 | 否；0 / 0；2695 / 360000 hash | 待核实 |
+| 1417 | 位面冶金 | 否 | 0 / 0 | 否；0 / 0；325615 / 360000 hash | #154 保存前切面中队首科研进度；见 [#154](technology-native-observation-2026-12-27-153800937.json) |
 | 1501 | 太阳能收集 | 是 | 0 / 0 | 是；0 / 0；18000 / 18000 hash | 待核实 |
 | 1502 | 光子变频 | 是 | 0 / 0 | 是；0 / 0；36000 / 36000 hash | 待核实 |
 | 1503 | 太阳帆轨道系统 | 是 | 0 / 0 | 是；0 / 0；54000 / 54000 hash | 待核实 |
@@ -222,7 +225,7 @@ See the [#152 10e688f1 pre-Save cut](technology-native-observation-2026-12-27-15
 | 3312 | 集装分拣器改良 | 否 | 2 / 2 | 是；2 / 2；96000 / 96000 hash | 待核实 |
 | 3313 | 集装分拣器改良 | 否 | 3 / 3 | 是；3 / 3；120000 / 120000 hash | 待核实 |
 | 3314 | 集装分拣器改良 | 否 | 4 / 4 | 是；4 / 4；288000 / 288000 hash | 待核实 |
-| 3315 | 集装分拣器改良 | 否 | 5 / 5 | 否；5 / 5；0 / 360000 hash | 待核实 |
+| 3315 | 集装分拣器改良 | 否 | 5 / 5 | 是；5 / 5；360000 / 360000 hash | 同源完整 #154 切面于 153794401 解锁并满级；保存覆盖见 [#154](technology-native-observation-2026-12-27-153800937.json) |
 | 3316 | 集装分拣器改良 | 否 | 6 / 6 | 否；6 / 6；0 / 1200000 hash | 待核实 |
 | 3401 | 运输船引擎 | 是 | 1 / 1 | 是；1 / 1；36000 / 36000 hash | 待核实 |
 | 3402 | 运输船引擎 | 是 | 2 / 2 | 是；2 / 2；108000 / 108000 hash | 待核实 |
