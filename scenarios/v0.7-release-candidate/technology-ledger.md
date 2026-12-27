@@ -1,5 +1,8 @@
 # 0.7 科技与升级台账 / Technology and upgrade ledger
 
+10e688f1 后续完整 #155 切面于 **153883822** 为 **155/221**、**0/7**；位面冶金科技 **1417** 于 **153832292** 解锁并完成 **360000/360000**。队列为 **1505、1523**。普通 Save 于 **153883833** 成功，健康同世界读回 **153883844** 确认覆盖；随后 **153883845** 的完整读取仍显示 **1417** 全满。再一次普通 Save 于 **153900312** 成功，健康同世界读回 **153900323**。完整读取为 **315** 项；物品用途仍为 **111/138**，**27** 项待证。详见 [#155 10e688f1 保存覆盖切面](technology-native-observation-2026-12-27-153883822.json)。
+The subsequent complete 10e688f1 #155 cut at **153883822** showed **155/221** and **0/7**. Planetary Metallurgy technology **1417** unlocked at **153832292** and was complete at **360000/360000**. The queue was **1505, 1523**. Normal Save succeeded at **153883833**, and healthy same-world readback at **153883844** confirmed coverage; a subsequent complete read at **153883845** still showed **1417** complete. A later normal Save succeeded at **153900312**, with healthy same-world readback at **153900323**. The cut contains all **315** Native technology entries. Item-use evidence remains **111/138**, with **27** items pending. See the [#155 10e688f1 save-covered cut](technology-native-observation-2026-12-27-153883822.json).
+
 10e688f1 后续完整 #154 切面于 **153800937** 为 **154/221**、**0/7**；科技 **3315** 于 **153794401** 解锁并完成 **360000/360000**。队列为 **1417、1505、1523**，其中队首 **1417** 为 **325615/360000**。普通 Save 于 **153800949** 成功，健康同世界读回 **153800960** 确认覆盖；随后 **153800961** 的完整读取仍显示 **3315** 全满。该观察包含完整 **315** 项。科技解锁不等同于物品用途证明，物品用途仍为 **111/138**，**27** 项待证。详见 [#154 10e688f1 保存覆盖切面](technology-native-observation-2026-12-27-153800937.json)。
 The subsequent complete 10e688f1 #154 cut at **153800937** showed **154/221** and **0/7**. Technology **3315** unlocked at **153794401** and was complete at **360000/360000**. The queue was **1417, 1505, 1523**, with head technology **1417** at **325615/360000**. Normal Save succeeded at **153800949**, and healthy same-world readback at **153800960** confirmed coverage; a subsequent complete read at **153800961** still showed **3315** complete. This observation contains all **315** Native technology entries. Technology unlock does not establish item use; item-use evidence remains **111/138**, with **27** items pending. See the [#154 10e688f1 save-covered cut](technology-native-observation-2026-12-27-153800937.json).
 
@@ -76,12 +79,12 @@ See the [#152 10e688f1 pre-Save cut](technology-native-observation-2026-12-27-15
 | 1414 | 高强度钛合金 | 是 | 0 / 0 | 是；0 / 0；144000 / 144000 hash | 待核实 |
 | 1415 | 移山填海工程 | 否 | 0 / 0 | 是；0 / 0；72000 / 72000 hash | 纳入，**139590456** 正常完成，解锁 1131 的原生配方。 [实机进度](recovery-2026-12-01.md) |
 | 1416 | 微型核聚变发电 | 是 | 0 / 0 | 是；0 / 0；180000 / 180000 hash | 待核实 |
-| 1417 | 位面冶金 | 否 | 0 / 0 | 否；0 / 0；325615 / 360000 hash | #154 保存前切面中队首科研进度；见 [#154](technology-native-observation-2026-12-27-153800937.json) |
+| 1417 | 位面冶金 | 否 | 0 / 0 | 是；0 / 0；360000 / 360000 hash | 同源完整 #155 切面于 153832292 解锁；保存覆盖见 [#155](technology-native-observation-2026-12-27-153883822.json) |
 | 1501 | 太阳能收集 | 是 | 0 / 0 | 是；0 / 0；18000 / 18000 hash | 待核实 |
 | 1502 | 光子变频 | 是 | 0 / 0 | 是；0 / 0；36000 / 36000 hash | 待核实 |
 | 1503 | 太阳帆轨道系统 | 是 | 0 / 0 | 是；0 / 0；54000 / 54000 hash | 待核实 |
 | 1504 | 射线接收站 | 是 | 0 / 0 | 是；0 / 0；108000 / 108000 hash | 待核实 |
-| 1505 | 行星电离层利用 | 否 | 0 / 0 | 否；0 / 0；114913 / 360000 hash | 纳入，正常取得的引力矩阵已实际用于科研。 [接续实机记录](recovery-2026-12-01.md) |
+| 1505 | 行星电离层利用 | 否 | 0 / 0 | 否；0 / 0；135342 / 360000 hash | 纳入，正常取得的引力矩阵已实际用于科研。#155 切面保留其队列进度 [切面](technology-native-observation-2026-12-27-153883822.json) |
 | 1506 | 狄拉克逆变机制 | 否 | 0 / 0 | 否；0 / 0；0 / 540000 hash | 待核实 |
 | 1507 | 宇宙矩阵 | 否 | 0 / 0 | 否；0 / 0；0 / 720000 hash | 待核实 |
 | 1508 | 任务完成 ! | 否 | 0 / 0 | 否；0 / 0；0 / 3600000 hash | 待核实 |
