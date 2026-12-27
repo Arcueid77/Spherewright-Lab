@@ -1,5 +1,11 @@
 # Active handoff / 活动交接
 
+## 2026-12-27 10e688f1 #153 保存覆盖科技切面 / #153 save-covered technology cut
+
+- **最新已保存切面。** 同源 Native 0.10.35.29659 的完整 **315** 项切面 #153 在 **153063026** 为 **153/221**、**0/7**；分拣器货物叠加科技 **3305** 于 **153060864** 解锁并完成 **900000/900000**。队列为 **1417、1505、1523**，其中 **1417** 为 **2695/360000**。普通 Save 于 **153063045** 成功，健康同世界读回 **153063061** 确认覆盖；随后 **153063064** 的完整进度读取仍显示 **3305** 全满。物品用途仍为 **111/138**，**27** 项待证。见 [#153](../scenarios/v0.7-release-candidate/technology-native-observation-2026-12-27-153063026.json)。
+
+- **Latest saved cut.** The complete **315**-entry Native 0.10.35.29659 #153 cut at **153063026** showed **153/221** and **0/7**. Sorter cargo stacking technology **3305** unlocked at **153060864** and was complete at **900000/900000**. The queue was **1417, 1505, 1523**, with **1417** at **2695/360000**. Normal Save succeeded at **153063045**, and healthy same-world readback at **153063061** confirmed coverage; a subsequent complete progression read at **153063064** still showed **3305** complete. Item-use evidence remains **111/138**, with **27** items pending. See the [#153 cut](../scenarios/v0.7-release-candidate/technology-native-observation-2026-12-27-153063026.json).
+
 ## 2026-12-27 10e688f1 #151/#152 saved technology cuts / 10e688f1 保存覆盖的 #151/#152 科技切面
 
 - **最新已保存切面。** 同源 Native 0.10.35.29659 的完整 **315** 项切面 #151 在 **152133809** 为 **151/221**、**0/7**；科技 **3704** 已于 **152076880** 解锁并完成 **300000/300000**。普通 Save 在 **152133822** 成功，健康同世界读回在 **152133833**。随后完整切面 #152 在 **152543675** 为 **152/221**、**0/7**；科技 **3314** 于 **152526065** 解锁并完成 **288000/288000**，队列为 **3305、1505、1523**。普通 Save 于 **152543688** 成功，健康同世界读回于 **152543699**。两次 Save 分别覆盖各自切面。物品用途仍为 **111/138**，**27** 项待证。见 [#152](../scenarios/v0.7-release-candidate/technology-native-observation-2026-12-27-152543675.json) 与 [#151](../scenarios/v0.7-release-candidate/technology-native-observation-2026-12-26-152133809.json)。

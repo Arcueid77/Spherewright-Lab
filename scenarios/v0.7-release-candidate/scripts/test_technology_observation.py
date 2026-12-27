@@ -19,6 +19,37 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class TechnologyObservationTests(unittest.TestCase):
+    def test_10e_153_cut_covers_sorter_stacking_unlock(self):
+        latest = json.loads((ROOT / "technology-native-observation-2026-12-27-153063026.json").read_text(encoding="utf-8"))
+        self.assertEqual("10e688f1612abd6e914ec2ee5dc8b0973aedd5c4", latest["sourceSha"])
+        self.assertEqual("0.10.35.29659", latest["nativeVersion"])
+        self.assertEqual(153063026, latest["capturedAtGameTick"])
+        self.assertEqual(315, latest["completeNativeTechnologyCount"])
+        self.assertEqual(315, len(latest["technologies"]))
+        capture_sha = "49073B8957660E6CEB2777E0A663DAB7573B758265E9755227D8FF2278C3C5F8"
+        self.assertEqual(capture_sha, latest["originalCaptureSha256"])
+        coverage = latest["normalSaveCoverage"]
+        self.assertEqual("verified", coverage["status"])
+        self.assertEqual(153063045, coverage["coveredByNormalSaveThroughGameTick"])
+        self.assertEqual(153063061, coverage["healthySameWorldReadbackGameTick"])
+        self.assertEqual("healthy", coverage["readbackWriteHealth"])
+        self.assertEqual(capture_sha, coverage["normalSaveTerminalCaptureSha256"])
+        self.assertEqual(capture_sha, coverage["healthyReadbackCaptureSha256"])
+        by_id = {row["techId"]: row for row in latest["technologies"]}
+        self.assertTrue(by_id[3305]["unlocked"])
+        self.assertEqual(153060864, by_id[3305]["unlockTick"])
+        self.assertEqual((5, 5, 900000, 900000), tuple(by_id[3305][key] for key in
+                         ("currentLevel", "maximumLevel", "hashUploaded", "hashRequired")))
+        self.assertEqual((2695, 360000), (by_id[1417]["hashUploaded"], by_id[1417]["hashRequired"]))
+        initial = json.loads((ROOT / "technology-native-observation-2026-12-01.json").read_text(encoding="utf-8"))["technologies"]
+        excluded = [tech_id for tech_id, row in catalog_rows(ROOT / "technology-ledger.md").items()
+                    if row[5].startswith("排除")]
+        progress = summarize_level_progress(initial, latest["technologies"], excluded)
+        self.assertEqual(153, progress["finiteAndOneShotInScopeCompleted"])
+        self.assertEqual(221, progress["finiteAndOneShotInScope"])
+        self.assertEqual(0, progress["repeatStatesInScopeWithOneLevelCompleted"])
+        self.assertEqual(7, progress["repeatingInScopeStates"])
+
     def test_native_final_level_requires_completion_and_repeat_uses_the_next_level(self):
         finite = dict(techId=2407, currentLevel=88, maximumLevel=88, hashUploaded=0, hashRequired=100, unlocked=False)
         repeat = dict(techId=2106, currentLevel=6, maximumLevel=10000, hashUploaded=0, hashRequired=100, unlocked=False)
