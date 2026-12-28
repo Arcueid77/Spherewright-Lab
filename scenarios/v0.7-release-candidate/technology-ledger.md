@@ -1,5 +1,8 @@
 # 0.7 科技与升级台账 / Technology and upgrade ledger
 
+10e688f1 最新完整 #156 切面于 **154591750** 为 **156/221**、**0/7**；分拣器货物集装科技 **3306** 于 **154574813** 解锁并完成 **1080000/1080000**。队列为 **3705、1505、1523**，其中队首 **3705** 为 **18897/480000**。普通 Save 于 **154591763** 成功，健康同世界读回 **154591774** 确认覆盖。完整读取为 **315** 项；物品用途仍为 **111/138**，**27** 项待证。详见 [#156 10e688f1 保存覆盖切面](technology-native-observation-2026-12-27-154591750.json)。
+The latest complete 10e688f1 #156 cut at **154591750** showed **156/221** and **0/7**. Sorter cargo container technology **3306** unlocked at **154574813** and completed at **1080000/1080000**. The queue was **3705, 1505, 1523**, with head technology **3705** at **18897/480000**. Normal Save succeeded at **154591763**, and healthy same-world readback at **154591774** confirmed coverage. The cut contains all **315** Native technology entries. Item-use evidence remains **111/138**, with **27** items pending. See the [#156 10e688f1 save-covered cut](technology-native-observation-2026-12-27-154591750.json).
+
 10e688f1 后续完整 #155 切面于 **153883822** 为 **155/221**、**0/7**；位面冶金科技 **1417** 于 **153832292** 解锁并完成 **360000/360000**。队列为 **1505、1523**。普通 Save 于 **153883833** 成功，健康同世界读回 **153883844** 确认覆盖；随后 **153883845** 的完整读取仍显示 **1417** 全满。再一次普通 Save 于 **153900312** 成功，健康同世界读回 **153900323**。完整读取为 **315** 项；物品用途仍为 **111/138**，**27** 项待证。详见 [#155 10e688f1 保存覆盖切面](technology-native-observation-2026-12-27-153883822.json)。
 The subsequent complete 10e688f1 #155 cut at **153883822** showed **155/221** and **0/7**. Planetary Metallurgy technology **1417** unlocked at **153832292** and was complete at **360000/360000**. The queue was **1505, 1523**. Normal Save succeeded at **153883833**, and healthy same-world readback at **153883844** confirmed coverage; a subsequent complete read at **153883845** still showed **1417** complete. A later normal Save succeeded at **153900312**, with healthy same-world readback at **153900323**. The cut contains all **315** Native technology entries. Item-use evidence remains **111/138**, with **27** items pending. See the [#155 10e688f1 save-covered cut](technology-native-observation-2026-12-27-153883822.json).
 
@@ -84,7 +87,7 @@ See the [#152 10e688f1 pre-Save cut](technology-native-observation-2026-12-27-15
 | 1502 | 光子变频 | 是 | 0 / 0 | 是；0 / 0；36000 / 36000 hash | 待核实 |
 | 1503 | 太阳帆轨道系统 | 是 | 0 / 0 | 是；0 / 0；54000 / 54000 hash | 待核实 |
 | 1504 | 射线接收站 | 是 | 0 / 0 | 是；0 / 0；108000 / 108000 hash | 待核实 |
-| 1505 | 行星电离层利用 | 否 | 0 / 0 | 否；0 / 0；135342 / 360000 hash | 纳入，正常取得的引力矩阵已实际用于科研。#155 切面保留其队列进度 [切面](technology-native-observation-2026-12-27-153883822.json) |
+| 1505 | 行星电离层利用 | 否 | 0 / 0 | 否；0 / 0；137142 / 360000 hash | 纳入，正常取得的引力矩阵已实际用于科研。#156 切面保留其队列进度 [切面](technology-native-observation-2026-12-27-154591750.json) |
 | 1506 | 狄拉克逆变机制 | 否 | 0 / 0 | 否；0 / 0；0 / 540000 hash | 待核实 |
 | 1507 | 宇宙矩阵 | 否 | 0 / 0 | 否；0 / 0；0 / 720000 hash | 待核实 |
 | 1508 | 任务完成 ! | 否 | 0 / 0 | 否；0 / 0；0 / 3600000 hash | 待核实 |
@@ -223,7 +226,7 @@ See the [#152 10e688f1 pre-Save cut](technology-native-observation-2026-12-27-15
 | 3303 | 分拣器货物叠加 | 否 | 3 / 3 | 是；3 / 3；144000 / 144000 hash | 待核实 |
 | 3304 | 分拣器货物叠加 | 否 | 4 / 4 | 是；4 / 4；300000 / 300000 hash | 待核实 |
 | 3305 | 分拣器货物叠加 | 否 | 5 / 5 | 是；5 / 5；900000 / 900000 hash | 待核实 |
-| 3306 | 分拣器货物集装 | 否 | 1 / 1 | 否；1 / 1；0 / 1080000 hash | 待核实 |
+| 3306 | 分拣器货物集装 | 否 | 1 / 1 | 是；1 / 1；1080000 / 1080000 hash | 同源完整 #156 切面于 154574813 解锁并满级；保存覆盖见 [#156](technology-native-observation-2026-12-27-154591750.json) |
 | 3311 | 集装分拣器改良 | 否 | 1 / 1 | 是；1 / 1；60000 / 60000 hash | 待核实 |
 | 3312 | 集装分拣器改良 | 否 | 2 / 2 | 是；2 / 2；96000 / 96000 hash | 待核实 |
 | 3313 | 集装分拣器改良 | 否 | 3 / 3 | 是；3 / 3；120000 / 120000 hash | 待核实 |
@@ -257,7 +260,7 @@ See the [#152 10e688f1 pre-Save cut](technology-native-observation-2026-12-27-15
 | 3702 | 垂直建造 | 否 | 2 / 2 | 是；2 / 2；108000 / 108000 hash | 待核实 |
 | 3703 | 垂直建造 | 否 | 3 / 3 | 是；3 / 3；144000 / 144000 hash | 纳入，**144816697** 正常完成。 |
 | 3704 | 垂直建造 | 否 | 4 / 4 | 是；4 / 4；300000 / 300000 hash | 待核实 |
-| 3705 | 垂直建造 | 否 | 5 / 5 | 否；5 / 5；0 / 480000 hash | 待核实 |
+| 3705 | 垂直建造 | 否 | 5 / 5 | 否；5 / 5；18897 / 480000 hash | #156 切面中的当前科研 [切面](technology-native-observation-2026-12-27-154591750.json) |
 | 3706 | 垂直建造 | 否 | 6 / 6 | 否；6 / 6；0 / 1200000 hash | 待核实 |
 | 3801 | 运输站集装物流 | 否 | 1 / 1 | 否；1 / 1；0 / 9600000 hash | 待核实 |
 | 3802 | 运输站集装物流 | 否 | 2 / 2 | 否；2 / 2；0 / 28800000 hash | 待核实 |

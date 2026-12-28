@@ -1,10 +1,16 @@
 # Active handoff / 活动交接
 
+## 2026-12-27 10e688f1 #156 保存覆盖科技切面 / #156 save-covered technology cut
+
+- **最新已保存切面。** 同源 Native 0.10.35.29659 的完整 **315** 项切面 #156 在 **154591750** 为 **156/221**、**0/7**；分拣器货物集装科技 **3306** 于 **154574813** 解锁并完成 **1080000/1080000**。队列为 **3705、1505、1523**，其中队首垂直建造 **3705** 为 **18897/480000**。普通 Save 于 **154591763** 成功，健康同世界读回 **154591774** 确认覆盖；物品用途仍为 **111/138**，**27** 项待证。见 [#156](../scenarios/v0.7-release-candidate/technology-native-observation-2026-12-27-154591750.json)。
+
+- **Latest saved cut.** The complete **315**-entry Native 0.10.35.29659 #156 cut at **154591750** showed **156/221** and **0/7**. Sorter cargo container technology **3306** unlocked at **154574813** and completed at **1080000/1080000**. The queue was **3705, 1505, 1523**, with head technology **3705** at **18897/480000**. Normal Save succeeded at **154591763**, and healthy same-world readback at **154591774** confirmed coverage. Item-use evidence remains **111/138**, with **27** items pending. See the [#156 cut](../scenarios/v0.7-release-candidate/technology-native-observation-2026-12-27-154591750.json).
+
 ## 2026-12-27 10e688f1 #155 保存覆盖科技切面 / #155 save-covered technology cut
 
-- **最新已保存切面。** 同源 Native 0.10.35.29659 的完整 **315** 项切面 #155 在 **153883822** 为 **155/221**、**0/7**；位面冶金科技 **1417** 于 **153832292** 解锁并完成 **360000/360000**。队列为 **1505、1523**。普通 Save 于 **153883833** 成功，健康同世界读回 **153883844** 确认覆盖；随后 **153883845** 的完整读取仍显示 **1417** 全满。之后普通 Save 于 **153900312** 成功，健康同世界读回 **153900323**。物品用途仍为 **111/138**，**27** 项待证。见 [#155](../scenarios/v0.7-release-candidate/technology-native-observation-2026-12-27-153883822.json)。
+- **此前保存切面。** 同源 Native 0.10.35.29659 的完整 **315** 项切面 #155 在 **153883822** 为 **155/221**、**0/7**；位面冶金科技 **1417** 于 **153832292** 解锁并完成 **360000/360000**。队列为 **1505、1523**。普通 Save 于 **153883833** 成功，健康同世界读回 **153883844** 确认覆盖；随后 **153883845** 的完整读取仍显示 **1417** 全满。之后普通 Save 于 **153900312** 成功，健康同世界读回 **153900323**。物品用途仍为 **111/138**，**27** 项待证。见 [#155](../scenarios/v0.7-release-candidate/technology-native-observation-2026-12-27-153883822.json)。
 
-- **Latest saved cut.** The complete **315**-entry Native 0.10.35.29659 #155 cut at **153883822** showed **155/221** and **0/7**. Planetary Metallurgy technology **1417** unlocked at **153832292** and was complete at **360000/360000**. The queue was **1505, 1523**. Normal Save succeeded at **153883833**, and healthy same-world readback at **153883844** confirmed coverage; the subsequent complete read at **153883845** still showed **1417** complete. A later normal Save succeeded at **153900312**, with healthy same-world readback at **153900323**. Item-use evidence remains **111/138**, with **27** items pending. See the [#155 cut](../scenarios/v0.7-release-candidate/technology-native-observation-2026-12-27-153883822.json).
+- **Earlier saved cut.** The complete **315**-entry Native 0.10.35.29659 #155 cut at **153883822** showed **155/221** and **0/7**. Planetary Metallurgy technology **1417** unlocked at **153832292** and was complete at **360000/360000**. The queue was **1505, 1523**. Normal Save succeeded at **153883833**, and healthy same-world readback at **153883844** confirmed coverage; the subsequent complete read at **153883845** still showed **1417** complete. A later normal Save succeeded at **153900312**, with healthy same-world readback at **153900323**. Item-use evidence remains **111/138**, with **27** items pending. See the [#155 cut](../scenarios/v0.7-release-candidate/technology-native-observation-2026-12-27-153883822.json).
 
 ## 2026-12-27 10e688f1 #154 保存覆盖科技切面 / #154 save-covered technology cut
 

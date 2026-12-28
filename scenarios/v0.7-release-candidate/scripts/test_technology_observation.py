@@ -112,6 +112,37 @@ class TechnologyObservationTests(unittest.TestCase):
         self.assertEqual(221, progress["finiteAndOneShotInScope"])
         self.assertEqual(0, progress["repeatStatesInScopeWithOneLevelCompleted"])
 
+    def test_10e_156_cut_covers_3306_and_normal_save(self):
+        cut = json.loads((ROOT / "technology-native-observation-2026-12-27-154591750.json").read_text(encoding="utf-8"))
+        self.assertEqual("10e688f1612abd6e914ec2ee5dc8b0973aedd5c4", cut["sourceSha"])
+        self.assertEqual("0.10.35.29659", cut["nativeVersion"])
+        self.assertEqual(154591750, cut["capturedAtGameTick"])
+        self.assertEqual(315, cut["completeNativeTechnologyCount"])
+        self.assertEqual(315, len(cut["technologies"]))
+        capture_sha = "BE278CC27C4B73AAD34B7523CC9B2EA34EACE6F772C5F9AE44F9047E686F6005"
+        self.assertEqual(capture_sha, cut["originalCaptureSha256"])
+        coverage = cut["normalSaveCoverage"]
+        self.assertEqual("verified", coverage["status"])
+        self.assertEqual(154591763, coverage["coveredByNormalSaveThroughGameTick"])
+        self.assertEqual(154591774, coverage["healthySameWorldReadbackGameTick"])
+        self.assertEqual("healthy", coverage["readbackWriteHealth"])
+        self.assertEqual(capture_sha, coverage["normalSaveTerminalCaptureSha256"])
+        self.assertEqual(capture_sha, coverage["healthyReadbackCaptureSha256"])
+        by_id = {row["techId"]: row for row in cut["technologies"]}
+        self.assertTrue(by_id[3306]["unlocked"])
+        self.assertEqual(154574813, by_id[3306]["unlockTick"])
+        self.assertEqual((1, 1, 1080000, 1080000), tuple(by_id[3306][key] for key in
+                         ("currentLevel", "maximumLevel", "hashUploaded", "hashRequired")))
+        self.assertTrue(by_id[3705]["isQueued"])
+        self.assertEqual(18897, by_id[3705]["hashUploaded"])
+        initial = json.loads((ROOT / "technology-native-observation-2026-12-01.json").read_text(encoding="utf-8"))["technologies"]
+        excluded = [tech_id for tech_id, row in catalog_rows(ROOT / "technology-ledger.md").items()
+                    if row[5].startswith("排除")]
+        progress = summarize_level_progress(initial, cut["technologies"], excluded)
+        self.assertEqual(156, progress["finiteAndOneShotInScopeCompleted"])
+        self.assertEqual(221, progress["finiteAndOneShotInScope"])
+        self.assertEqual(0, progress["repeatStatesInScopeWithOneLevelCompleted"])
+
     def test_native_final_level_requires_completion_and_repeat_uses_the_next_level(self):
         finite = dict(techId=2407, currentLevel=88, maximumLevel=88, hashUploaded=0, hashRequired=100, unlocked=False)
         repeat = dict(techId=2106, currentLevel=6, maximumLevel=10000, hashUploaded=0, hashRequired=100, unlocked=False)
